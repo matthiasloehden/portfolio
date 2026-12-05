@@ -1,61 +1,54 @@
-/**
- * Builds the Wave Grid line geometry from validated scene settings. Geometry
- * creation is isolated from Vue so runtime setting changes can safely replace
- * GPU buffers without duplicating the grid-generation algorithm.
- */
-
 import * as THREE from 'three';
 
 import type { WaveSettings } from '@/types/background';
 
-function appendSegment(
-  positions: number[],
-  strengths: number[],
-  start: [number, number, number],
-  end: [number, number, number],
-  strength: number,
-): void {
-  positions.push(...start, ...end);
-  strengths.push(strength, strength);
-}
-
 export function createWaveGeometry(settings: WaveSettings): THREE.BufferGeometry {
-  const positions: number[] = [];
-  const strengths: number[] = [];
+  // Valid experimental sizes can be smaller than spacing. Each axis still needs one interval.
+  const xLines = Math.max(1, Math.floor(settings.gridWidth / settings.gridSpacing));
+  const zLines = Math.max(1, Math.floor(settings.gridDepth / settings.gridSpacing));
+  const xSegments = Math.max(1, Math.ceil(settings.gridWidth / settings.vertexStep));
+  const zSegments = Math.max(1, Math.ceil(settings.gridDepth / settings.vertexStep));
+  const vertexCount = ((zLines + 1) * xSegments + (xLines + 1) * zSegments) * 2;
+  // Allocate the final attributes once; extreme settings must not also create boxed JS arrays and tuples.
+  const positions = new Float32Array(vertexCount * 3);
+  const strengths = new Float32Array(vertexCount);
+  let vertex = 0;
 
-  const xLines = Math.floor(settings.gridWidth / settings.gridSpacing);
-  const zLines = Math.floor(settings.gridDepth / settings.gridSpacing);
-  const xSegments = Math.ceil(settings.gridWidth / settings.vertexStep);
-  const zSegments = Math.ceil(settings.gridDepth / settings.vertexStep);
+  function appendSegment(xStart: number, zStart: number, xEnd: number, zEnd: number, strength: number): void {
+    const offset = vertex * 3;
+    positions[offset] = xStart;
+    positions[offset + 1] = 0;
+    positions[offset + 2] = zStart;
+    positions[offset + 3] = xEnd;
+    positions[offset + 4] = 0;
+    positions[offset + 5] = zEnd;
+    strengths[vertex] = strength;
+    strengths[vertex + 1] = strength;
+    vertex += 2;
+  }
 
   for (let zIndex = 0; zIndex <= zLines; zIndex += 1) {
     const z = -settings.gridDepth / 2 + (zIndex / zLines) * settings.gridDepth;
     const strength = zIndex % 5 === 0 ? 1 : 0.42;
-
     for (let segment = 0; segment < xSegments; segment += 1) {
       const xStart = -settings.gridWidth / 2 + (segment / xSegments) * settings.gridWidth;
       const xEnd = -settings.gridWidth / 2 + ((segment + 1) / xSegments) * settings.gridWidth;
-
-      appendSegment(positions, strengths, [xStart, 0, z], [xEnd, 0, z], strength);
+      appendSegment(xStart, z, xEnd, z, strength);
     }
   }
 
   for (let xIndex = 0; xIndex <= xLines; xIndex += 1) {
     const x = -settings.gridWidth / 2 + (xIndex / xLines) * settings.gridWidth;
     const strength = xIndex % 5 === 0 ? 1 : 0.42;
-
     for (let segment = 0; segment < zSegments; segment += 1) {
       const zStart = -settings.gridDepth / 2 + (segment / zSegments) * settings.gridDepth;
       const zEnd = -settings.gridDepth / 2 + ((segment + 1) / zSegments) * settings.gridDepth;
-
-      appendSegment(positions, strengths, [x, 0, zStart], [x, 0, zEnd], strength);
+      appendSegment(x, zStart, x, zEnd, strength);
     }
   }
 
   const geometry = new THREE.BufferGeometry();
-
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('aLineStrength', new THREE.Float32BufferAttribute(strengths, 1));
-
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('aLineStrength', new THREE.BufferAttribute(strengths, 1));
   return geometry;
 }
