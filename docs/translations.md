@@ -45,3 +45,9 @@ Background-control definitions retain English fallback labels beside their techn
 5. Review headings at mobile and desktop widths and review all localized SEO metadata.
 
 Machine translation is suitable for a first draft only. Review domain terminology, first-person claims, line breaks, accessible names, and SEO descriptions before publishing.
+
+## Coverage and contracts
+
+All locales provide the shared interface messages. German also translates advanced background-control labels and descriptions. English definitions are the deliberate fallback for those controls in French, Spanish, Italian and Polish. Complete advanced-control translation for those four locales remains a separate editorial decision. Their machine-translation status remains unchanged. Learning-preview accessibility text and visible radiator labels are localized in every locale.
+
+`localizationContracts.spec.ts` uses English as the reference for shared message keys, placeholders, page exports and stable content targets. Optional extra control messages must reference actual registry controls. Heading line breaks and localized prose may differ; stable IDs, anchor targets, case order and route objects may not. Locale bundles remain complete and cached. Payload splitting requires measurement first.
