@@ -4,6 +4,7 @@ import { useActiveNavigation } from '@/composables/useActiveNavigation';
 import { APP_ROUTES } from '@/config/routes';
 import { site, siteNavigation } from '@/data/site';
 
+const menuTrigger = ref<{ focus: (options?: FocusOptions) => void } | null>(null);
 const menuOpen = ref(false);
 const settingsOpen = ref(false);
 const header = ref<HTMLElement | null>(null);
@@ -29,7 +30,9 @@ watch(settingsOpen, (open) => {
 });
 
 function closeHeaderPanels(): void {
+  const restoreMenuFocus = menuOpen.value;
   menuOpen.value = false;
+  if (restoreMenuFocus) nextTick(() => menuTrigger.value?.focus({ preventScroll: true }));
   settingsOpen.value = false;
 }
 
@@ -96,6 +99,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
         class="md:ml-3"
       />
       <SharedPanelTrigger
+        ref="menuTrigger"
         class="md:hidden"
         :expanded="menuOpen"
         controls="site-navigation"

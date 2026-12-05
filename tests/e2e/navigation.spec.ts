@@ -125,8 +125,10 @@ test.describe('Shared navigation', () => {
     await expect(page.getByRole('dialog', { name: 'Display settings' })).toBeHidden();
     await expect(menu).toBeVisible();
 
+    await menu.getByRole('link').first().focus();
     await page.keyboard.press('Escape');
     await expect(menu).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Open navigation' })).toBeFocused();
 
     await page.getByRole('button', { name: 'Open navigation' }).click();
     const viewport = page.viewportSize();
