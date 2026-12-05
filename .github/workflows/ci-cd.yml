@@ -79,6 +79,9 @@ jobs:
       - name: Format check
         run: yarn format:check
 
+      - name: Documentation references
+        run: yarn check:docs
+
       - name: Unit tests
         run: yarn test:unit
 

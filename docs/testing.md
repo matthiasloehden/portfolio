@@ -30,3 +30,5 @@ NUXT_APP_BASE_URL=/portfolio/ yarn test:e2e:static
 Static mode starts the local artifact server. It serves directory indexes and assets under the configured prefix and returns 404 for missing pages; it has no SPA fallback. Test navigation and URL assertions use `appPath` so a leading slash cannot discard that prefix. `yarn test:e2e` retains development-server mode.
 
 CI generates once, runs Chromium against that output, then uploads it for deployment. Deployment requires `main` and successful static/browser jobs. The manual Lighthouse job uses the same server and configured prefix. Manual auto-fix stages tracked changes only, checks them before committing, and explicitly dispatches CI because GITHUB_TOKEN pushes do not emit push workflows.
+
+Registry tests enumerate scenes, control keys, primitive types, runtime bounds, presets and theme tokens. Initial CSS palette tests allow byte-alpha quantization without changing color values. Localization tests cover stable content contracts. `yarn check:docs` checks local Markdown links and concrete source-file references without fetching external URLs; it is part of `yarn check` and CI.
