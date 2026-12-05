@@ -90,4 +90,16 @@ test.describe('Idle loading', () => {
     await expect(dialog).toBeVisible();
     await expect(dialog).toBeFocused();
   });
+  test('retains the same initialized canvas through ordinary page navigation', async ({ page }) => {
+    await page.goto(appPath('/work'));
+    await waitForApp(page);
+    const canvas = await page.locator('.triangle-background canvas').elementHandle();
+    if (!canvas) throw new Error('The active scene has no canvas');
+    await page.getByRole('navigation', { name: 'Footer navigation' }).getByRole('link', { name: 'University', exact: true }).click();
+    await expect(page.locator('.mesh-background.background-scene-active')).toBeVisible();
+    expect(await canvas.evaluate((element) => element.isConnected)).toBe(true);
+    await page.getByRole('navigation', { name: 'Footer navigation' }).getByRole('link', { name: 'Work', exact: true }).click();
+    expect(await page.locator('.triangle-background canvas').evaluate((element, original) => element === original, canvas)).toBe(true);
+  });
+
 });
