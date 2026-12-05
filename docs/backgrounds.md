@@ -123,3 +123,5 @@ Resolved quality is published on scene initialization/activation, mode changes a
 Frame timestamps and diagnostic thresholds use milliseconds. Particle integration and decay time constants use seconds. Serialized scene settings keep their existing names and units.
 
 Layout breakpoints (420/620/820 CSS px), Mesh/Triangle composition breakpoints (640/1000), Wave's camera threshold (720), and initial quality heuristics (820 × 620 plus hardware/pointer signals) serve independent purposes. They do not need identical values. Renderer lifecycle uses `create`, `setSettings`, `setTheme`, `resize`, `getPerformanceStats` and `dispose`; render arguments remain scene-specific.
+
+Number fields retain partially typed input until commit. On change or blur they restore invalid/empty input and reconcile with the parent's committed value after validation. The generic field does not own scene bounds. Experimental values, recommended slider ranges and final renderer bounds remain distinct.

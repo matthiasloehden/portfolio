@@ -675,3 +675,18 @@ test('replaces deprecated font profiles without losing versioned preferences', a
     },
   });
 });
+
+test('restores an empty committed numeric field and preserves experimental entries', async ({ page }) => {
+  await page.goto('/work');
+  await waitForApp(page);
+  const dialog = await openDisplaySettings(page);
+  await openTriangleAppearanceSettings(dialog);
+  const density = dialog.getByRole('spinbutton', { name: 'Triangle density', exact: true });
+  const original = await density.inputValue();
+  await density.fill('');
+  await density.press('Tab');
+  await expect(density).toHaveValue(original);
+  await density.fill('1.2');
+  await density.press('Tab');
+  await expect(density).toHaveValue('1.2');
+});

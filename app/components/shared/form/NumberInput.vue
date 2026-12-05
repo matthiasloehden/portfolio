@@ -1,5 +1,5 @@
 <script setup lang="ts">
-withDefaults(
+const props = withDefaults(
   defineProps<{
     modelValue: number;
     label: string;
@@ -16,13 +16,15 @@ const emit = defineEmits<{
   'update:modelValue': [value: number];
 }>();
 
-function onChange(event: Event): void {
+async function onChange(event: Event): Promise<void> {
   const input = event.target as HTMLInputElement;
-  if (input.value.trim() === '') return;
-
-  const value = Number(input.value);
-  if (Number.isFinite(value)) emit('update:modelValue', value);
+  const value = input.value.trim() === '' ? Number.NaN : Number(input.value);
+  if (Number.isFinite(value) && value !== props.modelValue) emit('update:modelValue', value);
+  // Reconcile after parent validation, even if its bounded value equals the previous model.
+  await nextTick();
+  input.value = String(props.modelValue);
 }
+
 </script>
 
 <template>
@@ -35,5 +37,6 @@ function onChange(event: Event): void {
     :aria-label="label"
     :aria-describedby="describedBy"
     @change="onChange"
+    @blur="onChange"
   />
 </template>
