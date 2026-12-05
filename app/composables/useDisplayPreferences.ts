@@ -56,18 +56,37 @@ import { applyThemeToDocument } from '@/utils/themeRuntime';
 // Renderer updates stay immediate; only rapid slider-driven storage writes are coalesced.
 const BACKGROUND_SETTINGS_PERSIST_DELAY = 100;
 
-let colorSchemeQuery: MediaQueryList | null = null;
-let initialized = false;
-let activeRoutePath = '/';
-let themeRandomValue = 0;
-let backgroundRandomValue = 0;
-const preferencesStorage = createDisplayPreferencesStorage();
-const backgroundSettingsWriter = createCoalescedWriter(
-  (preferences: DisplayPreferencesState) => preferencesStorage.writePreferences(preferences),
-  BACKGROUND_SETTINGS_PERSIST_DELAY,
-);
+function createClientRuntime() {
+  const storage = createDisplayPreferencesStorage();
+  return {
+    initialized: false,
+    colorSchemeQuery: null as MediaQueryList | null,
+    storage,
+    writer: createCoalescedWriter(
+      (preferences: DisplayPreferencesState) => storage.writePreferences(preferences),
+      BACKGROUND_SETTINGS_PERSIST_DELAY,
+    ),
+    dispose: null as (() => void) | null,
+  };
+}
+
+// Browser handles belong to one Nuxt app. Server rendering never creates this runtime.
+const clientRuntimes = new WeakMap<object, ReturnType<typeof createClientRuntime>>();
+const clientDisposers = new Set<() => void>();
+if (import.meta.hot) import.meta.hot.dispose(() => {
+  for (const dispose of clientDisposers) dispose();
+});
 
 export function useDisplayPreferences() {
+  const app = useNuxtApp();
+  let runtime = import.meta.client ? clientRuntimes.get(app) : undefined;
+  if (import.meta.client && !runtime) {
+    runtime = createClientRuntime();
+    clientRuntimes.set(app, runtime);
+  }
+  const activeRoutePath = useState('portfolio-active-route-path', () => '/');
+  const themeRandomValue = useState('portfolio-theme-random-value', () => 0);
+  const backgroundRandomValue = useState('portfolio-background-random-value', () => 0);
   const themePreference = useState<ThemePreference>('portfolio-theme-preference', () => DEFAULT_THEME_PREFERENCE);
   const resolvedThemeMode = useState<ThemeMode>('portfolio-resolved-theme-mode', () => 'dark');
   const resolvedThemePreset = useState<ThemePresetId>('portfolio-resolved-theme-preset', () => 'arctic');
@@ -103,21 +122,21 @@ export function useDisplayPreferences() {
   function persistDisplayPreferences(): void {
     if (!import.meta.client) return;
 
-    backgroundSettingsWriter.cancel();
-    preferencesStorage.writePreferences(currentDisplayPreferences());
+    runtime?.writer.cancel();
+    runtime?.storage.writePreferences(currentDisplayPreferences());
   }
 
   function persistBackgroundSettings(): void {
-    if (import.meta.client) backgroundSettingsWriter.schedule(currentDisplayPreferences());
+    if (import.meta.client) runtime?.writer.schedule(currentDisplayPreferences());
   }
 
   function applyTheme(transition = false): void {
     if (!import.meta.client) return;
 
     const isDark =
-      themePreference.value === 'dark' || (themePreference.value === 'system' && colorSchemeQuery?.matches === true);
+      themePreference.value === 'dark' || (themePreference.value === 'system' && runtime?.colorSchemeQuery?.matches === true);
     const mode: ThemeMode = isDark ? 'dark' : 'light';
-    const preset = resolveThemePreset(activeRoutePath, themeSettings.value.preset, themeRandomValue);
+    const preset = resolveThemePreset(activeRoutePath.value, themeSettings.value.preset, themeRandomValue.value);
 
     resolvedThemeMode.value = mode;
     resolvedThemePreset.value = preset;
@@ -125,12 +144,12 @@ export function useDisplayPreferences() {
   }
 
   function applyBackgroundPreference(): void {
-    resolvedBackground.value = resolveBackground(activeRoutePath, backgroundPreference.value, backgroundRandomValue);
+    resolvedBackground.value = resolveBackground(activeRoutePath.value, backgroundPreference.value, backgroundRandomValue.value);
   }
 
   function createThemeRandomValue(): void {
-    themeRandomValue = Math.random();
-    if (import.meta.client) document.documentElement.dataset.themeRandomValue = String(themeRandomValue);
+    themeRandomValue.value = Math.random();
+    if (import.meta.client) document.documentElement.dataset.themeRandomValue = String(themeRandomValue.value);
   }
 
   function applyBackgroundAnimationState(): void {
@@ -143,7 +162,7 @@ export function useDisplayPreferences() {
   function setThemePreference(preference: ThemePreference): void {
     themePreference.value = preference;
     applyTheme(true);
-    if (import.meta.client) preferencesStorage.writeThemePreference(preference);
+    if (import.meta.client) runtime?.storage.writeThemePreference(preference);
   }
 
   function setThemePreset(preset: ThemePresetPreference): void {
@@ -194,7 +213,7 @@ export function useDisplayPreferences() {
 
   function setBackgroundPreference(preference: BackgroundPreference): void {
     backgroundPreference.value = preference;
-    if (preference === 'random') backgroundRandomValue = Math.random();
+    if (preference === 'random') backgroundRandomValue.value = Math.random();
     applyBackgroundPreference();
     persistDisplayPreferences();
   }
@@ -263,8 +282,8 @@ export function useDisplayPreferences() {
     applyBackgroundPreference();
     applyBackgroundAnimationState();
     if (import.meta.client) {
-      backgroundSettingsWriter.cancel();
-      preferencesStorage.clear();
+      runtime?.writer.cancel();
+      runtime?.storage.clear();
     }
   }
 
@@ -273,8 +292,8 @@ export function useDisplayPreferences() {
   }
 
   function syncDisplayForRoute(path: string): void {
-    activeRoutePath = path;
-    if (backgroundPreference.value === 'random') backgroundRandomValue = Math.random();
+    activeRoutePath.value = path;
+    if (backgroundPreference.value === 'random') backgroundRandomValue.value = Math.random();
     applyBackgroundPreference();
   }
 
@@ -284,13 +303,13 @@ export function useDisplayPreferences() {
   }
 
   function initializePreferences(path = '/'): void {
-    activeRoutePath = path;
-    if (!import.meta.client || initialized) return;
+    activeRoutePath.value = path;
+    if (!import.meta.client || !runtime || runtime.initialized) return;
 
-    colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const stored = preferencesStorage.readPreferences();
+    runtime.colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const stored = runtime.storage.readPreferences();
 
-    themePreference.value = preferencesStorage.readThemePreference();
+    themePreference.value = runtime.storage.readThemePreference();
     themeSettings.value = stored.themeSettings;
     backgroundPreference.value = stored.backgroundPreference;
     backgroundAnimations.value = stored.backgroundAnimations;
@@ -298,25 +317,31 @@ export function useDisplayPreferences() {
     backgroundSettingOverrides.value = stored.backgroundSettingOverrides;
 
     const initializedThemeRandomValue = Number(document.documentElement.dataset.themeRandomValue);
-    themeRandomValue = Number.isFinite(initializedThemeRandomValue) ? initializedThemeRandomValue : Math.random();
-    backgroundRandomValue = Math.random();
+    themeRandomValue.value = Number.isFinite(initializedThemeRandomValue) ? initializedThemeRandomValue : Math.random();
+    backgroundRandomValue.value = Math.random();
 
     applyTheme();
     applyBackgroundPreference();
     applyBackgroundAnimationState();
-    colorSchemeQuery.addEventListener('change', syncSystemTheme);
-    window.addEventListener('pagehide', backgroundSettingsWriter.flush);
-    initialized = true;
+    runtime.colorSchemeQuery.addEventListener('change', syncSystemTheme);
+    window.addEventListener('pagehide', runtime.writer.flush);
+    const ownedRuntime = runtime;
+    const dispose = () => {
+      ownedRuntime.writer.flush();
+      ownedRuntime.colorSchemeQuery?.removeEventListener('change', syncSystemTheme);
+      window.removeEventListener('pagehide', ownedRuntime.writer.flush);
+      ownedRuntime.colorSchemeQuery = null;
+      ownedRuntime.initialized = false;
+      ownedRuntime.dispose = null;
+      clientDisposers.delete(dispose);
+    };
+    runtime.dispose = dispose;
+    clientDisposers.add(dispose);
+    runtime.initialized = true;
   }
 
   function disposePreferences(): void {
-    if (!initialized) return;
-
-    backgroundSettingsWriter.flush();
-    colorSchemeQuery?.removeEventListener('change', syncSystemTheme);
-    window.removeEventListener('pagehide', backgroundSettingsWriter.flush);
-    colorSchemeQuery = null;
-    initialized = false;
+    runtime?.dispose?.();
   }
 
   return {

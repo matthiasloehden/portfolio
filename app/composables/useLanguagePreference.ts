@@ -9,9 +9,14 @@ import { resolveBrowserLocale } from '@/utils/languageDetection';
 
 const LANGUAGE_PREFERENCE_COOKIE = 'portfolio-language-preference';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
-let initialized = false;
+const clientDisposers = new Map<object, () => void>();
+if (import.meta.hot) import.meta.hot.dispose(() => {
+  for (const dispose of clientDisposers.values()) dispose();
+  clientDisposers.clear();
+});
 
 export function useLanguagePreference() {
+  const app = useNuxtApp();
   const { locale } = useI18n();
   const route = useRoute();
   const switchLocalePath = useSwitchLocalePath();
@@ -84,20 +89,18 @@ export function useLanguagePreference() {
   }
 
   function initializeLanguagePreference(): void {
-    if (!import.meta.client || initialized) return;
+    if (!import.meta.client || clientDisposers.has(app)) return;
 
     automaticPreference.value = storedAutomaticPreference.value;
     clientReady.value = true;
     if (automaticPreference.value === AUTOMATIC_LOCALE) void applyAutomaticLocale(true);
     window.addEventListener('languagechange', onBrowserLanguageChange);
-    initialized = true;
+    clientDisposers.set(app, () => window.removeEventListener('languagechange', onBrowserLanguageChange));
   }
 
   function disposeLanguagePreference(): void {
-    if (!initialized) return;
-
-    window.removeEventListener('languagechange', onBrowserLanguageChange);
-    initialized = false;
+    clientDisposers.get(app)?.();
+    clientDisposers.delete(app);
   }
 
   return {
