@@ -85,6 +85,7 @@ function renderFrame(now: number): void {
       runtime.setSettings(getRuntimeSettings());
       runtime.setQuality(qualityChange, environment?.theme ?? 'dark');
       resize();
+      if (!runtime || !interaction) return;
       updatePerformanceStats(now, true);
     }
 
@@ -152,6 +153,7 @@ function applyPerformanceMode(): void {
 
 function syncParticlePerformancePreset(): void {
   try {
+    if (webglContext?.lost) return;
     if (!performanceRuntime) return;
 
     runtime?.setSettings(getRuntimeSettings());
@@ -165,6 +167,7 @@ function syncParticlePerformancePreset(): void {
 
 function applyParticleSettings(): void {
   try {
+    if (webglContext?.lost) return;
     const resizeRequired = runtime?.setSettings(getRuntimeSettings()) ?? false;
 
     if (resizeRequired) resize();

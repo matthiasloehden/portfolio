@@ -78,3 +78,12 @@ it('adapts to sustained rendering slower than ten frames per second', () => {
   manager.recordFrame(10000);
   expect(manager.currentPreset.id).toBe('medium');
 });
+
+it('keeps the existing warm-up policy at sample-window boundaries', () => {
+  const manager = new AdaptivePerformanceManager(presets, 'auto', 0, {
+    warmupFrames: 3, sampleFrames: 2, poorPerformanceWindows: 1,
+  });
+  for (const now of [100, 125, 150, 175]) manager.recordFrame(now);
+  expect(manager.currentPreset.id).toBe('high');
+  expect(manager.recordFrame(200)?.id).toBe('medium');
+});

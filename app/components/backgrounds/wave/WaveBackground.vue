@@ -152,7 +152,7 @@ function syncWaveRendererSettings(): boolean {
   try {
     syncRuntimeSettings();
 
-    if (!runtime) return false;
+    if (!runtime || webglContext?.lost) return false;
 
     const resizeRequired = runtime.setSettings(runtimeSettings);
     interactionTrail.trim(runtimeSettings.trailLength);
@@ -416,6 +416,7 @@ function onMotionPreferenceChange(): void {
 }
 
 function onContextLost(): void {
+  resetInteractions();
   setFailure('WebGL context lost');
 
   running = false;

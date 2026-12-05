@@ -136,8 +136,8 @@ export class TriangleRenderer implements BackgroundRendererContract<TriangleRend
 
     this.settings = settings;
 
+    if (opacityChanged) this.ambientGradient = null;
     if (resizeRequired) this.resize();
-    else if (opacityChanged) this.ambientGradient = null;
   }
 
   setScrollOffset(scrollOffset: number): void {
