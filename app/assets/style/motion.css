@@ -1,6 +1,12 @@
+/* Base-layer defaults let component Tailwind utilities set their intended delays. */
+@layer base {
+  [data-reveal] {
+    --reveal-delay: 0ms;
+  }
+}
+
 /* Shared reveal and interaction motion used across page-level content. */
 .motion-ready [data-reveal] {
-  --reveal-delay: 0ms;
   opacity: 0;
   filter: blur(0.35rem);
   transform: translate3d(0, 2.25rem, 0);
@@ -27,7 +33,8 @@
   transform: scale(0.955);
 }
 
-.motion-ready [data-reveal].is-revealed {
+.motion-ready [data-reveal].is-revealed,
+.motion-ready [data-reveal]:focus-within {
   opacity: 1;
   filter: none;
   transform: translate3d(0, 0, 0) scale(1);
@@ -97,6 +104,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-reveal] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition-delay: 0ms !important;
+  }
+
   html {
     scroll-behavior: auto;
   }

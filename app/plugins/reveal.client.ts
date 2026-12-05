@@ -1,130 +1,76 @@
-/**
- * Scroll Reveal
- * -------------
- * Observes all elements with [data-reveal].
- *
- * - Reveals elements when they enter the reveal area.
- * - Keeps observing elements so they can be hidden again.
- * - Removes `is-revealed` when an element leaves the observer area.
- * - Reveals the element again when it re-enters the area.
- * - Automatically detects elements added dynamically, including
- *   Nuxt SPA navigation and asynchronously rendered components.
- * - Respects the user's `prefers-reduced-motion` setting.
- */
-
+/** Repeatable reveals retain observers only for connected elements. */
 export default defineNuxtPlugin((nuxtApp) => {
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const bound = new Set<HTMLElement>();
+  let disposed = false;
+  const intersectionObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    if (disposed || motionPreference.matches) return;
+    for (const entry of entries) {
+      const element = entry.target as HTMLElement;
+      if (!element.isConnected || !bound.has(element)) continue;
+      element.classList.toggle('is-revealed', entry.isIntersecting || element.contains(document.activeElement));
+    }
+  }, {
+    // Reset only after content has passed above the viewport; reveal before it reaches the bottom edge.
+    rootMargin: '10% 0px -8% 0px', threshold: 0.12,
+  }) : undefined;
 
-  /**
-   * Defines the reveal area.
-   *
-   * - -8% bottom margin for the reveal effect.
-   * - Extends the top area by 10% so elements are reset only
-   *   after they have moved sufficiently outside the viewport.
-   *
-   * The observer stays active so elements can reveal repeatedly.
-   */
-  const intersectionObserver =
-    'IntersectionObserver' in window
-      ? new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              const element = entry.target as HTMLElement;
+  function visitScope(scope: ParentNode, visit: (element: HTMLElement) => void): void {
+    if (scope instanceof HTMLElement && scope.matches('[data-reveal]')) visit(scope);
+    scope.querySelectorAll<HTMLElement>('[data-reveal]').forEach(visit);
+  }
 
-              if (entry.isIntersecting) {
-                element.classList.add('is-revealed');
-              } else {
-                element.classList.remove('is-revealed');
-              }
-            });
-          },
-          {
-            rootMargin: '10% 0px -8% 0px',
-            threshold: 0.12,
-          },
-        )
-      : undefined;
-
-  /**
-   * Binds a single reveal element to the observer.
-   */
   function bindElement(element: HTMLElement): void {
-    if (element.dataset.revealBound === 'true') return;
-
+    if (!element.isConnected || bound.has(element)) return;
+    bound.add(element);
     element.dataset.revealBound = 'true';
-
-    if (motionPreference.matches || !intersectionObserver) {
-      element.classList.add('is-revealed');
-      return;
-    }
-
-    intersectionObserver.observe(element);
+    if (motionPreference.matches || !intersectionObserver) element.classList.add('is-revealed');
+    else intersectionObserver.observe(element);
   }
 
-  /**
-   * Binds all reveal elements inside a DOM scope.
-   *
-   * Used during initialisation and when new DOM nodes are added.
-   */
-  function bindScope(scope: ParentNode): void {
-    if (scope instanceof HTMLElement && scope.matches('[data-reveal]')) {
-      bindElement(scope);
-    }
-
-    scope.querySelectorAll('[data-reveal]').forEach((element) => {
-      bindElement(element as HTMLElement);
-    });
+  function unbindElement(element: HTMLElement): void {
+    // DOM moves can appear as remove/add pairs in the same mutation batch.
+    if (element.isConnected) return;
+    intersectionObserver?.unobserve(element);
+    bound.delete(element);
+    delete element.dataset.revealBound;
   }
 
-  /**
-   * Watches for dynamically added DOM nodes.
-   *
-   * This is important for Nuxt SPA navigation and components
-   * that are rendered asynchronously.
-   */
   const domObserver = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
-      mutation.addedNodes.forEach((node) => {
-        if (node instanceof HTMLElement) {
-          bindScope(node);
-        }
-      });
-    });
+    if (disposed) return;
+    for (const mutation of mutations) {
+      for (const node of mutation.removedNodes) if (node instanceof HTMLElement) visitScope(node, unbindElement);
+      for (const node of mutation.addedNodes) if (node instanceof HTMLElement) visitScope(node, bindElement);
+    }
   });
 
-  /**
-   * Reveals all elements immediately.
-   *
-   * Used when reduced motion is enabled.
-   */
-  function revealAll(): void {
-    document.querySelectorAll('[data-reveal]').forEach((element) => {
-      (element as HTMLElement).classList.add('is-revealed');
-    });
+  function syncMotionPreference(): void {
+    intersectionObserver?.disconnect();
+    intersectionObserver?.takeRecords();
+    for (const element of bound) {
+      if (motionPreference.matches || !intersectionObserver) element.classList.add('is-revealed');
+      else intersectionObserver.observe(element);
+    }
   }
 
-  /**
-   * Initialise the reveal system once hydration completes. Registering the
-   * Nuxt hook directly avoids the idle-frame deferral in `onNuxtReady`, which
-   * may be delayed indefinitely while an animated background is rendering.
-   */
-  nuxtApp.hooks.hookOnce('app:suspense:resolve', () => {
+  // Register directly: onNuxtReady's idle deferral can be delayed by animated backgrounds.
+  const removeReadyHook = nuxtApp.hooks.hookOnce('app:suspense:resolve', () => {
+    if (disposed) return;
     document.documentElement.classList.add('motion-ready');
-
-    // Observe existing elements.
-    bindScope(document);
-
-    // Detect dynamically added elements.
-    domObserver.observe(document.body, {
-      childList: true,
-      subtree: true,
-    });
-
-    // React to changes in the user's motion preference.
-    motionPreference.addEventListener('change', () => {
-      if (motionPreference.matches) {
-        revealAll();
-      }
-    });
+    visitScope(document, bindElement);
+    domObserver.observe(document.body, { childList: true, subtree: true });
+    motionPreference.addEventListener('change', syncMotionPreference);
   });
+
+  function cleanup(): void {
+    disposed = true;
+    removeReadyHook();
+    domObserver.disconnect();
+    intersectionObserver?.disconnect();
+    motionPreference.removeEventListener('change', syncMotionPreference);
+    for (const element of bound) delete element.dataset.revealBound;
+    bound.clear();
+  }
+  nuxtApp.vueApp.onUnmount(cleanup);
+  if (import.meta.hot) import.meta.hot.dispose(cleanup);
 });

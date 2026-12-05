@@ -33,3 +33,26 @@ test.describe('Motion preferences and scroll reveal', () => {
     ).toBeAttached();
   });
 });
+
+test('responds to motion changes in both directions and keeps new route content visible', async ({ page }) => {
+  await page.goto('/academic');
+  await waitForApp(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(() => page.locator('[data-reveal]:not(.is-revealed)').count()).toBe(0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const target = page.locator(`#${streamingCase.id} header [data-reveal="up"]`).first();
+  await target.scrollIntoViewIfNeeded();
+  await expect(target).toHaveClass(/is-revealed/);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.getByRole('link', { name: /Personal/ }).first().click();
+  await expect.poll(() => page.locator('[data-reveal]:not(.is-revealed)').count()).toBe(0);
+});
+
+test('uses component delays and resets nested reveal defaults', async ({ page }) => {
+  await page.goto('/');
+  await waitForApp(page);
+  const delayed = page.locator('[data-reveal][class*="--reveal-delay"]').first();
+  await expect(delayed).toBeAttached();
+  await expect.poll(() => delayed.evaluate((element) => getComputedStyle(element).getPropertyValue('--reveal-delay').trim()))
+    .not.toBe('0ms');
+});

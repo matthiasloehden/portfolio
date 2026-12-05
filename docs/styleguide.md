@@ -63,3 +63,5 @@ before idle mounts the same component immediately, while the eager shell preserv
 Interactive elements need visible focus states and descriptive labels. Navigation uses semantic lists and
 `aria-current`; the mobile menu exposes its expanded state. Decorative prefixes are hidden from assistive technology
 when they add no meaning. Maintain sufficient contrast in both themes and test keyboard navigation at every breakpoint.
+
+Reveal elements use a base-layer zero delay so each element starts without an inherited delay. Component Tailwind utilities can override it. The reveal observer supports repeated entry, releases removed nodes and suspends intersections during reduced motion. CSS also exposes focused content and reduced-motion content before observer callbacks run.
