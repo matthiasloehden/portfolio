@@ -37,7 +37,7 @@ import type {
   BackgroundPreference,
   BackgroundSettingKey,
   BackgroundSettingOverridesMap,
-  BackgroundSettingValue,
+  BackgroundSettingUpdate,
 } from '@/types/background';
 import { DEFAULT_THEME_PREFERENCE, type DisplayPreferencesState, type ThemePreference } from '@/types/display';
 import type {
@@ -227,19 +227,10 @@ export function useDisplayPreferences() {
     persistDisplayPreferences();
   }
 
-  function setBackgroundSetting<Id extends BackgroundId>(
-    background: Id,
-    setting: BackgroundSettingKey<Id>,
-    value: BackgroundSettingValue,
-  ): void {
+  function setBackgroundSetting(...update: BackgroundSettingUpdate): void {
+    const value = update[2];
     if (typeof value !== 'boolean' && !Number.isFinite(value)) return;
-
-    backgroundSettingOverrides.value = updateBackgroundSettingOverride(
-      backgroundSettingOverrides.value,
-      background,
-      setting,
-      value,
-    );
+    backgroundSettingOverrides.value = updateBackgroundSettingOverride(backgroundSettingOverrides.value, ...update);
     persistBackgroundSettings();
   }
 

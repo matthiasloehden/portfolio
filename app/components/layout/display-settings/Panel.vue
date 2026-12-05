@@ -11,6 +11,7 @@ import SharedSettingsResetButton from '@/components/shared/form/SettingsResetBut
 import SharedToggleField from '@/components/shared/form/ToggleField.vue';
 import {
   getBackgroundSettingControls,
+  parseBackgroundSettingUpdate,
   resolveBackgroundSettingsForEditor,
 } from '@/config/backgrounds/settingsRegistry';
 import type {
@@ -167,8 +168,10 @@ function getActiveSetting(setting: string): {
 }
 
 function onBackgroundSettingChange(setting: string, value: BackgroundSettingValue): void {
-  const activeSetting = getActiveSetting(setting);
-  if (activeSetting) setBackgroundSetting(activeSetting.background, activeSetting.key, value);
+  const background = activeBackground.value;
+  if (background === 'none') return;
+  const update = parseBackgroundSettingUpdate(background, setting, value);
+  if (update) setBackgroundSetting(...update);
 }
 
 function onBackgroundSettingReset(setting: string): void {

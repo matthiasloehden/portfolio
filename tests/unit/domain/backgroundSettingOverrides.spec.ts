@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { parseBackgroundSettingUpdate } from '@/config/backgrounds/settingsRegistry';
+
 import {
   createBackgroundSettingOverrides,
   removeBackgroundSettingOverride,
@@ -38,4 +40,13 @@ describe('background setting overrides', () => {
     expect(updated.particles).toEqual({ pointSize: 2 });
     expect(original.particles).toEqual({ opacity: 0.5, pointSize: 2 });
   });
+});
+
+it('validates dynamic setting keys and primitive values at the registry boundary', () => {
+  expect(parseBackgroundSettingUpdate('particles', 'boundaryCollisions', true))
+    .toEqual(['particles', 'boundaryCollisions', true]);
+  expect(parseBackgroundSettingUpdate('particles', 'boundaryCollisions', 1)).toBeUndefined();
+  expect(parseBackgroundSettingUpdate('mesh', 'particleCount', 100)).toBeUndefined();
+  expect(parseBackgroundSettingUpdate('wave', 'gridWidth', NaN)).toBeUndefined();
+  expect(parseBackgroundSettingUpdate('wave', 'gridWidth', 1000)).toEqual(['wave', 'gridWidth', 1000]);
 });

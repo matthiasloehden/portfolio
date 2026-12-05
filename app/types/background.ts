@@ -141,6 +141,13 @@ export type BackgroundSettingsFor<Id extends BackgroundId> = BackgroundSettingsM
 export type BackgroundSettingKey<Id extends BackgroundId> = Id extends BackgroundId
   ? Extract<keyof BackgroundSettingsFor<Id>, string>
   : never;
+/** A union of complete calls prevents inference from widening scene, key and value independently. */
+export type BackgroundSettingUpdate = {
+  [Id in BackgroundId]: {
+    [Key in keyof BackgroundSettingsFor<Id>]: [background: Id, setting: Key, value: BackgroundSettingsFor<Id>[Key]];
+  }[keyof BackgroundSettingsFor<Id>];
+}[BackgroundId];
+
 export type BackgroundSettingOverrides<Id extends BackgroundId> = Partial<BackgroundSettingsFor<Id>>;
 
 export type BackgroundSettingOverridesMap = {

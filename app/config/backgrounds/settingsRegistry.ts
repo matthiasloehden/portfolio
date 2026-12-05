@@ -36,6 +36,7 @@ import {
   type BackgroundId,
   type BackgroundQualityId,
   type BackgroundSettingValue,
+  type BackgroundSettingUpdate,
   type BackgroundSettingOverrides,
   type BackgroundSettingOverridesMap,
   type BackgroundSettingsFor,
@@ -65,6 +66,18 @@ function getDefinition<Id extends BackgroundId>(
 
 export function getBackgroundSettingControls(background: BackgroundId): readonly BackgroundSettingDefinition[] {
   return getDefinition(background).controls;
+}
+
+export function parseBackgroundSettingUpdate(
+  background: BackgroundId, setting: string, value: unknown,
+): BackgroundSettingUpdate | undefined {
+  const control = getBackgroundSettingControls(background).find((candidate) => candidate.key === setting);
+  if (!control) return undefined;
+  if (control.type === 'boolean' ? typeof value !== 'boolean' : typeof value !== 'number' || !Number.isFinite(value)) {
+    return undefined;
+  }
+  // The registry verifies the dynamic key and primitive type. TS cannot retain that correlation across find().
+  return [background, setting, value] as BackgroundSettingUpdate;
 }
 
 export function getDefaultBackgroundSettings<Id extends BackgroundId>(background: Id): BackgroundSettingsFor<Id> {

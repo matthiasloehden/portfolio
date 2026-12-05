@@ -1,8 +1,7 @@
 import type {
   BackgroundId,
   BackgroundSettingKey,
-  BackgroundSettingValue,
-  BackgroundSettingOverrides,
+  BackgroundSettingUpdate,
   BackgroundSettingOverridesMap,
 } from '@/types/background';
 
@@ -10,16 +9,11 @@ export function createBackgroundSettingOverrides(): BackgroundSettingOverridesMa
   return { wave: {}, particles: {}, triangles: {}, mesh: {} };
 }
 
-export function updateBackgroundSettingOverride<Id extends BackgroundId>(
+export function updateBackgroundSettingOverride(
   overrides: BackgroundSettingOverridesMap,
-  background: Id,
-  setting: BackgroundSettingKey<Id>,
-  value: BackgroundSettingValue,
+  ...[background, setting, value]: BackgroundSettingUpdate
 ): BackgroundSettingOverridesMap {
-  const backgroundOverrides = { ...overrides[background] } as BackgroundSettingOverrides<Id>;
-  (backgroundOverrides as Record<string, unknown>)[setting] = value;
-
-  return { ...overrides, [background]: backgroundOverrides };
+  return { ...overrides, [background]: { ...overrides[background], [setting]: value } };
 }
 
 export function removeBackgroundSettingOverride<Id extends BackgroundId>(

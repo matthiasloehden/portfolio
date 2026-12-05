@@ -39,3 +39,5 @@ Locale bundles load on demand and remain cached for reuse. English is the struct
 Scene controllers own input, scheduling and environment listeners. Renderers own Canvas2D or Three.js resources. Particle simulation owns compute state. Initialized scenes remain mounted during navigation. See [backgrounds.md](backgrounds.md).
 
 Protected-document routes use local browser decryption on static hosting. They have no server authorization boundary.
+
+Typed setting updates use a union of complete scene/key/value tuples. Dynamic editor events enter through a registry adapter that verifies the key and primitive type. Persisted experimental values remain separate from renderer runtime clamping. Compile-time negative cases live in `tests/types/backgroundSettings.ts` and are included by the tooling typecheck.
