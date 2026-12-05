@@ -19,6 +19,10 @@ export interface ThreeBackgroundRendererOptions {
 export class ThreeBackgroundRenderer {
   readonly instance: THREE.WebGLRenderer;
 
+  private width = 0;
+  private height = 0;
+  private dpr = 0;
+
   private readonly drawingBufferSize = new THREE.Vector2();
 
   private constructor(renderer: THREE.WebGLRenderer) {
@@ -49,8 +53,12 @@ export class ThreeBackgroundRenderer {
   }
 
   resize(width: number, height: number, dpr: number): void {
-    this.instance.setPixelRatio(dpr);
-    this.instance.setSize(width, height, false);
+    if (width === this.width && height === this.height && dpr === this.dpr) return;
+    this.width = width;
+    this.height = height;
+    this.dpr = dpr;
+    // This updates size and DPR together; setPixelRatio would resize the old buffer first.
+    this.instance.setDrawingBufferSize(width, height, dpr);
   }
 
   setAnimationLoop(callback: FrameRequestCallback | null): void {

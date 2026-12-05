@@ -34,6 +34,7 @@ export class ParticleRenderer implements BackgroundRendererContract<ParticleRend
   private simulation: ParticleSimulation | null = null;
   private quality: ParticleQualityPreset;
   private particleColor = '';
+  private cameraAspect = 0;
 
   private constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -81,11 +82,14 @@ export class ParticleRenderer implements BackgroundRendererContract<ParticleRend
 
     this.renderer.resize(width, height, dpr);
 
-    this.camera.left = -aspect;
-    this.camera.right = aspect;
-    this.camera.top = 1;
-    this.camera.bottom = -1;
-    this.camera.updateProjectionMatrix();
+    if (aspect !== this.cameraAspect) {
+      this.cameraAspect = aspect;
+      this.camera.left = -aspect;
+      this.camera.right = aspect;
+      this.camera.top = 1;
+      this.camera.bottom = -1;
+      this.camera.updateProjectionMatrix();
+    }
 
     this.simulation?.resize(aspect, dpr);
   }

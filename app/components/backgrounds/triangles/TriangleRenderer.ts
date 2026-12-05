@@ -49,6 +49,7 @@ interface VisibleWorldBounds {
 export class TriangleRenderer implements BackgroundRendererContract<TriangleRendererStats> {
   private context: CanvasRenderingContext2D | null;
 
+  private layoutDensityScale = Number.NaN;
   private width = 1;
   private height = 1;
   private dpr = 1;
@@ -95,20 +96,25 @@ export class TriangleRenderer implements BackgroundRendererContract<TriangleRend
   }
 
   resize(): void {
-    if (!this.context) return;
-
+    const context = this.context;
+    if (!context) return;
     const rect = this.canvas.getBoundingClientRect();
-    const viewportWidth = window.innerWidth || Math.max(rect.width, 1);
-    const viewportHeight = window.innerHeight || Math.max(rect.height, 1);
-
-    this.width = Math.max(1, Math.round(rect.width || viewportWidth));
-    this.height = Math.max(1, Math.round(rect.height || viewportHeight));
-    this.dpr = Math.min(window.devicePixelRatio || 1, this.settings.pixelRatioCap);
-
-    this.canvas.width = Math.round(this.width * this.dpr);
-    this.canvas.height = Math.round(this.height * this.dpr);
-    this.context.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-
+    const width = Math.max(1, Math.round(rect.width || window.innerWidth));
+    const height = Math.max(1, Math.round(rect.height || window.innerHeight));
+    const dpr = Math.min(window.devicePixelRatio || 1, this.settings.pixelRatioCap);
+    const geometryChanged = width !== this.width || height !== this.height ||
+      this.layoutDensityScale !== this.settings.densityScale;
+    this.width = width;
+    this.height = height;
+    if (this.dpr !== dpr) this.ambientGradient = null;
+    this.dpr = dpr;
+    const bufferWidth = Math.round(width * dpr);
+    const bufferHeight = Math.round(height * dpr);
+    if (this.canvas.width !== bufferWidth) this.canvas.width = bufferWidth;
+    if (this.canvas.height !== bufferHeight) this.canvas.height = bufferHeight;
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!geometryChanged) return;
+    this.layoutDensityScale = this.settings.densityScale;
     this.calculateRotatedSceneBounds();
     this.metrics = this.calculateGridMetrics();
     this.rebuildTrianglePaths();

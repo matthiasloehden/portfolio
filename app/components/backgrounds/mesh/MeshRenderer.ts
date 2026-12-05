@@ -33,6 +33,7 @@ export class MeshRenderer implements BackgroundRendererContract<MeshRendererStat
   private pointWakeInfluence: number[] = [];
   private pointCoreInfluence: number[] = [];
 
+  private layoutDensityScale = Number.NaN;
   private width = 1;
   private height = 1;
   private worldHeight = 1;
@@ -83,21 +84,26 @@ export class MeshRenderer implements BackgroundRendererContract<MeshRendererStat
 
   resize(): void {
     const context = this.context;
-
     if (!context) return;
-
-    const bounds = this.canvas.getBoundingClientRect();
-
-    this.width = Math.max(1, Math.round(bounds.width));
-    this.height = Math.max(1, Math.round(bounds.height));
-    this.worldHeight = Math.max(this.height, this.canvas.parentElement?.parentElement?.scrollHeight ?? this.height);
+    const rect = this.canvas.getBoundingClientRect();
+    const width = Math.max(1, Math.round(rect.width || window.innerWidth));
+    const height = Math.max(1, Math.round(rect.height || window.innerHeight));
+    const dpr = Math.min(window.devicePixelRatio || 1, this.settings.pixelRatioCap);
+    const worldHeight = Math.max(height, this.canvas.parentElement?.parentElement?.scrollHeight ?? height);
+    const geometryChanged = width !== this.width || height !== this.height || worldHeight !== this.worldHeight ||
+      this.layoutDensityScale !== this.settings.densityScale;
+    this.worldHeight = worldHeight;
     this.scrollOffset = window.scrollY;
-    this.dpr = Math.min(window.devicePixelRatio || 1, this.settings.pixelRatioCap);
-
-    this.canvas.width = Math.round(this.width * this.dpr);
-    this.canvas.height = Math.round(this.height * this.dpr);
-    context.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-
+    this.width = width;
+    this.height = height;
+    this.dpr = dpr;
+    const bufferWidth = Math.round(width * dpr);
+    const bufferHeight = Math.round(height * dpr);
+    if (this.canvas.width !== bufferWidth) this.canvas.width = bufferWidth;
+    if (this.canvas.height !== bufferHeight) this.canvas.height = bufferHeight;
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!geometryChanged) return;
+    this.layoutDensityScale = this.settings.densityScale;
     this.configureMeshGrid();
     this.syncMeshWindow(true);
     this.resetFrameTime();

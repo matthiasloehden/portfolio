@@ -30,6 +30,8 @@ export class WaveRenderer implements BackgroundRendererContract<WaveRendererStat
   private grid: THREE.LineSegments | null = null;
   private trailTexture: THREE.DataTexture | null = null;
   private settings: WaveSettings | null = null;
+  private cameraWidth = 0;
+  private cameraHeight = 0;
 
   private readonly trailData: Uint8Array;
   private readonly raycaster = new THREE.Raycaster();
@@ -116,6 +118,9 @@ export class WaveRenderer implements BackgroundRendererContract<WaveRendererStat
 
     this.renderer.resize(width, height, Math.min(window.devicePixelRatio, settings.pixelRatioCap));
 
+    if (width === this.cameraWidth && height === this.cameraHeight) return;
+    this.cameraWidth = width;
+    this.cameraHeight = height;
     this.camera.aspect = width / height;
     this.camera.fov = isMobile ? 52 : 42;
     this.camera.position.set(0, isMobile ? 7.8 : 6.7, isMobile ? 10.5 : 9.2);
