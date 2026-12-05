@@ -34,4 +34,4 @@ Use the existing Yarn, Nuxt, Oxc, Vitest and Playwright tools. Add focused regre
 
 ## Development file watching
 
-Vite currently polls at a 1000 ms interval. The checkout uses a mounted Windows filesystem, but the original reason for this setting is not recorded. Retain the current behavior until native file events are verified in the supported development environments. This setting does not affect the generated site.
+Vite polls at a 1000 ms interval. Checkouts on mounted filesystems must receive file updates reliably. Verify native file events in the supported development environments before changing this setting. File watching does not affect the generated site.

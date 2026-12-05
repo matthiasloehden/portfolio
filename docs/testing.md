@@ -18,7 +18,9 @@ Lighthouse is a manual workflow. It is not a deployment gate. Automated accessib
 
 ## Physical mobile procedure
 
-Use a fresh browser profile. Check first paint and hydration, all pages, locale changes and settings persistence. Change scenes repeatedly and check crossfades. Scroll for several minutes in each scene. Compare particle taps with native scrolling and cancellation. Check pause/resume, orientation changes, manual quality presets and automatic quality. Confirm inactive scenes retain their canvas without continuous simulation. Measure frame intervals and GPU cost on the device before making performance claims.
+Use a fresh browser profile. Check first paint and hydration, all pages, locale changes and settings persistence. Change scenes repeatedly and check crossfades. Scroll for several minutes in each scene. Compare particle taps with native scrolling and cancellation. Let tap and scroll impulses decay, then verify idle ring recovery over several minutes. Check pause/resume, orientation changes, manual quality presets and automatic quality. Confirm inactive scenes retain their canvas without continuous simulation. Measure frame intervals, GPU cost and particle quantization on the device before making performance claims.
+
+For bundle-size investigations, separate first-load requests from idle prewarming and scene changes. Record transferred and decoded bytes for each phase before changing chunk boundaries. A large lazy Three.js chunk alone does not establish a first-paint bottleneck.
 
 ## Generated deployment artifact
 

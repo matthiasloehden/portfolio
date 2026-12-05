@@ -20,7 +20,7 @@ An explicit color override wins over the selected preset for its active mode. Li
 
 [themeInitialization.ts](../app/utils/themeInitialization.ts) applies theme tokens synchronously before hydration to prevent a flash of the default theme. [documentAcceptance.ts](../app/domain/displayPreferences/documentAcceptance.ts) supplies the same self-contained acceptance predicate to that script and the runtime decoder. The script embeds small acceptance rules, not the scene settings registry. Incomplete documents are rejected before theme settings are read.
 
-Random selection uses one seed that hydration reuses. [themeRuntime.ts](../app/utils/themeRuntime.ts) applies subsequent changes and preserves View Transitions. A per-document generation guard prevents an older asynchronous callback from overwriting a newer selection.
+Random selection uses one seed that hydration reuses. Selecting Random draws a new seed. While Random remains selected, each completed page transition draws another seed. Reloading the document also draws a new seed during bootstrap. Color-mode, font and override edits reuse the current seed; a new draw may select the same preset. [themeRuntime.ts](../app/utils/themeRuntime.ts) applies subsequent changes and preserves View Transitions. A per-document generation guard prevents an older asynchronous callback from overwriting a newer selection.
 
 Tailwind utilities use semantic CSS variables. The initial dark/light CSS fallbacks match Arctic, allowing byte-alpha quantization differences. Scene renderers read semantic colors but retain their intentional scene-specific opacity and fallback values. No palette unification is required.
 
@@ -28,7 +28,7 @@ Tailwind utilities use semantic CSS variables. The initial dark/light CSS fallba
 
 Heading and body fonts are independent. Barlow Condensed, Inter and the fixed IBM Plex Mono interface font are self-hosted. Optional families load from Google Fonts when selected. The registry is the authoritative list of available families.
 
-The eager DisplaySettings shell owns dismissal, trigger focus and idle loading. Its lazy Panel owns internal page navigation and reset. ThemeSettingsSection connects preference actions; ThemeSettingsFields renders grouped controls. Generic select and color inputs keep their own keyboard and draft contracts. Select arrows change the active option; Enter commits, Escape cancels, and Tab/outside click commit without stealing focus. Existing semantics are retained.
+The eager DisplaySettings shell owns dismissal, trigger focus and idle loading. Its lazy Panel owns internal page navigation and reset. ThemeSettingsSection connects preference actions; ThemeSettingsFields renders grouped controls. Generic select and color inputs keep their own keyboard and draft contracts. Select arrows change the active option; Enter commits, Escape cancels, and Tab/outside click commit without stealing focus.
 
 ## Storage failure and compatibility
 
