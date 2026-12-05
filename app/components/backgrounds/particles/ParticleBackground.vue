@@ -14,24 +14,22 @@
  * from leaking into the particle simulation.
  */
 
-import { onBeforeUnmount, onMounted, watch } from 'vue';
-
 import { createRuntimeBackgroundSettings } from '@/config/backgrounds/settingsRegistry';
 import {
   createDefaultBackgroundAnimationSettings,
   createDefaultBackgroundPerformanceSettings,
 } from '@/domain/backgrounds/preferences';
-import { type BackgroundSceneEmits, type BackgroundTheme, type ParticleBackgroundProps } from '@/types/background';
+import type { BackgroundSceneEmits, BackgroundTheme, ParticleBackgroundProps } from '@/types/background';
 
 import { BackgroundEnvironment } from '../shared/BackgroundEnvironment';
 import { BackgroundPerformanceRuntime } from '../shared/BackgroundPerformanceRuntime';
 import { BackgroundResizeController } from '../shared/BackgroundResizeController';
+import { WebGLContextLifecycle } from '../shared/WebGLContextLifecycle';
 import { useBackgroundCanvas } from '../shared/useBackgroundCanvas';
 import { useBackgroundPerformanceSettings } from '../shared/useBackgroundPerformanceSettings';
-import { WebGLContextLifecycle } from '../shared/WebGLContextLifecycle';
-import { PARTICLE_CONFIG, PARTICLE_QUALITY_PRESETS } from './config';
 import { InteractionManager } from './InteractionManager';
 import { ParticleRenderer } from './ParticleRenderer';
+import { PARTICLE_CONFIG, PARTICLE_QUALITY_PRESETS } from './config';
 
 const props = withDefaults(defineProps<ParticleBackgroundProps>(), {
   active: true,

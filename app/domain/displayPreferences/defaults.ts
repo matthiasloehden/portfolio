@@ -1,8 +1,8 @@
-import { createBackgroundSettingOverrides } from '@/domain/backgrounds/settingOverrides';
 import {
   createDefaultBackgroundAnimationSettings,
   createDefaultBackgroundPerformanceSettings,
 } from '@/domain/backgrounds/preferences';
+import { createBackgroundSettingOverrides } from '@/domain/backgrounds/settingOverrides';
 import { createDefaultThemeSettings } from '@/domain/themes/settings';
 import { DEFAULT_THEME_PREFERENCE, type DisplayPreferencesState, type ThemePreference } from '@/types/display';
 

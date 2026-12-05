@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import SharedPanelTrigger from '@/components/shared/PanelTrigger.vue';
 import { useActiveNavigation } from '@/composables/useActiveNavigation';
 import { APP_ROUTES } from '@/config/routes';
 import { site, siteNavigation } from '@/data/site';
-import SharedPanelTrigger from '@/components/shared/PanelTrigger.vue';
 
 const menuOpen = ref(false);
 const settingsOpen = ref(false);

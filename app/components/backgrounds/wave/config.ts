@@ -1,7 +1,7 @@
 import type { BackgroundQualityPreset, BackgroundTheme } from '@/types/background';
 
-import type { WavePalette } from './types';
 import { getBackgroundThemeColor } from '../shared/themeColors';
+import type { WavePalette } from './types';
 
 export type WaveQualityPreset = BackgroundQualityPreset;
 

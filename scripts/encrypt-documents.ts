@@ -1,6 +1,7 @@
+import { Encrypter } from 'age-encryption';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { Encrypter } from 'age-encryption';
+
 import { PROTECTED_DOCUMENTS } from '../app/config/protected-documents.ts';
 
 const password = process.env.DOCUMENT_PASSWORD;

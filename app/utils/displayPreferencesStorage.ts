@@ -8,11 +8,6 @@
  * enhancement and must never prevent the portfolio from rendering.
  */
 
-import {
-  DISPLAY_PREFERENCES_STORAGE_KEY,
-  DISPLAY_PREFERENCES_VERSION,
-  THEME_PREFERENCE_STORAGE_KEY,
-} from '@/domain/displayPreferences/versioning';
 import { BACKGROUND_SETTINGS_PERSISTENCE_POLICY } from '@/config/backgrounds/settingsRegistry';
 import { migrateLegacyDisplayPreferences } from '@/domain/displayPreferences/migrations';
 import {
@@ -20,6 +15,11 @@ import {
   decodeThemePreference,
   encodeDisplayPreferences,
 } from '@/domain/displayPreferences/schema';
+import {
+  DISPLAY_PREFERENCES_STORAGE_KEY,
+  DISPLAY_PREFERENCES_VERSION,
+  THEME_PREFERENCE_STORAGE_KEY,
+} from '@/domain/displayPreferences/versioning';
 import { DEFAULT_THEME_PREFERENCE, type DisplayPreferencesState, type ThemePreference } from '@/types/display';
 
 const LEGACY_STORAGE_KEYS = {

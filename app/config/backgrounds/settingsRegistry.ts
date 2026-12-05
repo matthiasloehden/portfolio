@@ -19,6 +19,9 @@
 
 import { meshSettingsDefinition } from '@/config/backgrounds/definitions/mesh';
 import { particleSettingsDefinition } from '@/config/backgrounds/definitions/particles';
+import { triangleSettingsDefinition } from '@/config/backgrounds/definitions/triangles';
+import { waveSettingsDefinition } from '@/config/backgrounds/definitions/wave';
+import { createBackgroundSettingOverrides } from '@/domain/backgrounds/settingOverrides';
 import {
   createDefaultSettings,
   createRuntimeSettings,
@@ -27,10 +30,7 @@ import {
   type BackgroundSettingsDefinition,
   type SettingDefinition,
 } from '@/domain/backgrounds/settingsDefinition';
-import { createBackgroundSettingOverrides } from '@/domain/backgrounds/settingOverrides';
 import type { BackgroundSettingsPersistencePolicy } from '@/domain/displayPreferences/contracts';
-import { triangleSettingsDefinition } from '@/config/backgrounds/definitions/triangles';
-import { waveSettingsDefinition } from '@/config/backgrounds/definitions/wave';
 import {
   BACKGROUND_IDS,
   type BackgroundId,

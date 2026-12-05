@@ -3,6 +3,7 @@
   keeps every mounted scene available for seamless later transitions.
 -->
 <script setup lang="ts">
+import PerformanceStatsOverlay from '@/components/backgrounds/shared/PerformanceStatsOverlay.vue';
 import {
   BACKGROUND_IDS,
   type BackgroundAnimationSettings,
@@ -12,7 +13,6 @@ import {
   type BackgroundSettingOverridesMap,
 } from '@/types/background';
 import { enqueueIdleTask } from '@/utils/idleTask';
-import PerformanceStatsOverlay from '@/components/backgrounds/shared/PerformanceStatsOverlay.vue';
 
 const props = defineProps<{
   background: BackgroundId | 'none';

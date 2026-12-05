@@ -13,14 +13,12 @@
  * state required to draw the current frame.
  */
 
-import { onBeforeUnmount, onMounted, watch } from 'vue';
-
 import { createRuntimeBackgroundSettings } from '@/config/backgrounds/settingsRegistry';
 import {
   createDefaultBackgroundAnimationSettings,
   createDefaultBackgroundPerformanceSettings,
 } from '@/domain/backgrounds/preferences';
-import { type BackgroundSceneEmits, type BackgroundTheme, type TriangleBackgroundProps } from '@/types/background';
+import type { BackgroundSceneEmits, BackgroundTheme, TriangleBackgroundProps } from '@/types/background';
 
 import { AnimationFrameScheduler } from '../shared/AnimationFrameScheduler';
 import { BackgroundEnvironment } from '../shared/BackgroundEnvironment';
@@ -28,9 +26,9 @@ import { BackgroundPerformanceRuntime } from '../shared/BackgroundPerformanceRun
 import { BackgroundResizeController } from '../shared/BackgroundResizeController';
 import { useBackgroundCanvas } from '../shared/useBackgroundCanvas';
 import { useBackgroundPerformanceSettings } from '../shared/useBackgroundPerformanceSettings';
-import { TRIANGLE_CONFIG, TRIANGLE_QUALITY_PRESETS } from './config';
-import { TriangleRenderer } from './TriangleRenderer';
 import type { TrianglePosition } from './TriangleHighlightTrail';
+import { TriangleRenderer } from './TriangleRenderer';
+import { TRIANGLE_CONFIG, TRIANGLE_QUALITY_PRESETS } from './config';
 
 const props = withDefaults(defineProps<TriangleBackgroundProps>(), {
   active: true,

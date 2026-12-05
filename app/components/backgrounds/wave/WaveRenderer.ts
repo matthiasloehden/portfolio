@@ -16,11 +16,11 @@ import * as THREE from 'three';
 import type { BackgroundRendererContract, BackgroundTheme, WaveSettings } from '@/types/background';
 
 import { ThreeBackgroundRenderer } from '../shared/ThreeBackgroundRenderer';
+import type { WavePosition, WaveTrailPoint } from './WaveInteractionTrail';
 import { getWavePalette } from './config';
 import { createWaveGeometry } from './geometry';
 import { createWaveVertexShader, waveFragmentShader } from './shaders';
 import type { WaveRendererStats } from './types';
-import type { WavePosition, WaveTrailPoint } from './WaveInteractionTrail';
 
 export class WaveRenderer implements BackgroundRendererContract<WaveRendererStats> {
   private renderer: ThreeBackgroundRenderer | null = null;

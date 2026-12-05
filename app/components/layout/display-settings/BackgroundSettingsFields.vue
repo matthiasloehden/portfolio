@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import type { BackgroundId, BackgroundQualityId, BackgroundSettingValue } from '@/types/background';
-import type { BackgroundSettingDefinition } from '@/config/backgrounds/settingsRegistry';
-import type { NumericSettingDefinition } from '@/domain/backgrounds/settingsDefinition';
 import SharedAccordion from '@/components/shared/Accordion.vue';
 import SharedAccordionGroup from '@/components/shared/AccordionGroup.vue';
 import SharedSettingsResetButton from '@/components/shared/form/SettingsResetButton.vue';
+import type { BackgroundSettingDefinition } from '@/config/backgrounds/settingsRegistry';
+import type { NumericSettingDefinition } from '@/domain/backgrounds/settingsDefinition';
+import type { BackgroundId, BackgroundQualityId, BackgroundSettingValue } from '@/types/background';
+
 import BackgroundBooleanSettingField from './BackgroundBooleanSettingField.vue';
 import BackgroundNumericSettingField from './BackgroundNumericSettingField.vue';
 

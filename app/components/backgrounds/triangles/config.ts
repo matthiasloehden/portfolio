@@ -1,7 +1,7 @@
 import type { BackgroundQualityPreset, BackgroundTheme } from '@/types/background';
 
-import type { TrianglePalette } from './types';
 import { getBackgroundThemeColor, getBackgroundThemeRgb } from '../shared/themeColors';
+import type { TrianglePalette } from './types';
 
 export type TriangleQualityPreset = BackgroundQualityPreset;
 

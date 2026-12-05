@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { LocaleTranslationQuality } from '@/config/locales';
 import SharedTooltip from '@/components/shared/Tooltip.vue';
+import type { LocaleTranslationQuality } from '@/config/locales';
 
 defineProps<{
   quality: LocaleTranslationQuality;

@@ -13,14 +13,12 @@
  * stays focused on geometry, animation and Canvas2D drawing.
  */
 
-import { onBeforeUnmount, onMounted, watch } from 'vue';
-
 import { createRuntimeBackgroundSettings } from '@/config/backgrounds/settingsRegistry';
 import {
   createDefaultBackgroundAnimationSettings,
   createDefaultBackgroundPerformanceSettings,
 } from '@/domain/backgrounds/preferences';
-import { type BackgroundSceneEmits, type BackgroundTheme, type MeshBackgroundProps } from '@/types/background';
+import type { BackgroundSceneEmits, BackgroundTheme, MeshBackgroundProps } from '@/types/background';
 
 import { AnimationFrameScheduler } from '../shared/AnimationFrameScheduler';
 import { BackgroundEnvironment } from '../shared/BackgroundEnvironment';
@@ -28,8 +26,8 @@ import { BackgroundPerformanceRuntime } from '../shared/BackgroundPerformanceRun
 import { BackgroundResizeController } from '../shared/BackgroundResizeController';
 import { useBackgroundCanvas } from '../shared/useBackgroundCanvas';
 import { useBackgroundPerformanceSettings } from '../shared/useBackgroundPerformanceSettings';
-import { MESH_QUALITY_PRESETS } from './config';
 import { MeshRenderer } from './MeshRenderer';
+import { MESH_QUALITY_PRESETS } from './config';
 
 const props = withDefaults(defineProps<MeshBackgroundProps>(), {
   active: true,

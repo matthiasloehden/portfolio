@@ -1,8 +1,9 @@
 import type { Locator } from '@playwright/test';
 
-import { siteNavigation } from '@/data/site';
 import { APP_ROUTE_PATHS } from '@/config/routes';
 import { workHero, workMeta } from '@/data/content/en/work';
+import { siteNavigation } from '@/data/site';
+
 import { expect, expectPageContract, getDisplayHeadingText, test, waitForApp } from './support/app-test';
 
 function routeAt(index: number): { label: string; to: string } {

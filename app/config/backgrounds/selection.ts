@@ -1,6 +1,6 @@
 import { BACKGROUND_IDS, type BackgroundId, type BackgroundPreference } from '@/types/background';
-import { selectByRandomValue } from '@/utils/randomSelection';
 import { getCanonicalContentPath } from '@/utils/localizedPath';
+import { selectByRandomValue } from '@/utils/randomSelection';
 
 /** Route-aware choices exposed by the display-settings UI. */
 const BACKGROUND_LABELS: Readonly<Record<BackgroundId, string>> = {

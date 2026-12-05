@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { enqueueIdleTask } from '@/utils/idleTask';
 import SharedPanelTrigger from '@/components/shared/PanelTrigger.vue';
+import { enqueueIdleTask } from '@/utils/idleTask';
 
 interface PanelTriggerHandle {
   focus: (options?: FocusOptions) => void;

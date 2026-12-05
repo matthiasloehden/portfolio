@@ -15,10 +15,8 @@
  * stays independent from Vue and browser listeners.
  */
 
-import { onBeforeUnmount, onMounted, watch } from 'vue';
-
-import { createRuntimeBackgroundSettings } from '@/config/backgrounds/settingsRegistry';
 import { WAVE_MAX_TRAIL_POINTS } from '@/config/backgrounds/definitions/wave';
+import { createRuntimeBackgroundSettings } from '@/config/backgrounds/settingsRegistry';
 import {
   createDefaultBackgroundAnimationSettings,
   createDefaultBackgroundPerformanceSettings,
@@ -33,9 +31,11 @@ import {
 import { BackgroundEnvironment } from '../shared/BackgroundEnvironment';
 import { BackgroundPerformanceRuntime } from '../shared/BackgroundPerformanceRuntime';
 import { BackgroundResizeController } from '../shared/BackgroundResizeController';
+import { WebGLContextLifecycle } from '../shared/WebGLContextLifecycle';
 import { useBackgroundCanvas } from '../shared/useBackgroundCanvas';
 import { useBackgroundPerformanceSettings } from '../shared/useBackgroundPerformanceSettings';
-import { WebGLContextLifecycle } from '../shared/WebGLContextLifecycle';
+import { WaveInteractionTrail, type WavePosition, type WaveTrailPoint } from './WaveInteractionTrail';
+import { WaveRenderer } from './WaveRenderer';
 import {
   CLICK_RIPPLE_LAYERS,
   DEFAULT_RIPPLE_LAYERS,
@@ -44,8 +44,6 @@ import {
   TOUCH_RIPPLE_THROTTLE,
   WAVE_QUALITY_PRESETS,
 } from './config';
-import { WaveInteractionTrail, type WavePosition, type WaveTrailPoint } from './WaveInteractionTrail';
-import { WaveRenderer } from './WaveRenderer';
 
 const props = withDefaults(defineProps<WaveBackgroundProps>(), {
   active: true,

@@ -1,10 +1,4 @@
 import {
-  DISPLAY_PREFERENCES_STORAGE_KEY,
-  DISPLAY_PREFERENCES_VERSION,
-  THEME_PREFERENCE_STORAGE_KEY,
-  THEME_SETTINGS_STORAGE_VERSIONS,
-} from '@/domain/displayPreferences/versioning';
-import {
   DEFAULT_THEME_FONTS,
   DEFAULT_THEME_PRESET_ID,
   THEME_BODY_FONTS,
@@ -12,13 +6,19 @@ import {
   THEME_DISPLAY_FONTS,
   THEME_PRESETS,
 } from '@/config/themes/definitions';
-import { AUTOMATIC_THEME_PRESETS, DEFAULT_THEME_PRESET_PREFERENCE } from '@/config/themes/selection';
 import {
   GOOGLE_FONT_PRECONNECT_ATTRIBUTE,
   GOOGLE_FONT_PRECONNECTS,
   GOOGLE_FONTS_ENDPOINT,
   GOOGLE_FONTS_LINK_ATTRIBUTE,
 } from '@/config/themes/googleFonts';
+import { AUTOMATIC_THEME_PRESETS, DEFAULT_THEME_PRESET_PREFERENCE } from '@/config/themes/selection';
+import {
+  DISPLAY_PREFERENCES_STORAGE_KEY,
+  DISPLAY_PREFERENCES_VERSION,
+  THEME_PREFERENCE_STORAGE_KEY,
+  THEME_SETTINGS_STORAGE_VERSIONS,
+} from '@/domain/displayPreferences/versioning';
 import { DEFAULT_THEME_PREFERENCE } from '@/types/display';
 
 /**

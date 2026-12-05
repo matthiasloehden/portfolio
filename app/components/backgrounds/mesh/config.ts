@@ -1,7 +1,7 @@
 import type { BackgroundQualityPreset, BackgroundTheme } from '@/types/background';
 
-import type { MeshPalette } from './types';
 import { getBackgroundThemeColor, getBackgroundThemeRgb } from '../shared/themeColors';
+import type { MeshPalette } from './types';
 
 export type MeshQualityPreset = BackgroundQualityPreset;
 

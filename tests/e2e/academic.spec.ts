@@ -8,6 +8,7 @@ import {
   servicePanel,
   streamingPanel,
 } from '@/data/content/en/academic';
+
 import { expect, expectHeadingInViewport, expectPageContract, getDisplayHeadingText, test } from './support/app-test';
 
 test.describe('Academic page', () => {

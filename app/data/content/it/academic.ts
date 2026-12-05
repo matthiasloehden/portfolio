@@ -1,6 +1,6 @@
+import { APP_ROUTES } from '@/config/routes';
 import { createCaseStudyListItems } from '@/data/caseStudies';
 import { site } from '@/data/site';
-import { APP_ROUTES } from '@/config/routes';
 import type {
   AcademicAuthenticationPanelContent,
   AcademicCaseStudyContent,

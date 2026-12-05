@@ -4,6 +4,11 @@
   to the initial header bundle.
 -->
 <script setup lang="ts">
+import SharedAccordion from '@/components/shared/Accordion.vue';
+import SharedAccordionGroup from '@/components/shared/AccordionGroup.vue';
+import SharedSelectField from '@/components/shared/form/SelectField.vue';
+import SharedSettingsResetButton from '@/components/shared/form/SettingsResetButton.vue';
+import SharedToggleField from '@/components/shared/form/ToggleField.vue';
 import {
   getBackgroundSettingControls,
   resolveBackgroundSettingsForEditor,
@@ -17,14 +22,10 @@ import type {
   BackgroundSettingKey,
   BackgroundSettingValue,
 } from '@/types/background';
-import SharedAccordion from '@/components/shared/Accordion.vue';
-import SharedAccordionGroup from '@/components/shared/AccordionGroup.vue';
-import SharedSelectField from '@/components/shared/form/SelectField.vue';
-import SharedSettingsResetButton from '@/components/shared/form/SettingsResetButton.vue';
-import SharedToggleField from '@/components/shared/form/ToggleField.vue';
+
 import BackgroundSelectField from './BackgroundSelectField.vue';
-import LanguageSelectField from './LanguageSelectField.vue';
 import SettingsBackgroundFields from './BackgroundSettingsFields.vue';
+import LanguageSelectField from './LanguageSelectField.vue';
 import SettingsPageButton from './SettingsPageButton.vue';
 import ThemeAdvancedSettings from './ThemeAdvancedSettings.vue';
 import ThemeSettingsSection from './ThemeSettingsSection.vue';

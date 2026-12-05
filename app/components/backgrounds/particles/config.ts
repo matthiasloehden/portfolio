@@ -1,4 +1,5 @@
 import type { BackgroundQualityPreset, BackgroundTheme } from '@/types/background';
+
 import { getBackgroundThemeColor } from '../shared/themeColors';
 
 export type ParticleQualityPreset = BackgroundQualityPreset;

@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-
-import type { TubeConnection } from './cooling.types';
+import type { TubeConnection } from './types';
 
 interface Point {
   x: number;

@@ -1,5 +1,4 @@
 import { createBackgroundAnimationSettings } from '@/domain/backgrounds/preferences';
-import { DISPLAY_PREFERENCES_VERSION, isSupportedDisplayPreferencesVersion } from './versioning';
 import { createDefaultThemeSettings, migrateThemeSettings } from '@/domain/themes/settings';
 import {
   BACKGROUND_IDS,
@@ -17,6 +16,7 @@ import {
 } from '@/types/display';
 
 import type { BackgroundSettingsPersistencePolicy } from './contracts';
+import { DISPLAY_PREFERENCES_VERSION, isSupportedDisplayPreferencesVersion } from './versioning';
 
 const BACKGROUND_PREFERENCES = ['auto', ...BACKGROUND_IDS, 'none', 'random'] as const;
 export interface StoredDisplayPreferences extends DisplayPreferencesState {

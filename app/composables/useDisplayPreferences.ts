@@ -6,16 +6,19 @@
  * composable only coordinates Vue state, DOM effects and user actions.
  */
 
-import {
-  createBackgroundSettingOverrides,
-  removeBackgroundSettingOverride,
-  updateBackgroundSettingOverride,
-} from '@/domain/backgrounds/settingOverrides';
+import { resolveBackground } from '@/config/backgrounds/selection';
+import { resolveThemePreset } from '@/config/themes/selection';
 import {
   createBackgroundAnimationSettings,
   createDefaultBackgroundAnimationSettings,
   createDefaultBackgroundPerformanceSettings,
 } from '@/domain/backgrounds/preferences';
+import {
+  createBackgroundSettingOverrides,
+  removeBackgroundSettingOverride,
+  updateBackgroundSettingOverride,
+} from '@/domain/backgrounds/settingOverrides';
+import { createDefaultDisplayPreferences, hasCustomDisplayPreferences } from '@/domain/displayPreferences/defaults';
 import { createDefaultThemeSettings } from '@/domain/themes/settings';
 import {
   clearThemeColorOverrides,
@@ -25,10 +28,6 @@ import {
   updateThemeDisplayFont,
   updateThemePreset,
 } from '@/domain/themes/updates';
-import { resolveBackground } from '@/config/backgrounds/selection';
-import { resolveThemePreset } from '@/config/themes/selection';
-import { createDisplayPreferencesStorage } from '@/utils/displayPreferencesStorage';
-import { createDefaultDisplayPreferences, hasCustomDisplayPreferences } from '@/domain/displayPreferences/defaults';
 import type {
   BackgroundAnimation,
   BackgroundAnimationSettings,
@@ -51,6 +50,7 @@ import type {
   ThemeSettings,
 } from '@/types/theme';
 import { createCoalescedWriter } from '@/utils/coalescedWriter';
+import { createDisplayPreferencesStorage } from '@/utils/displayPreferencesStorage';
 import { applyThemeToDocument } from '@/utils/themeRuntime';
 
 // Renderer updates stay immediate; only rapid slider-driven storage writes are coalesced.

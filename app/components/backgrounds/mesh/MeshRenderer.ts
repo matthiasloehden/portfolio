@@ -14,9 +14,9 @@
  */
 import type { BackgroundRendererContract, BackgroundTheme, MeshSettings } from '@/types/background';
 
-import { buildMeshGeometryWindow, type MeshEdge, type MeshPoint, type MeshTriangle } from './meshGeometry';
 import { smoothstep } from '../shared/math';
 import { getMeshPalette, MESH_CONFIG } from './config';
+import { buildMeshGeometryWindow, type MeshEdge, type MeshPoint, type MeshTriangle } from './meshGeometry';
 import type { MeshPalette, MeshRendererStats, MeshRenderState } from './types';
 
 function clampAlpha(value: number): number {

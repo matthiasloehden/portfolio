@@ -12,9 +12,10 @@
  * frame scheduling remain in TriangleBackground.
  */
 import type { BackgroundRendererContract, BackgroundTheme, TriangleSettings } from '@/types/background';
+
 import { seededRandom } from '../shared/math';
-import { getTrianglePalette, TRIANGLE_CONFIG } from './config';
 import { TriangleHighlightTrail, type TrianglePosition } from './TriangleHighlightTrail';
+import { getTrianglePalette, TRIANGLE_CONFIG } from './config';
 import type { TrianglePalette, TriangleRendererStats } from './types';
 
 interface TriangleTile {

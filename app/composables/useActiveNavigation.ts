@@ -1,5 +1,6 @@
-import type { NavigationItem } from '@/types/content';
 import type { MaybeRefOrGetter } from 'vue';
+
+import type { NavigationItem } from '@/types/content';
 
 export function useActiveNavigation<Item extends NavigationItem>(items: MaybeRefOrGetter<readonly Item[]>) {
   const route = useRoute();

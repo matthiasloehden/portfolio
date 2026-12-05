@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import type { LanguagePreference, SupportedLocale } from '@/config/locales';
-import { AUTOMATIC_LOCALE, getLocaleDefinition, isSupportedLocale, LOCALE_DEFINITIONS } from '@/config/locales';
 import SharedSelectField from '@/components/shared/form/SelectField.vue';
+import { AUTOMATIC_LOCALE, getLocaleDefinition, isSupportedLocale, LOCALE_DEFINITIONS } from '@/config/locales';
+import type { LanguagePreference, SupportedLocale } from '@/config/locales';
+
 import LanguageQualityIndicator from './LanguageQualityIndicator.vue';
 
 const props = defineProps<{

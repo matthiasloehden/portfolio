@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CoolingLoopPanel from '~/components/personal/cooling/CoolingLoopPanel.vue';
+import CoolingLoopPanel from '@/components/personal/cooling/CoolingLoopPanel.vue';
 
 const portfolio = await usePortfolioContent();
 const personal = computed(() => portfolio.value.personal);

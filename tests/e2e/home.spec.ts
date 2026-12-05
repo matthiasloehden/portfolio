@@ -1,7 +1,8 @@
-import { homeAbout, homeCapabilities, homeHero } from '@/data/content/en/home';
-import { site } from '@/data/site';
-import { workHero } from '@/data/content/en/work';
 import { APP_ROUTE_PATHS } from '@/config/routes';
+import { homeAbout, homeCapabilities, homeHero } from '@/data/content/en/home';
+import { workHero } from '@/data/content/en/work';
+import { site } from '@/data/site';
+
 import { expect, expectPageContract, getDisplayHeadingText, test } from './support/app-test';
 
 test.describe('Home page', () => {

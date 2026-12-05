@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { onMounted } from 'vue';
 import { PROTECTED_DOCUMENTS, isProtectedDocumentSlug } from '@/config/protected-documents';
 import { APP_ROUTE_PATHS } from '@/config/routes';
 

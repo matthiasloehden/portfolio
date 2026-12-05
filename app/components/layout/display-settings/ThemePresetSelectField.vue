@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import SharedSelectField from '@/components/shared/form/SelectField.vue';
 import { getThemePreset } from '@/config/themes/definitions';
 import { THEME_PRESET_OPTIONS, resolveThemePreset } from '@/config/themes/selection';
 import type { ThemeMode, ThemePalette, ThemePresetId, ThemePresetPreference } from '@/types/theme';
-import SharedSelectField from '@/components/shared/form/SelectField.vue';
 
 const props = defineProps<{
   modelValue: ThemePresetPreference;

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import type { ThemePreference } from '@/types/display';
 import SharedSelectField from '@/components/shared/form/SelectField.vue';
+import type { ThemePreference } from '@/types/display';
+
 import SettingsPageButton from './SettingsPageButton.vue';
 import ThemePresetSelectField from './ThemePresetSelectField.vue';
 

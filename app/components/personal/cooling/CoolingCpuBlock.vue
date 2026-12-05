@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import CoolingPort from './CoolingPort.vue';
-
-import type { CoolingPortDefinition } from './cooling.types';
+import type { CoolingPortDefinition } from './types';
 
 const ports = [
   { id: 'cpu-top', side: 'top', offset: 50 },

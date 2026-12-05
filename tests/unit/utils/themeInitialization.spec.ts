@@ -1,5 +1,4 @@
 import { Script } from 'node:vm';
-
 import { describe, expect, it } from 'vitest';
 
 import { createThemeInitializationScript } from '@/utils/themeInitialization';

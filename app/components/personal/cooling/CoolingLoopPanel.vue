@@ -1,13 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import type { PersonalCoolingPanelContent } from '@/types/content';
 
 import CoolingMainboard from './CoolingMainboard.vue';
 import CoolingPump from './CoolingPump.vue';
 import CoolingRadiator from './CoolingRadiator.vue';
 import CoolingTubing from './CoolingTubing.vue';
-
-import type { TubeConnection } from './cooling.types';
-import type { PersonalCoolingPanelContent } from '@/types/content';
+import type { TubeConnection } from './types';
 
 defineProps<{
   content: PersonalCoolingPanelContent;

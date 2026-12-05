@@ -1,5 +1,5 @@
-import { site } from '@/data/site';
 import { APP_ROUTES } from '@/config/routes';
+import { site } from '@/data/site';
 import type { HomeAboutContent, HomeCapabilitiesContent, HomeHeroContent } from '@/types/content';
 
 export const homeHero = {

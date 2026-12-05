@@ -1,9 +1,6 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
-
 import CoolingPort from './CoolingPort.vue';
-
-import type { CoolingPortDefinition } from './cooling.types';
+import type { CoolingPortDefinition } from './types';
 
 type MemorySide = 'top' | 'left' | 'right';
 

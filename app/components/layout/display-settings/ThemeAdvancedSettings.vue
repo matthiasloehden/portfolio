@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { resolveThemePalette } from '@/domain/themes/settings';
+
 import ThemeSettingsFields from './ThemeSettingsFields.vue';
 
 const {

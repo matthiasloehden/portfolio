@@ -1,4 +1,5 @@
 import type { SupportedLocale } from '@/config/locales';
+
 import type { EnglishContent } from './en';
 
 export type PortfolioContent = EnglishContent;

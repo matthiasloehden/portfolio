@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import SharedSelectField from '@/components/shared/form/SelectField.vue';
 import { BACKGROUND_OPTIONS, resolveBackground } from '@/config/backgrounds/selection';
 import type { BackgroundId, BackgroundPreference } from '@/types/background';
-import SharedSelectField from '@/components/shared/form/SelectField.vue';
+
 import BackgroundPreviewIcon from './BackgroundPreviewIcon.vue';
 
 const props = defineProps<{

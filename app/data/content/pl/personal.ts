@@ -1,5 +1,5 @@
-import { site } from '@/data/site';
 import { createCaseStudyListItems } from '@/data/caseStudies';
+import { site } from '@/data/site';
 import type {
   LearningGroup,
   OpenSourceContribution,

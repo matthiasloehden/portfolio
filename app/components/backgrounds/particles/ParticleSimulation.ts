@@ -9,8 +9,8 @@ import { GPUComputationRenderer, type Variable } from 'three/addons/misc/GPUComp
 
 import type { BackgroundAnimationSettings, ParticleSettings } from '@/types/background';
 
-import { PARTICLE_CONFIG } from './config';
 import type { InteractionState } from './InteractionManager';
+import { PARTICLE_CONFIG } from './config';
 import { particleFragmentShader, particleVertexShader, positionShader, velocityShader } from './shaders';
 
 export class ParticleSimulation {

@@ -3,6 +3,7 @@ import { workHero as spanishWorkHero, workMeta as spanishWorkMeta } from '@/data
 import { workHero as frenchWorkHero, workMeta as frenchWorkMeta } from '@/data/content/fr/work';
 import { workHero as italianWorkHero, workMeta as italianWorkMeta } from '@/data/content/it/work';
 import { workHero as polishWorkHero, workMeta as polishWorkMeta } from '@/data/content/pl/work';
+
 import { expect, getDisplayHeadingText, test, waitForApp } from './support/app-test';
 import { openDisplaySettings } from './support/display-settings';
 
