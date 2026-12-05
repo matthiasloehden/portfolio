@@ -4,7 +4,7 @@ import { workHero as frenchWorkHero, workMeta as frenchWorkMeta } from '@/data/c
 import { workHero as italianWorkHero, workMeta as italianWorkMeta } from '@/data/content/it/work';
 import { workHero as polishWorkHero, workMeta as polishWorkMeta } from '@/data/content/pl/work';
 
-import { expect, getDisplayHeadingText, test, waitForApp } from './support/app-test';
+import { appPath, expect, getDisplayHeadingText, test, waitForApp } from './support/app-test';
 import { openDisplaySettings } from './support/display-settings';
 
 const machineTranslatedLocales = [
@@ -17,7 +17,7 @@ const machineTranslatedLocales = [
 test.describe('Localization', () => {
   for (const locale of machineTranslatedLocales) {
     test(`serves the ${locale.code} content and metadata on its localized route`, async ({ page }) => {
-      await page.goto(`/${locale.code}/work`);
+      await page.goto(appPath(`/${locale.code}/work`));
       await waitForApp(page);
 
       await expect(page.locator('html')).toHaveAttribute('lang', locale.language);
@@ -29,7 +29,7 @@ test.describe('Localization', () => {
   }
 
   test('switches language in display settings while preserving the current page', async ({ page }, testInfo) => {
-    await page.goto('/work');
+    await page.goto(appPath('/work'));
     await waitForApp(page);
 
     let dialog = await openDisplaySettings(page);
@@ -46,7 +46,7 @@ test.describe('Localization', () => {
     ).toBeVisible();
     await page.getByRole('listbox').getByRole('option', { name: 'Deutsch', exact: true }).click();
 
-    await expect(page).toHaveURL((url) => url.pathname === '/de/work');
+    await expect(page).toHaveURL((url) => url.pathname === appPath('/de/work'));
     await expect(page.locator('html')).toHaveAttribute('lang', 'de-DE');
     await expect(page).toHaveTitle(workMeta.title);
     await expect(page.getByRole('heading', { level: 1, name: getDisplayHeadingText(workHero.title) })).toBeVisible();
@@ -75,7 +75,7 @@ test.describe('Localization', () => {
     await expect(restoreDefaults).toBeEnabled();
     await restoreDefaults.click();
 
-    await expect(page).toHaveURL((url) => url.pathname === '/work');
+    await expect(page).toHaveURL((url) => url.pathname === appPath('/work'));
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
   });
 
@@ -85,20 +85,20 @@ test.describe('Localization', () => {
       Object.defineProperty(navigator, 'languages', { get: () => ['es-MX', 'en-US'] });
     });
 
-    await page.goto('/work');
+    await page.goto(appPath('/work'));
     await waitForApp(page);
-    await expect(page).toHaveURL((url) => url.pathname === '/work');
+    await expect(page).toHaveURL((url) => url.pathname === appPath('/work'));
 
     let dialog = await openDisplaySettings(page);
     await dialog.getByRole('combobox', { name: 'Language', exact: true }).click();
     await page.getByRole('listbox').getByRole('option', { name: 'Auto', exact: true }).click();
 
-    await expect(page).toHaveURL((url) => url.pathname === '/es/work');
+    await expect(page).toHaveURL((url) => url.pathname === appPath('/es/work'));
     await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES');
 
     await page.reload();
     await waitForApp(page);
-    await expect(page).toHaveURL((url) => url.pathname === '/es/work');
+    await expect(page).toHaveURL((url) => url.pathname === appPath('/es/work'));
 
     dialog = await openDisplaySettings(page, {
       open: 'Abrir configuración de pantalla',
@@ -108,10 +108,10 @@ test.describe('Localization', () => {
     await expect(dialog.getByRole('combobox', { name: 'Idioma', exact: true })).toContainText('Auto');
     await dialog.getByRole('button', { name: 'Restaurar la configuración predeterminada' }).click();
 
-    await expect(page).toHaveURL((url) => url.pathname === '/work');
+    await expect(page).toHaveURL((url) => url.pathname === appPath('/work'));
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
     await page.reload();
     await waitForApp(page);
-    await expect(page).toHaveURL((url) => url.pathname === '/work');
+    await expect(page).toHaveURL((url) => url.pathname === appPath('/work'));
   });
 });

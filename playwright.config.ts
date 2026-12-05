@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+import { STATIC_ARTIFACT_MODE, TEST_BASE_PATH } from './tests/e2e/support/paths';
+
 export default defineConfig({
   testDir: './tests/e2e',
   forbidOnly: Boolean(process.env.CI),
@@ -12,7 +14,7 @@ export default defineConfig({
   },
   reporter: 'line',
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: `http://127.0.0.1:4173${TEST_BASE_PATH}`,
     headless: true,
     launchOptions: {
       args: ['--use-gl=angle', '--use-angle=swiftshader-webgl', '--enable-unsafe-swiftshader'],
@@ -36,12 +38,12 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'yarn dev --host 127.0.0.1 --port 4173',
+    command: STATIC_ARTIFACT_MODE ? 'yarn serve:static' : 'yarn dev --host 127.0.0.1 --port 4173',
     env: {
-      NUXT_APP_BASE_URL: '/',
+      NUXT_APP_BASE_URL: TEST_BASE_PATH,
     },
-    url: 'http://127.0.0.1:4173/',
-    reuseExistingServer: !process.env.CI,
+    url: `http://127.0.0.1:4173${TEST_BASE_PATH}`,
+    reuseExistingServer: !process.env.CI && !STATIC_ARTIFACT_MODE,
     timeout: 120_000,
   },
 });

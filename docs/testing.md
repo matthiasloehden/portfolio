@@ -17,3 +17,16 @@ Lighthouse is a manual workflow. It is not a deployment gate. Automated accessib
 ## Physical mobile procedure
 
 Use a fresh browser profile. Check first paint and hydration, all pages, locale changes and settings persistence. Change scenes repeatedly and check crossfades. Scroll for several minutes in each scene. Compare particle taps with native scrolling and cancellation. Check pause/resume, orientation changes, manual quality presets and automatic quality. Confirm inactive scenes retain their canvas without continuous simulation. Measure frame intervals and GPU cost on the device before making performance claims.
+
+## Generated deployment artifact
+
+For the GitHub Pages base path, generate and test the same files:
+
+```sh
+NUXT_APP_BASE_URL=/portfolio/ yarn generate
+NUXT_APP_BASE_URL=/portfolio/ yarn test:e2e:static
+```
+
+Static mode starts the local artifact server. It serves directory indexes and assets under the configured prefix and returns 404 for missing pages; it has no SPA fallback. Test navigation and URL assertions use `appPath` so a leading slash cannot discard that prefix. `yarn test:e2e` retains development-server mode.
+
+CI generates once, runs Chromium against that output, then uploads it for deployment. Deployment requires `main` and successful static/browser jobs. The manual Lighthouse job uses the same server and configured prefix. Manual auto-fix stages tracked changes only, checks them before committing, and explicitly dispatches CI because GITHUB_TOKEN pushes do not emit push workflows.

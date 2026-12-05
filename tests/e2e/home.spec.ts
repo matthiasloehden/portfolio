@@ -3,7 +3,7 @@ import { homeAbout, homeCapabilities, homeHero } from '@/data/content/en/home';
 import { workHero } from '@/data/content/en/work';
 import { site } from '@/data/site';
 
-import { expect, expectPageContract, getDisplayHeadingText, test } from './support/app-test';
+import { appPath, expect, expectPageContract, getDisplayHeadingText, test } from './support/app-test';
 
 test.describe('Home page', () => {
   test('introduces the profile and provides the three capability paths', async ({ page }) => {
@@ -35,13 +35,13 @@ test.describe('Home page', () => {
     for (const capability of homeCapabilities.items) {
       await expect(
         capabilities.getByRole('link', { name: `View ${capability.title} section`, exact: true }),
-      ).toHaveAttribute('href', APP_ROUTE_PATHS[capability.to.name]);
+      ).toHaveAttribute('href', appPath(APP_ROUTE_PATHS[capability.to.name]));
     }
 
     const firstCapability = homeCapabilities.items[0];
     if (!firstCapability) throw new Error('The home page must have a capability');
     await capabilities.getByRole('link', { name: `View ${firstCapability.title} section`, exact: true }).click();
-    await expect(page).toHaveURL((url) => url.pathname === APP_ROUTE_PATHS[firstCapability.to.name]);
+    await expect(page).toHaveURL((url) => url.pathname === appPath(APP_ROUTE_PATHS[firstCapability.to.name]));
     await expect(page.getByRole('heading', { level: 1, name: getDisplayHeadingText(workHero.title) })).toBeVisible();
   });
 });

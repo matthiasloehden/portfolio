@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { expect, test, waitForApp } from './support/app-test';
+import { appPath, expect, test, waitForApp } from './support/app-test';
 
 async function installControlledIdleCallbacks(page: Page): Promise<void> {
   await page.addInitScript(() => {
@@ -45,7 +45,7 @@ test.describe('Idle loading', () => {
   test.beforeEach(async ({ page }) => installControlledIdleCallbacks(page));
 
   test('loads the active background immediately and prewarms the others during idle', async ({ page }) => {
-    await page.goto('/work');
+    await page.goto(appPath('/work'));
     await waitForApp(page);
     await expect(page.locator('.background-scene')).toHaveCount(1);
     await expect(page.locator('.triangle-background.background-scene-active')).toBeVisible();
@@ -61,7 +61,7 @@ test.describe('Idle loading', () => {
   });
 
   test('loads and mounts display settings during idle without showing the dialog', async ({ page }) => {
-    await page.goto('/work');
+    await page.goto(appPath('/work'));
     await waitForApp(page);
 
     await expect(page.getByRole('button', { name: 'Open display settings' })).toBeVisible();
@@ -80,7 +80,7 @@ test.describe('Idle loading', () => {
   });
 
   test('loads and opens display settings when clicked before idle', async ({ page }) => {
-    await page.goto('/work');
+    await page.goto(appPath('/work'));
     await waitForApp(page);
 
     await expect(page.locator('#display-settings')).toHaveCount(0);

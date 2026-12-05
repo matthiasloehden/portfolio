@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 
-import { expect, test, waitForApp } from './support/app-test';
+import { appPath, expect, test, waitForApp } from './support/app-test';
 import { expandSettingsAccordion, openDisplaySettings } from './support/display-settings';
 
 const GOOGLE_FONTS_STYLESHEET_SELECTOR = 'link[data-portfolio-google-fonts]';
@@ -67,7 +67,7 @@ async function selectThemePreset(dialog: Locator, preset: string | RegExp): Prom
 
 test.describe('Display settings', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/work');
+    await page.goto(appPath('/work'));
     await waitForApp(page);
     await openDisplaySettings(page);
   });
@@ -587,7 +587,7 @@ test('migrates one representative legacy background override into the versioned 
     );
   });
 
-  await page.goto('/work');
+  await page.goto(appPath('/work'));
   await waitForApp(page);
   const dialog = await openDisplaySettings(page);
   await expect(getSelect(dialog, 'Background')).toHaveText('Triangles');
@@ -649,7 +649,7 @@ test('replaces deprecated font profiles without losing versioned preferences', a
     );
   });
 
-  await page.goto('/work');
+  await page.goto(appPath('/work'));
   await waitForApp(page);
 
   await expect(page.locator('html')).toHaveAttribute('data-theme-preset', 'aurora');
@@ -677,7 +677,7 @@ test('replaces deprecated font profiles without losing versioned preferences', a
 });
 
 test('restores an empty committed numeric field and preserves experimental entries', async ({ page }) => {
-  await page.goto('/work');
+  await page.goto(appPath('/work'));
   await waitForApp(page);
   const dialog = await openDisplaySettings(page);
   await openTriangleAppearanceSettings(dialog);

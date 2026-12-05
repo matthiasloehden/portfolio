@@ -4,7 +4,7 @@ import { APP_ROUTE_PATHS } from '@/config/routes';
 import { workHero, workMeta } from '@/data/content/en/work';
 import { siteNavigation } from '@/data/site';
 
-import { expect, expectPageContract, getDisplayHeadingText, test, waitForApp } from './support/app-test';
+import { appPath, expect, expectPageContract, getDisplayHeadingText, test, waitForApp } from './support/app-test';
 
 function routeAt(index: number): { label: string; to: string } {
   const route = siteNavigation.filter((item) => item.to)[index];
@@ -67,7 +67,7 @@ test.describe('Shared navigation', () => {
     await expectActiveNavigationStyle(activeHeaderLink, isMobile);
 
     await mainNavigation.getByRole('link', { name: academicRoute.label, exact: true }).click();
-    await expect(page).toHaveURL((url) => url.pathname === academicRoute.to);
+    await expect(page).toHaveURL((url) => url.pathname === appPath(academicRoute.to));
     await expect(page.locator('main#content').locator('..')).toHaveCSS('opacity', '1');
 
     if (isMobile) {
@@ -89,7 +89,7 @@ test.describe('Shared navigation', () => {
       navigation.scrollIntoView({ behavior: 'instant', block: 'center' }),
     );
     await footerNavigation.getByRole('link', { name: personalRoute.label, exact: true }).click();
-    await expect(page).toHaveURL((url) => url.pathname === personalRoute.to);
+    await expect(page).toHaveURL((url) => url.pathname === appPath(personalRoute.to));
     await expect(footerNavigation.getByRole('link', { name: personalRoute.label, exact: true })).toHaveAttribute(
       'aria-current',
       'page',
@@ -97,7 +97,7 @@ test.describe('Shared navigation', () => {
   });
 
   test('adapts the main navigation to the current viewport', async ({ page }, testInfo) => {
-    await page.goto(academicRoute.to);
+    await page.goto(appPath(academicRoute.to));
     await waitForApp(page);
 
     const menu = page.locator('#site-navigation');
@@ -136,7 +136,7 @@ test.describe('Shared navigation', () => {
 
     await page.getByRole('button', { name: 'Open navigation' }).click();
     await menu.getByRole('link', { name: workRoute.label, exact: true }).click();
-    await expect(page).toHaveURL((url) => url.pathname === workRoute.to);
+    await expect(page).toHaveURL((url) => url.pathname === appPath(workRoute.to));
     await expect(menu).toBeHidden();
     await expect(page.getByRole('button', { name: 'Open navigation' })).toHaveAttribute('aria-expanded', 'false');
   });

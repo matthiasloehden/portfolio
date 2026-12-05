@@ -1,10 +1,12 @@
-const baseUrl = process.env.LHCI_BASE_URL || 'http://localhost:4173';
+const baseUrl = process.env.LHCI_BASE_URL || 'http://127.0.0.1:4173';
+const basePath = (process.env.NUXT_APP_BASE_URL || '/').replace(/\/$/, '');
 
 module.exports = {
   ci: {
     collect: {
-      staticDistDir: './.output/public',
-      url: [`${baseUrl}/`, `${baseUrl}/work/`, `${baseUrl}/academic/`, `${baseUrl}/personal/`],
+      startServerCommand: 'yarn serve:static',
+      startServerReadyPattern: 'Static site ready',
+      url: ['', 'work/', 'academic/', 'personal/'].map((path) => `${baseUrl}${basePath}/${path}`),
       numberOfRuns: 3,
     },
     upload: {

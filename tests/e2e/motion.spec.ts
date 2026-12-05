@@ -1,11 +1,11 @@
 import { streamingCase } from '@/data/content/en/academic';
 import { hardwareSection } from '@/data/content/en/personal';
 
-import { expect, getDisplayHeadingText, test, waitForApp } from './support/app-test';
+import { appPath, expect, getDisplayHeadingText, test, waitForApp } from './support/app-test';
 
 test.describe('Motion preferences and scroll reveal', () => {
   test('reveals content again whenever it re-enters the viewport', async ({ page }) => {
-    await page.goto('/academic');
+    await page.goto(appPath('/academic'));
     await waitForApp(page);
 
     const target = page.locator(`#${streamingCase.id} header [data-reveal="up"]`).first();
@@ -24,7 +24,7 @@ test.describe('Motion preferences and scroll reveal', () => {
 
   test('shows reveal content immediately when reduced motion is requested', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/personal');
+    await page.goto(appPath('/personal'));
     await waitForApp(page);
 
     await expect.poll(() => page.locator('[data-reveal]:not(.is-revealed)').count()).toBe(0);
@@ -35,7 +35,7 @@ test.describe('Motion preferences and scroll reveal', () => {
 });
 
 test('responds to motion changes in both directions and keeps new route content visible', async ({ page }) => {
-  await page.goto('/academic');
+  await page.goto(appPath('/academic'));
   await waitForApp(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect.poll(() => page.locator('[data-reveal]:not(.is-revealed)').count()).toBe(0);
@@ -49,7 +49,7 @@ test('responds to motion changes in both directions and keeps new route content 
 });
 
 test('uses component delays and resets nested reveal defaults', async ({ page }) => {
-  await page.goto('/');
+  await page.goto(appPath('/'));
   await waitForApp(page);
   const delayed = page.locator('[data-reveal][class*="--reveal-delay"]').first();
   await expect(delayed).toBeAttached();

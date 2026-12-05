@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page, TestInfo } from '@playwright/test';
 
-import { expect, test, waitForApp } from './support/app-test';
+import { appPath, expect, test, waitForApp } from './support/app-test';
 import { expandSettingsAccordion, openDisplaySettings } from './support/display-settings';
 import { SITE_PAGES, THEMES } from './support/pages';
 
@@ -38,7 +38,7 @@ test.describe('Accessibility', () => {
           localStorage.setItem('portfolio-theme', selectedTheme);
         }, theme);
 
-        await page.goto(sitePage.path, { waitUntil: 'domcontentloaded' });
+        await page.goto(appPath(sitePage.path), { waitUntil: 'domcontentloaded' });
         await waitForApp(page);
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
@@ -51,7 +51,7 @@ test.describe('Accessibility', () => {
     page,
   }, testInfo) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/work');
+    await page.goto(appPath('/work'));
     await waitForApp(page);
 
     const dialog = await openDisplaySettings(page);
@@ -83,7 +83,7 @@ test.describe('Accessibility', () => {
 });
 
 test('application previews expose descriptive groups without fake navigation landmarks', async ({ page }) => {
-  await page.goto('/work');
+  await page.goto(appPath('/work'));
   await waitForApp(page);
   const preview = page.getByRole('group', { name: 'Learning platform interface preview', exact: true });
   await expect(preview).toBeAttached();

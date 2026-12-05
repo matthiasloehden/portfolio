@@ -3,6 +3,8 @@ import { expect, test as base, type Page } from '@playwright/test';
 import { createDefaultDisplayPreferences } from '@/domain/displayPreferences/defaults';
 import { encodeDisplayPreferences } from '@/domain/displayPreferences/schema';
 
+import { appPath } from './paths';
+
 type AppFixtures = {
   runtimeErrorGuard: void;
   seedPreferences: boolean;
@@ -86,7 +88,7 @@ type PageContract = {
  * details.
  */
 export async function expectPageContract(page: Page, contract: PageContract): Promise<void> {
-  await page.goto(contract.path);
+  await page.goto(appPath(contract.path));
   await waitForApp(page);
 
   await expect(page).toHaveTitle(contract.title);
@@ -116,3 +118,5 @@ export async function expectHeadingInViewport(page: Page, name: string | RegExp)
   const heading = page.getByRole('heading', { name });
   await expect(heading).toBeInViewport();
 }
+
+export { appPath } from './paths';

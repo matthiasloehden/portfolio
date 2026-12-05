@@ -2,12 +2,12 @@ import { createDefaultDisplayPreferences } from '@/domain/displayPreferences/def
 import { encodeDisplayPreferences } from '@/domain/displayPreferences/schema';
 import { DISPLAY_PREFERENCES_STORAGE_KEY } from '@/domain/displayPreferences/versioning';
 
-import { expect, test, waitForApp } from './support/app-test';
+import { appPath, expect, test, waitForApp } from './support/app-test';
 
 test.use({ seedPreferences: false, locale: 'en-US', colorScheme: 'light' });
 
 test('a fresh visitor receives the product defaults through hydration', async ({ page }) => {
-  await page.goto('/');
+  await page.goto(appPath('/'));
   await waitForApp(page);
 
   const root = page.locator('html');
