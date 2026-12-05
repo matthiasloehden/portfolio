@@ -5,6 +5,8 @@ import { resolveThemePalette } from '@/domain/themes/settings';
 import type { ThemeMode, ThemePresetId, ThemeSettings } from '@/types/theme';
 import { syncSelectedGoogleFonts } from '@/utils/googleFonts';
 
+const generations = new WeakMap<HTMLElement, number>();
+
 export function applyThemeToDocument(
   settings: ThemeSettings,
   mode: ThemeMode,
@@ -12,6 +14,8 @@ export function applyThemeToDocument(
   transition = false,
 ): void {
   const root = document.documentElement;
+  const generation = (generations.get(root) ?? 0) + 1;
+  generations.set(root, generation);
   const palette = resolveThemePalette(settings, mode, preset);
   const displayFont = getThemeDisplayFont(settings.fonts.display);
   const bodyFont = getThemeBodyFont(settings.fonts.body);
@@ -19,6 +23,7 @@ export function applyThemeToDocument(
   syncSelectedGoogleFonts(settings);
 
   function apply(): void {
+    if (generations.get(root) !== generation) return;
     root.dataset.theme = mode;
     root.dataset.themePreset = preset;
     root.dataset.themePresetPreference = settings.preset;
