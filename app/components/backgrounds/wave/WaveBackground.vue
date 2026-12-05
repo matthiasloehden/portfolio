@@ -115,7 +115,7 @@ function renderFrame(now: number): void {
     if (!runtime || webglContext?.lost) return;
 
     interactionTrail.removeExpired(now, runtimeSettings.trailLifetime);
-    runtime.render(now, interactionTrail.points, runtimeSettings);
+    runtime.render(now, interactionTrail.points, runtimeSettings, true);
 
     const qualityChange = performanceRuntime?.recordFrame(now);
 

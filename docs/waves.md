@@ -27,3 +27,5 @@ Each grid axis has at least one interval, including when its extent is smaller t
 At the maximum extent and minimum spacing/step, geometry contains 2,505,000 vertices and about 38.2 MiB of raw attributes before GPU copies. Experimental combinations remain available. Only extent, grid spacing and vertex spacing rebuild geometry; uniform changes reuse it. Replaced geometry is disposed.
 
 Trails preserve insertion order for capacity eviction. Layered effects can insert older timestamps after newer ones, so expiry compacts all surviving points in place without sorting. Wave retains points at exact lifetime equality; Triangles expires them. Long triangle segments generate only the final samples that can fit in the bounded trail.
+
+Only continuous scene frames advance the idle phase. Theme and resize frames reuse that phase. Stopping the loop resets its timestamp baseline, so restoration cannot add a hidden-tab interval. Ripple age remains based on its insertion timestamp.

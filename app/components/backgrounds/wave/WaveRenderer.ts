@@ -32,6 +32,9 @@ export class WaveRenderer implements BackgroundRendererContract<WaveRendererStat
   private settings: WaveSettings | null = null;
   private cameraWidth = 0;
   private cameraHeight = 0;
+  private idleEnabled = false;
+  private elapsedIdleSeconds = 0;
+  private previousIdleFrameMs: number | null = null;
 
   private readonly trailData: Uint8Array;
   private readonly raycaster = new THREE.Raycaster();
@@ -182,6 +185,8 @@ export class WaveRenderer implements BackgroundRendererContract<WaveRendererStat
   }
 
   setMotion(idleEnabled: boolean, interactionEnabled: boolean): void {
+    if (this.idleEnabled !== idleEnabled) this.previousIdleFrameMs = null;
+    this.idleEnabled = idleEnabled;
     if (!this.material) return;
 
     if (this.material.uniforms.uIdleMotion) {
@@ -194,17 +199,22 @@ export class WaveRenderer implements BackgroundRendererContract<WaveRendererStat
   }
 
   setAnimationLoop(callback: ((time: number) => void) | null): void {
+    if (callback === null) this.previousIdleFrameMs = null;
     this.renderer?.setAnimationLoop(callback);
   }
 
-  render(now: number, trail: readonly WaveTrailPoint[], settings: WaveSettings): void {
+  render(now: number, trail: readonly WaveTrailPoint[], settings: WaveSettings, advanceIdle = false): void {
     if (!this.renderer || !this.scene || !this.camera || !this.material || !this.trailTexture) return;
 
     this.updateTrailTexture(now, trail, settings);
 
-    if (this.material.uniforms.uTime) {
-      this.material.uniforms.uTime.value = now / 1_000;
+    if (advanceIdle && this.idleEnabled) {
+      if (this.previousIdleFrameMs !== null) {
+        this.elapsedIdleSeconds += Math.max(0, now - this.previousIdleFrameMs) / 1000;
+      }
+      this.previousIdleFrameMs = now;
     }
+    if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = this.elapsedIdleSeconds;
 
     this.renderer.instance.render(this.scene, this.camera);
   }
