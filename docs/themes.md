@@ -142,3 +142,5 @@ These scenarios exercise the integrated storage, DOM, CSS-variable, and accessib
 should target new behavior rather than duplicate the static registry data.
 
 Legacy keys are removed only after the replacement document is stored successfully. Storage failures remain non-fatal and migrated preferences remain usable in memory. An unsupported future document is preserved: this client uses defaults and does not overwrite that document, even after local edits. Explicit reset removes it and permits persistence again.
+
+The inline first-paint script and runtime decoder share a self-contained document-acceptance predicate. The script embeds that predicate with small version/background rules; it does not embed the scene settings registry. Both paths reject incomplete documents before reading theme settings, sanitize theme values and normalize valid hex overrides to lowercase. Behavioral VM tests compare the resulting tokens and font IDs.

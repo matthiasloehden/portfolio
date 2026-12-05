@@ -19,6 +19,7 @@ import {
   THEME_PREFERENCE_STORAGE_KEY,
   THEME_SETTINGS_STORAGE_VERSIONS,
 } from '@/domain/displayPreferences/versioning';
+import { acceptsDisplayPreferencesDocument, DISPLAY_PREFERENCES_DOCUMENT_RULES } from '@/domain/displayPreferences/documentAcceptance';
 import { DEFAULT_THEME_PREFERENCE } from '@/types/display';
 
 /**
@@ -28,6 +29,7 @@ import { DEFAULT_THEME_PREFERENCE } from '@/types/display';
  */
 export function createThemeInitializationScript(): string {
   const config = {
+    documentRules: DISPLAY_PREFERENCES_DOCUMENT_RULES,
     presets: Object.fromEntries(THEME_PRESETS.map((preset) => [preset.id, preset.palettes])),
     fonts: {
       display: Object.fromEntries(THEME_DISPLAY_FONTS.map((font) => [font.id, font.family])),
@@ -60,6 +62,7 @@ export function createThemeInitializationScript(): string {
 
   return `(() => {
     const config = ${serializedConfig};
+    const acceptsDocument = ${acceptsDisplayPreferencesDocument.toString()};
     const root = document.documentElement;
     const hexColor = /^#[\\da-f]{6}(?:[\\da-f]{2})?$/i;
     let themePreference;
@@ -69,9 +72,11 @@ export function createThemeInitializationScript(): string {
     try {
       themePreference = localStorage.getItem(config.storage.themePreferenceKey);
       const storedDocument = JSON.parse(localStorage.getItem(config.storage.preferencesKey) || 'null');
-      if (config.storage.themeSettingsVersions.includes(storedDocument?.version)) {
+      if (acceptsDocument(storedDocument, config.documentRules) &&
+          config.storage.themeSettingsVersions.includes(storedDocument.version)) {
         storedVersion = storedDocument.version;
-        storedSettings = storedDocument.themeSettings;
+        const candidate = storedDocument.themeSettings;
+        storedSettings = candidate && typeof candidate === 'object' && !Array.isArray(candidate) ? candidate : undefined;
       }
     } catch {}
 
@@ -169,7 +174,7 @@ export function createThemeInitializationScript(): string {
       const override = overrides[token];
       root.style.setProperty(
         variable,
-        typeof override === 'string' && hexColor.test(override) ? override : palette[token],
+        typeof override === 'string' && hexColor.test(override) ? override.toLowerCase() : palette[token],
       );
     }
 

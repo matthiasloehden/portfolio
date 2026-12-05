@@ -16,7 +16,8 @@ import {
 } from '@/types/display';
 
 import type { BackgroundSettingsPersistencePolicy } from './contracts';
-import { DISPLAY_PREFERENCES_VERSION, isSupportedDisplayPreferencesVersion } from './versioning';
+import { DISPLAY_PREFERENCES_VERSION } from './versioning';
+import { acceptsDisplayPreferencesDocument, DISPLAY_PREFERENCES_DOCUMENT_RULES } from './documentAcceptance';
 
 const BACKGROUND_PREFERENCES = ['auto', ...BACKGROUND_IDS, 'none', 'random'] as const;
 export interface StoredDisplayPreferences extends DisplayPreferencesState {
@@ -89,7 +90,7 @@ export function decodeDisplayPreferences(
   value: unknown,
   backgroundSettings: BackgroundSettingsPersistencePolicy,
 ): DecodedDisplayPreferences | undefined {
-  if (!isRecord(value) || !isSupportedDisplayPreferencesVersion(value.version)) return undefined;
+  if (!acceptsDisplayPreferencesDocument(value, DISPLAY_PREFERENCES_DOCUMENT_RULES)) return undefined;
 
   const backgroundPreference = decodeBackgroundPreference(value.backgroundPreference);
   const backgroundAnimations = decodeBackgroundAnimations(value.backgroundAnimations);
