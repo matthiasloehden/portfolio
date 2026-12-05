@@ -64,3 +64,19 @@ describe('TriangleHighlightTrail', () => {
     expect(trail.pointCount).toBe(0);
   });
 });
+
+it('expires backdated points behind live points at the strict lifetime boundary', () => {
+  const trail = new TriangleHighlightTrail({ maxPoints: 10, pointSpacing: 10 });
+  trail.addPoint({ x: 0, worldY: 0 }, 1, 150);
+  trail.addPoint({ x: 0, worldY: 0 }, 1, 0);
+  trail.removeExpired(100, 100);
+  expect(trail.pointCount).toBe(1);
+});
+
+it('keeps only the final original samples of long segments', () => {
+  const trail = new TriangleHighlightTrail({ maxPoints: 3, pointSpacing: 10 });
+  trail.addSegment({ x: 0, worldY: 0 }, { x: 1000, worldY: 0 }, 1, 1000);
+  expect(trail.pointCount).toBe(3);
+  expect(trail.getInfluence({ x: 980, worldY: 0 }, 1000, { radius: 1, lifetime: 100, strength: 1 }))
+    .toBeCloseTo((1 - 14 / 100) ** 2);
+});

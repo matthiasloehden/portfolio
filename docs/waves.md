@@ -25,3 +25,5 @@ Internal rendering constants and adaptive thresholds live in `config.ts`; editab
 Each grid axis has at least one interval, including when its extent is smaller than the selected spacing. Segment counts determine exact position and strength buffer sizes before allocation. Attributes use those Float32 arrays directly; no boxed intermediate arrays or per-segment tuples are required. Vertex order and every-fifth-line strength remain unchanged.
 
 At the maximum extent and minimum spacing/step, geometry contains 2,505,000 vertices and about 38.2 MiB of raw attributes before GPU copies. Experimental combinations remain available. Only extent, grid spacing and vertex spacing rebuild geometry; uniform changes reuse it. Replaced geometry is disposed.
+
+Trails preserve insertion order for capacity eviction. Layered effects can insert older timestamps after newer ones, so expiry compacts all surviving points in place without sorting. Wave retains points at exact lifetime equality; Triangles expires them. Long triangle segments generate only the final samples that can fit in the bounded trail.

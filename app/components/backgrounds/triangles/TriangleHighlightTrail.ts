@@ -43,6 +43,7 @@ export class TriangleHighlightTrail {
   }
 
   addSegment(from: TrianglePosition, to: TrianglePosition, strength: number, now: number): void {
+    if (this.options.maxPoints <= 0) return;
     const distance = Math.hypot(to.x - from.x, to.worldY - from.worldY);
 
     if (distance < 1) {
@@ -52,7 +53,8 @@ export class TriangleHighlightTrail {
 
     const steps = Math.max(1, Math.ceil(distance / this.options.pointSpacing));
 
-    for (let index = 1; index <= steps; index += 1) {
+    // Earlier samples would be evicted immediately; retain the original interpolation and time offsets.
+    for (let index = Math.max(1, steps - this.options.maxPoints + 1); index <= steps; index += 1) {
       const progress = index / steps;
       this.addPoint(
         {
@@ -76,20 +78,15 @@ export class TriangleHighlightTrail {
 
   hasActivePoint(now: number, lifetime: number): boolean {
     this.removeExpired(now, lifetime);
-    const newest = this.points[this.points.length - 1];
-    return newest !== undefined && now - newest.time < lifetime;
+    return this.points.length > 0;
   }
 
   removeExpired(now: number, lifetime: number): void {
-    let firstValidIndex = 0;
-
-    while (firstValidIndex < this.points.length) {
-      const point = this.points[firstValidIndex];
-      if (!point || now - point.time < lifetime) break;
-      firstValidIndex += 1;
+    let write = 0;
+    for (const point of this.points) {
+      if (now - point.time < lifetime) this.points[write++] = point;
     }
-
-    if (firstValidIndex > 0) this.points.splice(0, firstValidIndex);
+    this.points.length = write;
   }
 
   getInfluence(position: TrianglePosition, now: number, options: TriangleHighlightInfluenceOptions): number {

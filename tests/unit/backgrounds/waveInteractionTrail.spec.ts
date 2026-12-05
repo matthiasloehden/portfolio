@@ -49,3 +49,12 @@ describe('WaveInteractionTrail', () => {
     expect(trail.length).toBe(0);
   });
 });
+
+// Backdated ripple layers need not follow creation-time order.
+it('removes expired points after a live point and preserves the exact boundary', () => {
+  const trail = new WaveInteractionTrail();
+  trail.add({ x: 1, z: 1, createdAt: 100, velocity: 1 }, 10);
+  trail.add({ x: 2, z: 2, createdAt: 0, velocity: 1 }, 10);
+  trail.removeExpired(200, 100);
+  expect(trail.points.map((point) => point.x)).toEqual([1]);
+});

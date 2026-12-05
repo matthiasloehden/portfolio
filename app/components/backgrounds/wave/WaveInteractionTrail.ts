@@ -51,11 +51,12 @@ export class WaveInteractionTrail {
   }
 
   removeExpired(now: number, lifetime: number): void {
-    const firstActivePoint = this.mutablePoints.findIndex((point) => now - point.createdAt <= lifetime);
-
-    if (firstActivePoint === 0) return;
-    if (firstActivePoint === -1) this.clear();
-    else this.mutablePoints.splice(0, firstActivePoint);
+    // Ripple layers can be backdated after newer points. Compact by insertion order, not timestamp.
+    let write = 0;
+    for (const point of this.mutablePoints) {
+      if (now - point.createdAt <= lifetime) this.mutablePoints[write++] = point;
+    }
+    this.mutablePoints.length = write;
   }
 
   isActive(now: number, lifetime: number): boolean {

@@ -18,3 +18,5 @@ mounted so switching backgrounds does not introduce an empty frame.
 
 The performance preset controls triangle density and render resolution until a visitor explicitly overrides either
 field. Other appearance and interaction controls retain their scene defaults.
+
+Trails preserve insertion order for capacity eviction. Layered effects can insert older timestamps after newer ones, so expiry compacts all surviving points in place without sorting. Wave retains points at exact lifetime equality; Triangles expires them. Long triangle segments generate only the final samples that can fit in the bounded trail.
