@@ -5,8 +5,9 @@ interface NavigationItemBase {
   prefix?: string;
 }
 
-export type NavigationItem = NavigationItemBase &
-  ({ to: AppRouteLocation; href?: never } | { href: string; to?: never });
+export type LinkTarget = { to: AppRouteLocation; href?: never } | { href: string; to?: never };
+
+export type NavigationItem = NavigationItemBase & LinkTarget;
 
 export type DisplayHeadingLine = string | string[];
 
@@ -41,11 +42,11 @@ export interface Capability {
   skills: string[];
 }
 
-export type HomeAction = {
+export type ActionLinkContent = {
   label: string;
   symbol?: string;
   variant?: 'primary' | 'text';
-} & ({ to: AppRouteLocation; href?: never } | { href: string; to?: never });
+} & LinkTarget;
 
 export interface HomeHighlight {
   number: string;
@@ -65,7 +66,7 @@ export interface DeveloperProfile {
 export interface HomeHeroContent extends DisplayHeadingContent {
   kicker: string;
   introduction: string[];
-  actions: HomeAction[];
+  actions: ActionLinkContent[];
   profile: DeveloperProfile;
   highlights: HomeHighlight[];
 }
@@ -145,7 +146,7 @@ export interface PageClosingContent extends DisplayHeadingContent {
   kickerPrefix: string;
   kicker: string;
   description: string;
-  actions: HomeAction[];
+  actions: ActionLinkContent[];
 }
 
 export type WorkClosingContent = PageClosingContent;

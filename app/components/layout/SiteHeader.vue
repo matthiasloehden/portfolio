@@ -10,7 +10,7 @@ const header = ref<HTMLElement | null>(null);
 const { t } = useI18n();
 const localePath = useLocalePath();
 const localizedNavigation = computed(() =>
-  siteNavigation.map(({ labelKey, ...item }) => ({ ...item, label: t(labelKey) })),
+  siteNavigation.map((item) => ({ ...item, label: t(item.labelKey) })),
 );
 const navigationItems = useActiveNavigation(localizedNavigation);
 
@@ -81,7 +81,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
         >
           <li
             v-for="item in navigationItems"
-            :key="item.label"
+            :key="item.labelKey"
           >
             <LayoutHeaderNavigationLink
               :item="item"

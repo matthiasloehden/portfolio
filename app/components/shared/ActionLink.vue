@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import type { AppRouteLocation } from '@/config/routes';
+import type { ActionLinkContent } from '@/types/content';
 
 const props = withDefaults(
-  defineProps<{
-    label: string;
-    symbol?: string;
-    to?: AppRouteLocation;
-    href?: string;
-    variant?: 'primary' | 'text';
-  }>(),
+  defineProps<ActionLinkContent>(),
   {
     symbol: '↗',
     variant: 'primary',

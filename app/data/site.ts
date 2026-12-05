@@ -1,5 +1,6 @@
 import { APP_ROUTES } from '@/config/routes';
 import type { AppRouteLocation } from '@/config/routes';
+import type { LinkTarget } from '@/types/content';
 
 type SiteNavigationBase = {
   prefix?: string;
@@ -7,8 +8,8 @@ type SiteNavigationBase = {
   labelKey: string;
 };
 
-type InternalSiteNavigationDefinition = SiteNavigationBase & { to: AppRouteLocation; href?: never };
-type ExternalSiteNavigationDefinition = SiteNavigationBase & { href: string; to?: never };
+type InternalSiteNavigationDefinition = SiteNavigationBase & Extract<LinkTarget, { to: AppRouteLocation }>;
+type ExternalSiteNavigationDefinition = SiteNavigationBase & Extract<LinkTarget, { href: string }>;
 type SiteNavigationDefinition = InternalSiteNavigationDefinition | ExternalSiteNavigationDefinition;
 
 export const site = {

@@ -43,3 +43,5 @@ Protected-document routes use local browser decryption on static hosting. They h
 Typed setting updates use a union of complete scene/key/value tuples. Dynamic editor events enter through a registry adapter that verifies the key and primitive type. Persisted experimental values remain separate from renderer runtime clamping. Compile-time negative cases live in `tests/types/backgroundSettings.ts` and are included by the tooling typecheck.
 
 The cooling diagram measures DOM ports in CSS pixels and maps them to a 1000 × 700 design space. Pure routing and corner geometry live in `tubeGeometry.ts`. One post-flush root watcher owns its ResizeObserver and disconnects it on root replacement or unmount. Geometry and fluid animation keep their existing visual behavior.
+
+Links share an exclusive internal-route or external-href contract. Navigation identity uses the stable translation key, not translated display text. Active-state comparison uses canonical router paths, removing locale prefixes, trailing slashes, query strings and hashes. The router already handles the deployment base path; the canonical helper does not strip it again.

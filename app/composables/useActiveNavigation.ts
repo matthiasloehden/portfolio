@@ -1,6 +1,7 @@
 import type { MaybeRefOrGetter } from 'vue';
 
 import type { NavigationItem } from '@/types/content';
+import { getCanonicalContentPath } from '@/utils/localizedPath';
 
 export function useActiveNavigation<Item extends NavigationItem>(items: MaybeRefOrGetter<readonly Item[]>) {
   const route = useRoute();
@@ -11,7 +12,7 @@ export function useActiveNavigation<Item extends NavigationItem>(items: MaybeRef
       if (!item.to) return { ...item, active: false };
 
       const localizedPath = localePath(item.to);
-      return { ...item, active: localizedPath === route.path };
+      return { ...item, active: getCanonicalContentPath(localizedPath) === getCanonicalContentPath(route.path) };
     }),
   );
 }

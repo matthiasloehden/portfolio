@@ -1,7 +1,8 @@
 import { SUPPORTED_LOCALES } from '@/config/locales';
 
 export function getCanonicalContentPath(path: string): string {
-  const normalizedPath = path.replace(/\/+$/, '') || '/';
+  const pathname = path.split(/[?#]/, 1)[0] ?? '/';
+  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
   const segments = normalizedPath.split('/');
 
   if (segments[1] && SUPPORTED_LOCALES.some((locale) => locale === segments[1])) {

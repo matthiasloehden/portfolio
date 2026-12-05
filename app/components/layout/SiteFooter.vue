@@ -5,7 +5,7 @@ import { footerNavigation, site } from '@/data/site';
 const { t } = useI18n();
 const localePath = useLocalePath();
 const localizedNavigation = computed(() =>
-  footerNavigation.map(({ labelKey, ...item }) => ({ ...item, label: t(labelKey) })),
+  footerNavigation.map((item) => ({ ...item, label: t(item.labelKey) })),
 );
 const navigationItems = useActiveNavigation(localizedNavigation);
 </script>
@@ -44,7 +44,7 @@ const navigationItems = useActiveNavigation(localizedNavigation);
       <ul class="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-3 p-0">
         <li
           v-for="item in navigationItems"
-          :key="item.label"
+          :key="item.labelKey"
         >
           <NuxtLink
             class="transition-colors hover:text-foreground focus-visible:text-foreground"
