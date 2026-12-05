@@ -9,7 +9,10 @@ afterEach(() => vi.unstubAllGlobals());
 it('prevents an older asynchronous transition from overwriting the latest theme', () => {
   const callbacks: (() => void)[] = [];
   const root = { dataset: { theme: 'dark', themePreset: 'arctic' }, style: { setProperty: vi.fn() } };
-  vi.stubGlobal('document', { documentElement: root, startViewTransition: (apply: () => void) => callbacks.push(apply) });
+  vi.stubGlobal('document', {
+    documentElement: root,
+    startViewTransition: (apply: () => void) => callbacks.push(apply),
+  });
   vi.stubGlobal('window', { matchMedia: () => ({ matches: false }), dispatchEvent: vi.fn() });
   vi.stubGlobal('CustomEvent', class {});
   applyThemeToDocument(createDefaultThemeSettings(), 'light', 'crimson', true);

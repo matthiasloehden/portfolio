@@ -6,22 +6,33 @@ import { createDefaultBackgroundAnimationSettings } from '@/domain/backgrounds/p
 describe('particle input ownership', () => {
   let browser: EventTarget & { scrollY: number; innerWidth: number; innerHeight: number };
   let manager: InteractionManager;
-  let activity: ReturnType<typeof vi.fn>;
+  let activity: ReturnType<typeof vi.fn<() => void>>;
 
   function pointer(type: string, values: Partial<PointerEvent> = {}): void {
-    browser.dispatchEvent(Object.assign(new Event(type), {
-      pointerType: 'mouse', pointerId: 1, isPrimary: true, clientX: 100, clientY: 100, buttons: 1, ...values,
-    }));
+    browser.dispatchEvent(
+      Object.assign(new Event(type), {
+        pointerType: 'mouse',
+        pointerId: 1,
+        isPrimary: true,
+        clientX: 100,
+        clientY: 100,
+        buttons: 1,
+        ...values,
+      }),
+    );
   }
 
   beforeEach(() => {
     browser = Object.assign(new EventTarget(), { scrollY: 0, innerWidth: 1000, innerHeight: 1000 });
     vi.stubGlobal('window', browser);
-    activity = vi.fn();
+    activity = vi.fn<() => void>();
     manager = new InteractionManager(createDefaultBackgroundAnimationSettings(), activity);
   });
 
-  afterEach(() => { manager.dispose(); vi.unstubAllGlobals(); });
+  afterEach(() => {
+    manager.dispose();
+    vi.unstubAllGlobals();
+  });
 
   it('ignores all input until activated and clears contributions on deactivation', () => {
     pointer('pointerdown');
@@ -77,7 +88,8 @@ describe('particle input ownership', () => {
   });
 
   it.each(['movement', 'scroll', 'cancel', 'multitouch', 'blur', 'deactivation'])(
-    'rejects a touch tap after %s', (reason) => {
+    'rejects a touch tap after %s',
+    (reason) => {
       manager.setActive(true);
       pointer('pointerdown', { pointerType: 'touch' });
       if (reason === 'movement') pointer('pointermove', { pointerType: 'touch', clientX: 120 });
@@ -85,7 +97,10 @@ describe('particle input ownership', () => {
       if (reason === 'cancel') pointer('pointercancel', { pointerType: 'touch' });
       if (reason === 'multitouch') pointer('pointerdown', { pointerType: 'touch', pointerId: 2, isPrimary: false });
       if (reason === 'blur') browser.dispatchEvent(new Event('blur'));
-      if (reason === 'deactivation') { manager.setActive(false); manager.setActive(true); }
+      if (reason === 'deactivation') {
+        manager.setActive(false);
+        manager.setActive(true);
+      }
       pointer('pointerup', { pointerType: 'touch', buttons: 0 });
       expect(manager.state.clickInfluence).toBe(0);
     },
@@ -99,5 +114,4 @@ describe('particle input ownership', () => {
     pointer('pointerup', { pointerType: 'touch' });
     expect(manager.state.clickInfluence).toBe(0);
   });
-
 });

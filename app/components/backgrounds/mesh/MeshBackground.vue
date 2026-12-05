@@ -9,7 +9,12 @@ import {
   createDefaultBackgroundAnimationSettings,
   createDefaultBackgroundPerformanceSettings,
 } from '@/domain/backgrounds/preferences';
-import type { BackgroundQualityId, BackgroundSceneEmits, BackgroundTheme, MeshBackgroundProps } from '@/types/background';
+import type {
+  BackgroundQualityId,
+  BackgroundSceneEmits,
+  BackgroundTheme,
+  MeshBackgroundProps,
+} from '@/types/background';
 
 import { AnimationFrameScheduler } from '../shared/AnimationFrameScheduler';
 import { BackgroundEnvironment } from '../shared/BackgroundEnvironment';
@@ -100,9 +105,13 @@ function handlePointerMove(event: PointerEvent): void {
 
 function handlePointerDown(event: PointerEvent): void {
   if (
-    !runtime || !props.active || environment?.documentVisible === false ||
-    !props.animations.cursorClick || environment?.prefersReducedMotion
-  ) return;
+    !runtime ||
+    !props.active ||
+    environment?.documentVisible === false ||
+    !props.animations.cursorClick ||
+    environment?.prefersReducedMotion
+  )
+    return;
 
   runtime.setPointer(event.clientX, event.clientY);
   requestRender();
@@ -123,7 +132,10 @@ function handleScroll(): void {
 
   runtime.setScrollOffset(
     window.scrollY,
-    props.active && environment?.documentVisible !== false && props.animations.scroll && !environment?.prefersReducedMotion,
+    props.active &&
+      environment?.documentVisible !== false &&
+      props.animations.scroll &&
+      !environment?.prefersReducedMotion,
   );
 
   // Keep the hidden, mounted canvas synchronized so activating it can

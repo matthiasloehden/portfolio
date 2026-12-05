@@ -4,9 +4,7 @@ import { footerNavigation, site } from '@/data/site';
 
 const { t } = useI18n();
 const localePath = useLocalePath();
-const localizedNavigation = computed(() =>
-  footerNavigation.map((item) => ({ ...item, label: t(item.labelKey) })),
-);
+const localizedNavigation = computed(() => footerNavigation.map((item) => ({ ...item, label: t(item.labelKey) })));
 const navigationItems = useActiveNavigation(localizedNavigation);
 </script>
 

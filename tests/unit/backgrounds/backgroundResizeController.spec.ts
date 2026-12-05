@@ -13,24 +13,37 @@ describe('background resize ownership', () => {
     const disconnect = vi.fn();
     const browser = Object.assign(new EventTarget(), {
       devicePixelRatio: 1,
-      requestAnimationFrame: (callback: FrameRequestCallback) => { callbacks.set(++nextId, callback); return nextId; },
+      requestAnimationFrame: (callback: FrameRequestCallback) => {
+        callbacks.set(++nextId, callback);
+        return nextId;
+      },
       cancelAnimationFrame: (id: number) => callbacks.delete(id),
-      matchMedia: () => { const query = new EventTarget(); queries.push(query); return query; },
+      matchMedia: () => {
+        const query = new EventTarget();
+        queries.push(query);
+        return query;
+      },
     });
     vi.stubGlobal('window', browser);
     vi.stubGlobal('Element', class {});
-    vi.stubGlobal('ResizeObserver', class {
-      constructor(callback: ResizeObserverCallback) { observeResize = callback; }
-      observe() {}
-      disconnect = disconnect;
-    });
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: ResizeObserverCallback) {
+          observeResize = callback;
+        }
+        observe() {}
+        disconnect = disconnect;
+      },
+    );
     const resized = vi.fn();
     const controller = new BackgroundResizeController(resized, []);
     browser.dispatchEvent(new Event('resize'));
     browser.dispatchEvent(new Event('orientationchange'));
     observeResize([], {} as ResizeObserver);
     expect(callbacks.size).toBe(1);
-    const pending = [...callbacks.values()]; callbacks.clear();
+    const pending = [...callbacks.values()];
+    callbacks.clear();
     for (const callback of pending) callback(10);
     expect(resized).toHaveBeenCalledOnce();
     browser.devicePixelRatio = 2;

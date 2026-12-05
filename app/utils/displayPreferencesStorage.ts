@@ -105,7 +105,11 @@ export function createDisplayPreferencesStorage(
     // Older clients must not destroy newer documents, including on an automatic startup write.
     // Explicit reset removes the document through clear() and enables writes again.
     if (hasFutureDocument()) return false;
-    return writeStorage(storage, DISPLAY_PREFERENCES_STORAGE_KEY, JSON.stringify(encodeDisplayPreferences(preferences)));
+    return writeStorage(
+      storage,
+      DISPLAY_PREFERENCES_STORAGE_KEY,
+      JSON.stringify(encodeDisplayPreferences(preferences)),
+    );
   }
 
   function readPreferences(): DisplayPreferencesState {

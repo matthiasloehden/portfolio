@@ -69,7 +69,9 @@ export function getBackgroundSettingControls(background: BackgroundId): readonly
 }
 
 export function parseBackgroundSettingUpdate(
-  background: BackgroundId, setting: string, value: unknown,
+  background: BackgroundId,
+  setting: string,
+  value: unknown,
 ): BackgroundSettingUpdate | undefined {
   const control = getBackgroundSettingControls(background).find((candidate) => candidate.key === setting);
   if (!control) return undefined;

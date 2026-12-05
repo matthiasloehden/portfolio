@@ -10,10 +10,11 @@ import { resolveBrowserLocale } from '@/utils/languageDetection';
 const LANGUAGE_PREFERENCE_COOKIE = 'portfolio-language-preference';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 const clientDisposers = new Map<object, () => void>();
-if (import.meta.hot) import.meta.hot.dispose(() => {
-  for (const dispose of clientDisposers.values()) dispose();
-  clientDisposers.clear();
-});
+if (import.meta.hot)
+  import.meta.hot.dispose(() => {
+    for (const dispose of clientDisposers.values()) dispose();
+    clientDisposers.clear();
+  });
 
 export function useLanguagePreference() {
   const app = useNuxtApp();

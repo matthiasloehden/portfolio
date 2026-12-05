@@ -36,15 +36,21 @@ const PREWARM_READY_TIMEOUT_MS = 10_000;
 
 const SceneUnavailable = defineComponent({
   inheritAttrs: false,
-  setup: (_props, { attrs }) => () => h('div', {
-    class: attrs.class, 'aria-hidden': 'true', 'data-background-error': 'Scene module could not load',
-  }),
+  setup:
+    (_props, { attrs }) =>
+    () =>
+      h('div', {
+        class: attrs.class,
+        'aria-hidden': 'true',
+        'data-background-error': 'Scene module could not load',
+      }),
 });
 
 function lazyScene(background: BackgroundId, load: () => Promise<{ default: Component }>) {
   return defineAsyncComponent(async () => {
-    try { return (await load()).default; }
-    catch {
+    try {
+      return (await load()).default;
+    } catch {
       // A failed import must complete its queue slot. Ordinary navigation never retries or unmounts it.
       onBackgroundReady(background);
       return SceneUnavailable;
@@ -77,7 +83,12 @@ function setQualityPreset(background: BackgroundId, preset: BackgroundQualityId)
   if (isSceneActive(background)) resolvedQualityPreset.value = preset;
 }
 
-watch(() => props.performance.showStats, () => { performanceStats.value = null; });
+watch(
+  () => props.performance.showStats,
+  () => {
+    performanceStats.value = null;
+  },
+);
 
 function scheduleNextBackgroundPrewarm(): void {
   if (cancelBackgroundPrewarm || prewarmingBackground) return;

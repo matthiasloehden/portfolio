@@ -29,7 +29,7 @@ describe('particle frame timing', () => {
     clock.setRunning(true);
     clock.sample(0);
     let elapsed = 0;
-    for (let frame = 1; frame <= refreshRate; frame += 1) elapsed += clock.sample(frame * 1000 / refreshRate);
+    for (let frame = 1; frame <= refreshRate; frame += 1) elapsed += clock.sample((frame * 1000) / refreshRate);
     expect(elapsed).toBeCloseTo(1);
   });
 });

@@ -19,12 +19,19 @@ describe('wave geometry', () => {
       expect(positions.array.every(Number.isFinite)).toBe(true);
       expect(strengths.array.every(Number.isFinite)).toBe(true);
       if (overrides.gridSpacing === 0.2) expect(positions.count).toBe(2_505_000);
-    } finally { geometry.dispose(); }
+    } finally {
+      geometry.dispose();
+    }
   });
 
   it('preserves ordinary segment order and major-line strengths', () => {
-    const geometry = createWaveGeometry({ ...createRuntimeBackgroundSettings('wave', {}, 'low'),
-      gridWidth: 2, gridDepth: 2, gridSpacing: 1, vertexStep: 1 });
+    const geometry = createWaveGeometry({
+      ...createRuntimeBackgroundSettings('wave', {}, 'low'),
+      gridWidth: 2,
+      gridDepth: 2,
+      gridSpacing: 1,
+      vertexStep: 1,
+    });
     try {
       const positions = geometry.getAttribute('position');
       const strengths = geometry.getAttribute('aLineStrength');
@@ -33,6 +40,8 @@ describe('wave geometry', () => {
       expect(Array.from(positions.array.slice(36, 42))).toEqual([-1, 0, -1, -1, 0, 0]);
       expect(strengths.getX(0)).toBe(1);
       expect(strengths.getX(4)).toBeCloseTo(0.42);
-    } finally { geometry.dispose(); }
+    } finally {
+      geometry.dispose();
+    }
   });
 });

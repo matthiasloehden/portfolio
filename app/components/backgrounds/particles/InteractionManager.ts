@@ -237,9 +237,10 @@ export class InteractionManager {
 
     if (event.pointerType === 'touch') {
       // Delay attraction until release so native page scrolling never starts a pull.
-      this.touchTap = event.isPrimary && this.touchTap === null
-        ? { pointerId: event.pointerId, x: event.clientX, y: event.clientY }
-        : null;
+      this.touchTap =
+        event.isPrimary && this.touchTap === null
+          ? { pointerId: event.pointerId, x: event.clientX, y: event.clientY }
+          : null;
       return;
     }
 
@@ -263,8 +264,11 @@ export class InteractionManager {
     if (!this.active) return;
     if (event.pointerType === 'touch') {
       const tap = this.touchTap;
-      if (tap && (event.pointerId !== tap.pointerId ||
-        Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > PARTICLE_CONFIG.touchTapThresholdCssPx)) {
+      if (
+        tap &&
+        (event.pointerId !== tap.pointerId ||
+          Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > PARTICLE_CONFIG.touchTapThresholdCssPx)
+      ) {
         this.touchTap = null;
       }
       return;
@@ -281,8 +285,13 @@ export class InteractionManager {
     if (event.pointerType === 'touch') {
       const tap = this.touchTap;
       this.touchTap = null;
-      if (!tap || event.pointerId !== tap.pointerId || !this.animations.cursorClick ||
-        Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > PARTICLE_CONFIG.touchTapThresholdCssPx) return;
+      if (
+        !tap ||
+        event.pointerId !== tap.pointerId ||
+        !this.animations.cursorClick ||
+        Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > PARTICLE_CONFIG.touchTapThresholdCssPx
+      )
+        return;
       this.setPointer(event, false);
       this.state.touchActive = false;
       this.state.clickInfluence = 1;
@@ -322,10 +331,7 @@ export class InteractionManager {
       -PARTICLE_CONFIG.maxScrollImpulse,
       Math.min(PARTICLE_CONFIG.maxScrollImpulse, viewportVelocity),
     );
-    this.scrollMomentum = Math.max(
-      this.scrollMomentum,
-      Math.abs(this.scrollTarget) / PARTICLE_CONFIG.maxScrollImpulse,
-    );
+    this.scrollMomentum = Math.max(this.scrollMomentum, Math.abs(this.scrollTarget) / PARTICLE_CONFIG.maxScrollImpulse);
     this.syncMomentum();
     this.lastScrollY = currentY;
     this.lastScrollTime = now;

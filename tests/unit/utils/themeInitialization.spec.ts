@@ -18,15 +18,33 @@ describe('theme initialization script', () => {
 function executeBootstrap(value: unknown, path = '/de/work', themePreference: string | null = null, systemDark = true) {
   const properties: Record<string, string> = {};
   const dataset: Record<string, string> = {};
-  const element = () => ({ setAttribute() {}, getAttribute() { return null; }, remove() {} });
+  const element = () => ({
+    setAttribute() {},
+    getAttribute() {
+      return null;
+    },
+    remove() {},
+  });
   const document = {
-    documentElement: { dataset, style: { setProperty: (key: string, value: string) => { properties[key] = value; } } },
-    head: { querySelector: () => null, querySelectorAll: () => [], append() {} }, createElement: element,
+    documentElement: {
+      dataset,
+      style: {
+        setProperty: (key: string, value: string) => {
+          properties[key] = value;
+        },
+      },
+    },
+    head: { querySelector: () => null, querySelectorAll: () => [], append() {} },
+    createElement: element,
   };
   new Script(createThemeInitializationScript()).runInNewContext({
-    document, location: { pathname: path }, matchMedia: () => ({ matches: systemDark }),
+    document,
+    location: { pathname: path },
+    matchMedia: () => ({ matches: systemDark }),
     Math: Object.assign(Object.create(Math), { random: () => 0.3 }),
-    localStorage: { getItem: (key: string) => key === 'portfolio-display-preferences' ? JSON.stringify(value) : themePreference },
+    localStorage: {
+      getItem: (key: string) => (key === 'portfolio-display-preferences' ? JSON.stringify(value) : themePreference),
+    },
   });
   return { dataset, properties };
 }
@@ -36,7 +54,8 @@ it.each([1, 2, 3, 4, 99])('matches runtime acceptance and resolution for version
   preferences.themeSettings.preset = 'crimson';
   preferences.themeSettings.colorOverrides.dark.primary = '#ABCDEF';
   const stored = { ...encodeDisplayPreferences(preferences), version };
-  const runtime = decodeDisplayPreferences(stored, BACKGROUND_SETTINGS_PERSISTENCE_POLICY)?.preferences ??
+  const runtime =
+    decodeDisplayPreferences(stored, BACKGROUND_SETTINGS_PERSISTENCE_POLICY)?.preferences ??
     createDefaultDisplayPreferences();
   const preset = resolveThemePreset('/de/work', runtime.themeSettings.preset, 0.3);
   const bootstrap = executeBootstrap(stored);
@@ -44,7 +63,8 @@ it.each([1, 2, 3, 4, 99])('matches runtime acceptance and resolution for version
   expect(bootstrap.dataset.themePreset).toBe(preset);
   expect(bootstrap.dataset.displayFont).toBe(runtime.themeSettings.fonts.display);
   const palette = resolveThemePalette(runtime.themeSettings, 'dark', preset);
-  for (const control of THEME_COLOR_CONTROLS) expect(bootstrap.properties[control.cssVariable]).toBe(palette[control.key]);
+  for (const control of THEME_COLOR_CONTROLS)
+    expect(bootstrap.properties[control.cssVariable]).toBe(palette[control.key]);
 });
 
 it('rejects a partial current document before applying its theme', () => {
@@ -65,7 +85,10 @@ it.each(['auto', 'random'] as const)('matches %s resolution and selected fonts w
 });
 
 it.each([
-  ['system', true, 'dark'], ['system', false, 'light'], ['light', true, 'light'], ['invalid', false, 'dark'],
+  ['system', true, 'dark'],
+  ['system', false, 'light'],
+  ['light', true, 'light'],
+  ['invalid', false, 'dark'],
 ] as const)('resolves mode %s with system dark=%s', (preference, systemDark, expectedMode) => {
   expect(executeBootstrap(null, '/', preference, systemDark).dataset.theme).toBe(expectedMode);
 });

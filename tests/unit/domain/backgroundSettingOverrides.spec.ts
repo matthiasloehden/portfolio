@@ -43,8 +43,11 @@ describe('background setting overrides', () => {
 });
 
 it('validates dynamic setting keys and primitive values at the registry boundary', () => {
-  expect(parseBackgroundSettingUpdate('particles', 'boundaryCollisions', true))
-    .toEqual(['particles', 'boundaryCollisions', true]);
+  expect(parseBackgroundSettingUpdate('particles', 'boundaryCollisions', true)).toEqual([
+    'particles',
+    'boundaryCollisions',
+    true,
+  ]);
   expect(parseBackgroundSettingUpdate('particles', 'boundaryCollisions', 1)).toBeUndefined();
   expect(parseBackgroundSettingUpdate('mesh', 'particleCount', 100)).toBeUndefined();
   expect(parseBackgroundSettingUpdate('wave', 'gridWidth', NaN)).toBeUndefined();

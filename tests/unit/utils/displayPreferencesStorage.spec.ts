@@ -97,8 +97,11 @@ it('preserves legacy values when migration cannot persist its replacement', () =
   const original = new MemoryStorage();
   original.setItem('portfolio-background', 'triangles');
   const denied: DisplayPreferencesStorageAdapter = {
-    getItem: (key) => original.getItem(key), removeItem: (key) => original.removeItem(key),
-    setItem: () => { throw new Error('quota exceeded'); },
+    getItem: (key) => original.getItem(key),
+    removeItem: (key) => original.removeItem(key),
+    setItem: () => {
+      throw new Error('quota exceeded');
+    },
   };
   expect(createDisplayPreferencesStorage(denied).readPreferences().backgroundPreference).toBe('triangles');
   expect(original.getItem('portfolio-background')).toBe('triangles');

@@ -1,13 +1,10 @@
 <script setup lang="ts">
 import type { ActionLinkContent } from '@/types/content';
 
-const props = withDefaults(
-  defineProps<ActionLinkContent>(),
-  {
-    symbol: '↗',
-    variant: 'primary',
-  },
-);
+const props = withDefaults(defineProps<ActionLinkContent>(), {
+  symbol: '↗',
+  variant: 'primary',
+});
 
 const NuxtLinkComponent = resolveComponent('NuxtLink');
 const localePath = useLocalePath();

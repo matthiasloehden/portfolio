@@ -73,9 +73,10 @@ function createClientRuntime() {
 // Browser handles belong to one Nuxt app. Server rendering never creates this runtime.
 const clientRuntimes = new WeakMap<object, ReturnType<typeof createClientRuntime>>();
 const clientDisposers = new Set<() => void>();
-if (import.meta.hot) import.meta.hot.dispose(() => {
-  for (const dispose of clientDisposers) dispose();
-});
+if (import.meta.hot)
+  import.meta.hot.dispose(() => {
+    for (const dispose of clientDisposers) dispose();
+  });
 
 export function useDisplayPreferences() {
   const app = useNuxtApp();
@@ -134,7 +135,8 @@ export function useDisplayPreferences() {
     if (!import.meta.client) return;
 
     const isDark =
-      themePreference.value === 'dark' || (themePreference.value === 'system' && runtime?.colorSchemeQuery?.matches === true);
+      themePreference.value === 'dark' ||
+      (themePreference.value === 'system' && runtime?.colorSchemeQuery?.matches === true);
     const mode: ThemeMode = isDark ? 'dark' : 'light';
     const preset = resolveThemePreset(activeRoutePath.value, themeSettings.value.preset, themeRandomValue.value);
 
@@ -144,7 +146,11 @@ export function useDisplayPreferences() {
   }
 
   function applyBackgroundPreference(): void {
-    resolvedBackground.value = resolveBackground(activeRoutePath.value, backgroundPreference.value, backgroundRandomValue.value);
+    resolvedBackground.value = resolveBackground(
+      activeRoutePath.value,
+      backgroundPreference.value,
+      backgroundRandomValue.value,
+    );
   }
 
   function createThemeRandomValue(): void {

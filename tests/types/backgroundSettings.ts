@@ -1,4 +1,7 @@
-import { updateBackgroundSettingOverride, createBackgroundSettingOverrides } from '@/domain/backgrounds/settingOverrides';
+import {
+  updateBackgroundSettingOverride,
+  createBackgroundSettingOverrides,
+} from '@/domain/backgrounds/settingOverrides';
 import type { BackgroundId } from '@/types/background';
 
 export function assertBackgroundSettingTypes(scene: BackgroundId): void {

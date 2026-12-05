@@ -9,7 +9,12 @@ import {
   createDefaultBackgroundAnimationSettings,
   createDefaultBackgroundPerformanceSettings,
 } from '@/domain/backgrounds/preferences';
-import type { BackgroundQualityId, BackgroundSceneEmits, BackgroundTheme, TriangleBackgroundProps } from '@/types/background';
+import type {
+  BackgroundQualityId,
+  BackgroundSceneEmits,
+  BackgroundTheme,
+  TriangleBackgroundProps,
+} from '@/types/background';
 
 import { AnimationFrameScheduler } from '../shared/AnimationFrameScheduler';
 import { BackgroundEnvironment } from '../shared/BackgroundEnvironment';
@@ -109,9 +114,13 @@ function resetInteractions(): void {
 
 function handlePointerMove(event: PointerEvent): void {
   if (
-    !runtime || !props.active || environment?.documentVisible === false ||
-    !props.animations.cursorMovement || environment?.prefersReducedMotion
-  ) return;
+    !runtime ||
+    !props.active ||
+    environment?.documentVisible === false ||
+    !props.animations.cursorMovement ||
+    environment?.prefersReducedMotion
+  )
+    return;
 
   const now = performance.now();
   const position = runtime.projectPointer(event.clientX, event.clientY);
@@ -142,9 +151,13 @@ function handlePointerMove(event: PointerEvent): void {
 
 function handlePointerDown(event: PointerEvent): void {
   if (
-    !runtime || !props.active || environment?.documentVisible === false ||
-    !props.animations.cursorClick || environment?.prefersReducedMotion
-  ) return;
+    !runtime ||
+    !props.active ||
+    environment?.documentVisible === false ||
+    !props.animations.cursorClick ||
+    environment?.prefersReducedMotion
+  )
+    return;
 
   const now = performance.now();
   const position = runtime.projectPointer(event.clientX, event.clientY);

@@ -44,7 +44,10 @@ test('responds to motion changes in both directions and keeps new route content 
   await target.scrollIntoViewIfNeeded();
   await expect(target).toHaveClass(/is-revealed/);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.getByRole('link', { name: /Personal/ }).first().click();
+  await page
+    .getByRole('link', { name: /Personal/ })
+    .first()
+    .click();
   await expect.poll(() => page.locator('[data-reveal]:not(.is-revealed)').count()).toBe(0);
 });
 
@@ -53,6 +56,7 @@ test('uses component delays and resets nested reveal defaults', async ({ page })
   await waitForApp(page);
   const delayed = page.locator('[data-reveal][class*="--reveal-delay"]').first();
   await expect(delayed).toBeAttached();
-  await expect.poll(() => delayed.evaluate((element) => getComputedStyle(element).getPropertyValue('--reveal-delay').trim()))
+  await expect
+    .poll(() => delayed.evaluate((element) => getComputedStyle(element).getPropertyValue('--reveal-delay').trim()))
     .not.toBe('0ms');
 });

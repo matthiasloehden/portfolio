@@ -25,26 +25,49 @@ vi.mock('three/addons/misc/GPUComputationRenderer.js', () => ({
       return { material: { uniforms: {} } };
     }
     setVariableDependencies() {}
-    init() { return 'injected initialization failure'; }
-    dispose() { acquired.disposeCompute(); for (const texture of this.textures) texture.dispose(); }
+    init() {
+      return 'injected initialization failure';
+    }
+    dispose() {
+      acquired.disposeCompute();
+      for (const texture of this.textures) texture.dispose();
+    }
   },
 }));
 
 describe('partial particle simulation initialization', () => {
-  afterEach(() => { acquired.failSecondTexture = false; acquired.textures.length = 0; });
+  afterEach(() => {
+    acquired.failSecondTexture = false;
+    acquired.textures.length = 0;
+  });
 
   it('lets the compute renderer release its registered seed textures exactly once', () => {
-    expect(() => new ParticleSimulation({} as THREE.WebGLRenderer, new THREE.Scene(),
-      createRuntimeBackgroundSettings('particles', {}, 'low'), 1, '#ffffff'))
-      .toThrow('injected initialization failure');
+    expect(
+      () =>
+        new ParticleSimulation(
+          {} as THREE.WebGLRenderer,
+          new THREE.Scene(),
+          createRuntimeBackgroundSettings('particles', {}, 'low'),
+          1,
+          '#ffffff',
+        ),
+    ).toThrow('injected initialization failure');
     expect(acquired.disposeCompute).toHaveBeenCalledOnce();
     for (const texture of acquired.textures) expect(texture.dispose).toHaveBeenCalledOnce();
   });
 
   it('releases a seed texture that could not be transferred to a compute variable', () => {
     acquired.failSecondTexture = true;
-    expect(() => new ParticleSimulation({} as THREE.WebGLRenderer, new THREE.Scene(),
-      createRuntimeBackgroundSettings('particles', {}, 'low'), 1, '#ffffff')).toThrow('texture failure');
+    expect(
+      () =>
+        new ParticleSimulation(
+          {} as THREE.WebGLRenderer,
+          new THREE.Scene(),
+          createRuntimeBackgroundSettings('particles', {}, 'low'),
+          1,
+          '#ffffff',
+        ),
+    ).toThrow('texture failure');
     expect(acquired.textures).toHaveLength(1);
     expect(acquired.textures[0]?.dispose).toHaveBeenCalledOnce();
     expect(acquired.disposeCompute).toHaveBeenCalledOnce();

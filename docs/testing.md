@@ -12,6 +12,8 @@ Vitest checks domain rules and renderer support code without a GPU. Playwright c
 
 Most browser tests seed low rendering quality to limit unrelated rendering load. Historical migration fixtures must remain pinned to their historical formats. Dedicated default-preference tests must opt out of seeding before navigation.
 
+On WSL, an unreachable X11 display can prevent headless Chromium from creating a WebGL2 context even with SwiftShader enabled. If browser diagnostics include `xcb_connect() failed`, unset `DISPLAY` for the headless test command, for example `env -u DISPLAY yarn test:e2e`. Keep it available for headed tests.
+
 Lighthouse is a manual workflow. It is not a deployment gate. Automated accessibility checks complement keyboard and screen-reader review; they do not prove complete accessibility.
 
 ## Physical mobile procedure

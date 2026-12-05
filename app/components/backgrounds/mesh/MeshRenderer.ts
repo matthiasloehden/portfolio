@@ -90,7 +90,10 @@ export class MeshRenderer implements BackgroundRendererContract<MeshRendererStat
     const height = Math.max(1, Math.round(rect.height || window.innerHeight));
     const dpr = Math.min(window.devicePixelRatio || 1, this.settings.pixelRatioCap);
     const worldHeight = Math.max(height, this.canvas.parentElement?.parentElement?.scrollHeight ?? height);
-    const geometryChanged = width !== this.width || height !== this.height || worldHeight !== this.worldHeight ||
+    const geometryChanged =
+      width !== this.width ||
+      height !== this.height ||
+      worldHeight !== this.worldHeight ||
       this.layoutDensityScale !== this.settings.densityScale;
     this.worldHeight = worldHeight;
     this.scrollOffset = window.scrollY;

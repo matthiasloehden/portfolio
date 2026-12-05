@@ -95,4 +95,3 @@ export function createRoundedPath(points: Point[], radius = 12) {
 
   return path;
 }
-

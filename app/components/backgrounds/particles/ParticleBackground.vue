@@ -9,7 +9,12 @@ import {
   createDefaultBackgroundAnimationSettings,
   createDefaultBackgroundPerformanceSettings,
 } from '@/domain/backgrounds/preferences';
-import type { BackgroundQualityId, BackgroundSceneEmits, BackgroundTheme, ParticleBackgroundProps } from '@/types/background';
+import type {
+  BackgroundQualityId,
+  BackgroundSceneEmits,
+  BackgroundTheme,
+  ParticleBackgroundProps,
+} from '@/types/background';
 
 import { BackgroundEnvironment } from '../shared/BackgroundEnvironment';
 import { BackgroundPerformanceRuntime } from '../shared/BackgroundPerformanceRuntime';
@@ -91,14 +96,12 @@ function renderFrame(now: number): void {
 }
 
 function setAnimationState(): void {
-  const inputActive = props.active && environment?.documentVisible !== false &&
-    !environment?.prefersReducedMotion && !webglContext?.lost;
+  const inputActive =
+    props.active && environment?.documentVisible !== false && !environment?.prefersReducedMotion && !webglContext?.lost;
   interaction?.setActive(inputActive);
   if (!runtime) return;
 
-  const shouldAnimate =
-    inputActive &&
-    (props.animations.idle || interaction?.hasActiveAnimation() === true);
+  const shouldAnimate = inputActive && (props.animations.idle || interaction?.hasActiveAnimation() === true);
 
   if (!frameClock.setRunning(shouldAnimate)) return;
   performanceRuntime?.resetFrameBaseline();

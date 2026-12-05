@@ -102,8 +102,8 @@ export class TriangleRenderer implements BackgroundRendererContract<TriangleRend
     const width = Math.max(1, Math.round(rect.width || window.innerWidth));
     const height = Math.max(1, Math.round(rect.height || window.innerHeight));
     const dpr = Math.min(window.devicePixelRatio || 1, this.settings.pixelRatioCap);
-    const geometryChanged = width !== this.width || height !== this.height ||
-      this.layoutDensityScale !== this.settings.densityScale;
+    const geometryChanged =
+      width !== this.width || height !== this.height || this.layoutDensityScale !== this.settings.densityScale;
     this.width = width;
     this.height = height;
     if (this.dpr !== dpr) this.ambientGradient = null;

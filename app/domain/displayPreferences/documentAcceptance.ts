@@ -32,11 +32,14 @@ export function acceptsDisplayPreferencesDocument(
   const animations = animationValue as Record<string, unknown>;
   const performance = performanceValue as Record<string, unknown>;
   return (
-    typeof source.backgroundPreference === 'string' && rules.backgrounds.includes(source.backgroundPreference) &&
-    typeof animations.idle === 'boolean' && typeof animations.scroll === 'boolean' &&
+    typeof source.backgroundPreference === 'string' &&
+    rules.backgrounds.includes(source.backgroundPreference) &&
+    typeof animations.idle === 'boolean' &&
+    typeof animations.scroll === 'boolean' &&
     ((typeof animations.cursorMovement === 'boolean' && typeof animations.cursorClick === 'boolean') ||
       typeof animations.cursor === 'boolean') &&
-    typeof performance.mode === 'string' && rules.performanceModes.includes(performance.mode) &&
+    typeof performance.mode === 'string' &&
+    rules.performanceModes.includes(performance.mode) &&
     typeof performance.showStats === 'boolean'
   );
 }

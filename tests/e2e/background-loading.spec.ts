@@ -98,27 +98,50 @@ test.describe('Idle loading', () => {
     await waitForApp(page);
     const canvas = await page.locator('.triangle-background canvas').elementHandle();
     if (!canvas) throw new Error('The active scene has no canvas');
-    await page.getByRole('navigation', { name: 'Footer navigation' }).getByRole('link', { name: 'University', exact: true }).click();
+    await page
+      .getByRole('navigation', { name: 'Footer navigation' })
+      .getByRole('link', { name: 'University', exact: true })
+      .click();
     await expect(page.locator('.mesh-background.background-scene-active')).toBeVisible();
     expect(await canvas.evaluate((element) => element.isConnected)).toBe(true);
-    await page.getByRole('navigation', { name: 'Footer navigation' }).getByRole('link', { name: 'Work', exact: true }).click();
-    expect(await page.locator('.triangle-background canvas').evaluate((element, original) => element === original, canvas)).toBe(true);
+    await page
+      .getByRole('navigation', { name: 'Footer navigation' })
+      .getByRole('link', { name: 'Work', exact: true })
+      .click();
+    expect(
+      await page.locator('.triangle-background canvas').evaluate((element, original) => element === original, canvas),
+    ).toBe(true);
   });
 
   test('preserves sequential preparation when no background is selected', async ({ page }) => {
     const defaults = createDefaultDisplayPreferences();
-    await page.addInitScript((preferences) => {
-      localStorage.setItem('portfolio-display-preferences', JSON.stringify(preferences));
-    }, encodeDisplayPreferences({ ...defaults, backgroundPreference: 'none' }));
+    await page.addInitScript(
+      (preferences) => {
+        localStorage.setItem('portfolio-display-preferences', JSON.stringify(preferences));
+      },
+      encodeDisplayPreferences({ ...defaults, backgroundPreference: 'none' }),
+    );
     await page.goto(appPath('/work'));
     await waitForApp(page);
-    await expect(page.locator('.background-scene')).toHaveCount(0);
-    await runIdleCallbacks(page);
-    for (const count of [1, 2, 3, 4]) {
-      await runIdleCallbacks(page);
-      await expect(page.locator('.background-scene')).toHaveCount(count);
+    // Hydration retains the server-selected scene after stored preferences disable it.
+    await expect(page.locator('.background-scene')).toHaveCount(1);
+    await expect(page.locator('.background-scene-active')).toHaveCount(0);
+    for (const count of [2, 3, 4]) {
+      // Nuxt can also queue idle work, so advance only until the next scene mounts.
+      await expect
+        .poll(() =>
+          page.evaluate((expectedCount) => {
+            const sceneCount = document.querySelectorAll('.background-scene').length;
+            if (sceneCount < expectedCount) {
+              const idleWindow = window as typeof window & { runPortfolioIdleCallbacks: () => void };
+              idleWindow.runPortfolioIdleCallbacks();
+            }
+            return sceneCount;
+          }, count),
+        )
+        .toBe(count);
+      await expect(page.locator('.background-scene-active')).toHaveCount(0);
     }
     await expect(page.locator('.background-scene-active')).toHaveCount(0);
   });
-
 });

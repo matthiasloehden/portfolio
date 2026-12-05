@@ -10,7 +10,7 @@ defineProps<{
   <SharedPanelFrame v-bind="content.frame">
     <ol
       class="m-0 grid list-none p-4 sm:p-5 md:p-6 xl:p-7"
-      role="group"
+      role="list"
       :aria-label="content.ariaLabel"
     >
       <li

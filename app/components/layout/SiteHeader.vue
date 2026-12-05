@@ -10,9 +10,7 @@ const settingsOpen = ref(false);
 const header = ref<HTMLElement | null>(null);
 const { t } = useI18n();
 const localePath = useLocalePath();
-const localizedNavigation = computed(() =>
-  siteNavigation.map((item) => ({ ...item, label: t(item.labelKey) })),
-);
+const localizedNavigation = computed(() => siteNavigation.map((item) => ({ ...item, label: t(item.labelKey) })));
 const navigationItems = useActiveNavigation(localizedNavigation);
 
 const route = useRoute();

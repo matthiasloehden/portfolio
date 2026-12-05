@@ -24,7 +24,6 @@ async function onChange(event: Event): Promise<void> {
   await nextTick();
   input.value = String(props.modelValue);
 }
-
 </script>
 
 <template>

@@ -2,7 +2,6 @@
 import { createConnectionPoints, createRoundedPath, type Point } from './tubeGeometry';
 import type { TubeConnection } from './types';
 
-
 const props = defineProps<{
   root: HTMLElement | null;
   connections: TubeConnection[];
@@ -35,7 +34,6 @@ function getPortPoint(root: HTMLElement, id: string): Point | null {
   };
 }
 
-
 function updatePaths() {
   const root = props.root;
 
@@ -58,20 +56,23 @@ function updatePaths() {
   });
 }
 
-watch(() => props.root, (root, _previous, onCleanup) => {
-  if (!import.meta.client || !root) {
-    paths.value = [];
-    return;
-  }
-  // One post-flush watcher owns the observer; no async setup can outlive cleanup.
-  const observer = new ResizeObserver(updatePaths);
-  onCleanup(() => observer.disconnect());
-  observer.observe(root);
-  updatePaths();
-}, { immediate: true, flush: 'post' });
+watch(
+  () => props.root,
+  (root, _previous, onCleanup) => {
+    if (!import.meta.client || !root) {
+      paths.value = [];
+      return;
+    }
+    // One post-flush watcher owns the observer; no async setup can outlive cleanup.
+    const observer = new ResizeObserver(updatePaths);
+    onCleanup(() => observer.disconnect());
+    observer.observe(root);
+    updatePaths();
+  },
+  { immediate: true, flush: 'post' },
+);
 
 watch(() => props.connections, updatePaths, { deep: true, flush: 'post' });
-
 </script>
 
 <template>

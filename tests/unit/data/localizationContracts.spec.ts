@@ -33,8 +33,13 @@ function stableContent(value: unknown, prefix = '', result: Record<string, unkno
 }
 
 const placeholders = (value: string) => [...value.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
-const optionalControls = new Set(BACKGROUND_IDS.flatMap((scene) => getBackgroundSettingControls(scene)
-  .flatMap((control) => ['label', 'description'].map((field) => `display.background.controls.${scene}.${control.key}.${field}`))));
+const optionalControls = new Set(
+  BACKGROUND_IDS.flatMap((scene) =>
+    getBackgroundSettingControls(scene).flatMap((control) =>
+      ['label', 'description'].map((field) => `display.background.controls.${scene}.${control.key}.${field}`),
+    ),
+  ),
+);
 
 describe.each(SUPPORTED_LOCALES)('%s localization contracts', (locale) => {
   it('preserves shared UI keys and interpolation placeholders', () => {
@@ -54,8 +59,9 @@ describe.each(SUPPORTED_LOCALES)('%s localization contracts', (locale) => {
     const translated = await loadPortfolioContent(locale);
     expect(Object.keys(translated).sort()).toEqual(Object.keys(reference).sort());
     for (const page of ['home', 'work', 'academic', 'personal'] as const) {
-      expect(Object.keys(translated[page]).sort(), `${locale}: ${page} exports`)
-        .toEqual(Object.keys(reference[page]).sort());
+      expect(Object.keys(translated[page]).sort(), `${locale}: ${page} exports`).toEqual(
+        Object.keys(reference[page]).sort(),
+      );
     }
     expect(stableContent(translated)).toEqual(stableContent(reference));
   });

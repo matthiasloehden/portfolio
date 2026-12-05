@@ -19,7 +19,10 @@ import {
   THEME_PREFERENCE_STORAGE_KEY,
   THEME_SETTINGS_STORAGE_VERSIONS,
 } from '@/domain/displayPreferences/versioning';
-import { acceptsDisplayPreferencesDocument, DISPLAY_PREFERENCES_DOCUMENT_RULES } from '@/domain/displayPreferences/documentAcceptance';
+import {
+  acceptsDisplayPreferencesDocument,
+  DISPLAY_PREFERENCES_DOCUMENT_RULES,
+} from '@/domain/displayPreferences/documentAcceptance';
 import { DEFAULT_THEME_PREFERENCE } from '@/types/display';
 
 /**

@@ -11,7 +11,7 @@ test('a fresh visitor receives the product defaults through hydration', async ({
   await waitForApp(page);
 
   const root = page.locator('html');
-  await expect(root).toHaveAttribute('lang', 'en');
+  await expect(root).toHaveAttribute('lang', 'en-US');
   await expect(root).toHaveAttribute('data-theme', 'dark');
   await expect(root).toHaveAttribute('data-theme-preset', 'arctic');
   await expect(root).toHaveAttribute('data-display-font', 'barlow-condensed');

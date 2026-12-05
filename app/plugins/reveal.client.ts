@@ -3,17 +3,24 @@ export default defineNuxtPlugin((nuxtApp) => {
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const bound = new Set<HTMLElement>();
   let disposed = false;
-  const intersectionObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
-    if (disposed || motionPreference.matches) return;
-    for (const entry of entries) {
-      const element = entry.target as HTMLElement;
-      if (!element.isConnected || !bound.has(element)) continue;
-      element.classList.toggle('is-revealed', entry.isIntersecting || element.contains(document.activeElement));
-    }
-  }, {
-    // Reset only after content has passed above the viewport; reveal before it reaches the bottom edge.
-    rootMargin: '10% 0px -8% 0px', threshold: 0.12,
-  }) : undefined;
+  const intersectionObserver =
+    'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          (entries) => {
+            if (disposed || motionPreference.matches) return;
+            for (const entry of entries) {
+              const element = entry.target as HTMLElement;
+              if (!element.isConnected || !bound.has(element)) continue;
+              element.classList.toggle('is-revealed', entry.isIntersecting || element.contains(document.activeElement));
+            }
+          },
+          {
+            // Reset only after content has passed above the viewport; reveal before it reaches the bottom edge.
+            rootMargin: '10% 0px -8% 0px',
+            threshold: 0.12,
+          },
+        )
+      : undefined;
 
   function visitScope(scope: ParentNode, visit: (element: HTMLElement) => void): void {
     if (scope instanceof HTMLElement && scope.matches('[data-reveal]')) visit(scope);

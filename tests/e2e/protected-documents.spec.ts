@@ -11,9 +11,13 @@ test('decrypts an artificial document, downloads it and returns home', async ({ 
   const encrypter = new Encrypter();
   encrypter.setPassphrase(TEST_PASSPHRASE);
   const ciphertext = await encrypter.encrypt(new TextEncoder().encode(TEST_PDF));
-  await page.route('**/protected-documents/lebenslauf.age', (route) => route.fulfill({
-    status: 200, contentType: 'application/octet-stream', body: Buffer.from(ciphertext),
-  }));
+  await page.route('**/protected-documents/lebenslauf.age', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/octet-stream',
+      body: Buffer.from(ciphertext),
+    }),
+  );
   page.on('dialog', async (dialog) => {
     expect(dialog.type()).toBe('prompt');
     await dialog.accept(TEST_PASSPHRASE);

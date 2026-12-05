@@ -37,5 +37,7 @@ export class BackgroundResizeController {
     this.handleResize();
   };
 
-  private readonly handleResize = (): void => { this.scheduler.request(); };
+  private readonly handleResize = (): void => {
+    this.scheduler.request();
+  };
 }

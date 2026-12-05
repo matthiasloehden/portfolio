@@ -8,11 +8,16 @@ test.use({ seedPreferences: false });
 test('keeps native touch scrolling and tapping available over the particle canvas', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Uses the mobile Chromium touch-input path');
   const defaults = createDefaultDisplayPreferences();
-  await page.addInitScript((preferences) => {
-    localStorage.setItem('portfolio-display-preferences', JSON.stringify(preferences));
-  }, encodeDisplayPreferences({
-    ...defaults, backgroundPreference: 'particles', backgroundPerformance: { mode: 'low', showStats: false },
-  }));
+  await page.addInitScript(
+    (preferences) => {
+      localStorage.setItem('portfolio-display-preferences', JSON.stringify(preferences));
+    },
+    encodeDisplayPreferences({
+      ...defaults,
+      backgroundPreference: 'particles',
+      backgroundPerformance: { mode: 'low', showStats: false },
+    }),
+  );
   await page.goto(appPath('/personal'));
   await waitForApp(page);
   const scene = page.locator('.particle-background.background-scene-active');
@@ -28,7 +33,8 @@ test('keeps native touch scrolling and tapping available over the particle canva
     await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 10, y: startY }] });
     for (let step = 1; step <= 12; step += 1) {
       await client.send('Input.dispatchTouchEvent', {
-        type: 'touchMove', touchPoints: [{ x: 10, y: startY - step * 25 }],
+        type: 'touchMove',
+        touchPoints: [{ x: 10, y: startY - step * 25 }],
       });
       await page.evaluate(() => new Promise<number>((resolve) => requestAnimationFrame(resolve)));
     }
@@ -37,5 +43,7 @@ test('keeps native touch scrolling and tapping available over the particle canva
     await page.touchscreen.tap(10, viewport.height / 2);
     await expect(scene).not.toHaveAttribute('data-particle-error');
     expect(await canvas.evaluate((element) => element.isConnected)).toBe(true);
-  } finally { await client.detach(); }
+  } finally {
+    await client.detach();
+  }
 });

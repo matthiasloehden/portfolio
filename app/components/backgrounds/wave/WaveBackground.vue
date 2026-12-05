@@ -172,8 +172,9 @@ function updatePointerPosition(clientX: number, clientY: number): WavePosition |
 }
 
 function inputAllowed(): boolean {
-  return props.active && environment?.documentVisible !== false &&
-    !environment?.prefersReducedMotion && !webglContext?.lost;
+  return (
+    props.active && environment?.documentVisible !== false && !environment?.prefersReducedMotion && !webglContext?.lost
+  );
 }
 
 function handlePointerMove(event: PointerEvent): void {
