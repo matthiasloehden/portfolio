@@ -70,7 +70,7 @@ const activePage = ref<SettingsPage>('overview');
 const pendingPageFocus = ref<PendingPageFocus>(null);
 const backgroundSettingsTitleId = useId();
 const open = defineModel<boolean>('open', { default: false });
-const { performanceStats } = useBackgroundRuntimeStatus();
+const { resolvedQualityPreset } = useBackgroundRuntimeStatus();
 const { t } = useI18n();
 const hasSettingsChanges = computed(() => hasDisplayPreferenceChanges.value || hasLanguagePreferenceChanges.value);
 
@@ -114,7 +114,7 @@ const performanceOptions = computed<readonly { value: BackgroundPerformanceMode;
 
 const activePerformancePreset = computed<BackgroundQualityId>(() => {
   if (backgroundPerformance.value.mode !== 'auto') return backgroundPerformance.value.mode;
-  return performanceStats.value?.mode === 'auto' ? performanceStats.value.preset : 'high';
+  return resolvedQualityPreset.value ?? 'high';
 });
 
 const performanceMeta = computed(() => {

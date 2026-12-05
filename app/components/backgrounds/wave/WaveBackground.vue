@@ -22,6 +22,7 @@ import {
   createDefaultBackgroundPerformanceSettings,
 } from '@/domain/backgrounds/preferences';
 import {
+  type BackgroundQualityId,
   type BackgroundSceneEmits,
   type BackgroundTheme,
   type WaveBackgroundProps,
@@ -52,6 +53,7 @@ const props = withDefaults(defineProps<WaveBackgroundProps>(), {
   settingOverrides: () => ({}),
 });
 const emit = defineEmits<BackgroundSceneEmits>();
+let publishedQuality: BackgroundQualityId | null = null;
 
 const { canvas, failed, failureReason, clearFailure, setFailure } = useBackgroundCanvas();
 
@@ -353,7 +355,13 @@ function setAnimationState(): void {
 }
 
 function updatePerformanceStats(now: number, force = false): void {
-  if (!runtime || !performanceRuntime?.shouldPublishStats(now, force)) return;
+  if (!runtime || !performanceRuntime || !props.active) return;
+  const preset = performanceRuntime.currentPreset.id;
+  if (force || publishedQuality !== preset) {
+    publishedQuality = preset;
+    emit('qualityPreset', preset);
+  }
+  if (!props.performance.showStats || !performanceRuntime.shouldPublishStats(now, force)) return;
 
   const rendererStats = runtime.getPerformanceStats();
 

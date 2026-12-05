@@ -68,6 +68,7 @@ export interface BackgroundPerformanceStats {
 }
 
 export type BackgroundSceneEmits = {
+  qualityPreset: [preset: BackgroundQualityId];
   performanceStats: [stats: BackgroundPerformanceStats];
   ready: [];
 };

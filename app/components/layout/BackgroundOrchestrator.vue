@@ -11,6 +11,7 @@ import {
   type BackgroundId,
   type BackgroundPerformanceSettings,
   type BackgroundPerformanceStats,
+  type BackgroundQualityId,
   type BackgroundSettingOverridesMap,
 } from '@/types/background';
 import { enqueueIdleTask } from '@/utils/idleTask';
@@ -22,7 +23,7 @@ const props = defineProps<{
   performance: BackgroundPerformanceSettings;
 }>();
 
-const { performanceStats } = useBackgroundRuntimeStatus();
+const { performanceStats, resolvedQualityPreset } = useBackgroundRuntimeStatus();
 const initiallyMountedBackgrounds = props.background === 'none' ? [] : [props.background];
 const mountedBackgrounds = shallowRef<ReadonlySet<BackgroundId>>(new Set(initiallyMountedBackgrounds));
 const pendingBackgrounds: BackgroundId[] = [];
@@ -43,8 +44,14 @@ function isSceneActive(background: BackgroundId): boolean {
 }
 
 function setPerformanceStats(background: BackgroundId, stats: BackgroundPerformanceStats): void {
-  if (isSceneActive(background)) performanceStats.value = stats;
+  if (isSceneActive(background) && props.performance.showStats) performanceStats.value = stats;
 }
+
+function setQualityPreset(background: BackgroundId, preset: BackgroundQualityId): void {
+  if (isSceneActive(background)) resolvedQualityPreset.value = preset;
+}
+
+watch(() => props.performance.showStats, () => { performanceStats.value = null; });
 
 function scheduleNextBackgroundPrewarm(): void {
   if (cancelBackgroundPrewarm || prewarmingBackground) return;
@@ -75,6 +82,7 @@ watch(
   () => props.background,
   (background) => {
     performanceStats.value = null;
+    resolvedQualityPreset.value = null;
     if (background === 'none') return;
 
     mountBackground(background);
@@ -106,6 +114,7 @@ onBeforeUnmount(() => {
     :animations="animations"
     :setting-overrides="settingOverrides.wave"
     :performance="performance"
+    @quality-preset="setQualityPreset('wave', $event)"
     @performance-stats="setPerformanceStats('wave', $event)"
     @ready="onBackgroundReady('wave')"
   />
@@ -118,6 +127,7 @@ onBeforeUnmount(() => {
     :animations="animations"
     :setting-overrides="settingOverrides.triangles"
     :performance="performance"
+    @quality-preset="setQualityPreset('triangles', $event)"
     @performance-stats="setPerformanceStats('triangles', $event)"
     @ready="onBackgroundReady('triangles')"
   />
@@ -130,6 +140,7 @@ onBeforeUnmount(() => {
     :animations="animations"
     :setting-overrides="settingOverrides.particles"
     :performance="performance"
+    @quality-preset="setQualityPreset('particles', $event)"
     @performance-stats="setPerformanceStats('particles', $event)"
     @ready="onBackgroundReady('particles')"
   />
@@ -142,6 +153,7 @@ onBeforeUnmount(() => {
     :animations="animations"
     :setting-overrides="settingOverrides.mesh"
     :performance="performance"
+    @quality-preset="setQualityPreset('mesh', $event)"
     @performance-stats="setPerformanceStats('mesh', $event)"
     @ready="onBackgroundReady('mesh')"
   />

@@ -18,7 +18,7 @@ import {
   createDefaultBackgroundAnimationSettings,
   createDefaultBackgroundPerformanceSettings,
 } from '@/domain/backgrounds/preferences';
-import type { BackgroundSceneEmits, BackgroundTheme, TriangleBackgroundProps } from '@/types/background';
+import type { BackgroundQualityId, BackgroundSceneEmits, BackgroundTheme, TriangleBackgroundProps } from '@/types/background';
 
 import { AnimationFrameScheduler } from '../shared/AnimationFrameScheduler';
 import { BackgroundEnvironment } from '../shared/BackgroundEnvironment';
@@ -37,6 +37,7 @@ const props = withDefaults(defineProps<TriangleBackgroundProps>(), {
   settingOverrides: () => ({}),
 });
 const emit = defineEmits<BackgroundSceneEmits>();
+let publishedQuality: BackgroundQualityId | null = null;
 
 const { canvas, failed, failureReason, clearFailure, setFailure } = useBackgroundCanvas();
 
@@ -233,7 +234,13 @@ function handleMotionPreferenceChange(): void {
 }
 
 function updatePerformanceStats(now: number, force = false): void {
-  if (!runtime || !performanceRuntime?.shouldPublishStats(now, force)) return;
+  if (!runtime || !performanceRuntime || !props.active) return;
+  const preset = performanceRuntime.currentPreset.id;
+  if (force || publishedQuality !== preset) {
+    publishedQuality = preset;
+    emit('qualityPreset', preset);
+  }
+  if (!props.performance.showStats || !performanceRuntime.shouldPublishStats(now, force)) return;
 
   const rendererStats = runtime.getPerformanceStats();
 

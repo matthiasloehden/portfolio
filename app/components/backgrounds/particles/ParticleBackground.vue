@@ -19,7 +19,7 @@ import {
   createDefaultBackgroundAnimationSettings,
   createDefaultBackgroundPerformanceSettings,
 } from '@/domain/backgrounds/preferences';
-import type { BackgroundSceneEmits, BackgroundTheme, ParticleBackgroundProps } from '@/types/background';
+import type { BackgroundQualityId, BackgroundSceneEmits, BackgroundTheme, ParticleBackgroundProps } from '@/types/background';
 
 import { BackgroundEnvironment } from '../shared/BackgroundEnvironment';
 import { BackgroundPerformanceRuntime } from '../shared/BackgroundPerformanceRuntime';
@@ -39,6 +39,7 @@ const props = withDefaults(defineProps<ParticleBackgroundProps>(), {
   settingOverrides: () => ({}),
 });
 const emit = defineEmits<BackgroundSceneEmits>();
+let publishedQuality: BackgroundQualityId | null = null;
 
 const { canvas, failed, failureReason, clearFailure, setFailure } = useBackgroundCanvas();
 
@@ -118,7 +119,13 @@ function setAnimationState(): void {
 }
 
 function updatePerformanceStats(now: number, force = false): void {
-  if (!runtime || !interaction || !performanceRuntime?.shouldPublishStats(now, force)) return;
+  if (!runtime || !interaction || !performanceRuntime || !props.active) return;
+  const preset = performanceRuntime.currentPreset.id;
+  if (force || publishedQuality !== preset) {
+    publishedQuality = preset;
+    emit('qualityPreset', preset);
+  }
+  if (!props.performance.showStats || !performanceRuntime.shouldPublishStats(now, force)) return;
 
   const rendererStats = runtime.getPerformanceStats();
 

@@ -105,3 +105,5 @@ Selecting `none` hides all scenes and stops continuous rendering. The sequential
 Resize signals share one animation-frame request. A resolution media query detects DPR changes even when the CSS box does not change. Scene initialization still performs immediate layout. Drawing buffers change only when their dimensions or effective DPR change; camera and geometry updates have separate inputs. Mesh also tracks document height independently.
 
 Frame sampling uses actual render timestamps, including sustained intervals above 100 ms. Scene owners reset the baseline on known pauses and loop transitions; the first resumed frame contributes no interval. Resetting the baseline does not change quality. Existing warm-up/window sizes, manual presets and downward-only adaptation remain unchanged.
+
+Resolved quality is published on scene initialization/activation, mode changes and adaptation. The settings editor uses that state independently of the overlay. Frame sampling continues in automatic mode with diagnostics hidden. Periodic renderer-detail snapshots are created only when the overlay is enabled; events from inactive scenes cannot replace active state.
