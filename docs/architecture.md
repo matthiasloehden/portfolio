@@ -41,3 +41,5 @@ Scene controllers own input, scheduling and environment listeners. Renderers own
 Protected-document routes use local browser decryption on static hosting. They have no server authorization boundary.
 
 Typed setting updates use a union of complete scene/key/value tuples. Dynamic editor events enter through a registry adapter that verifies the key and primitive type. Persisted experimental values remain separate from renderer runtime clamping. Compile-time negative cases live in `tests/types/backgroundSettings.ts` and are included by the tooling typecheck.
+
+The cooling diagram measures DOM ports in CSS pixels and maps them to a 1000 × 700 design space. Pure routing and corner geometry live in `tubeGeometry.ts`. One post-flush root watcher owns its ResizeObserver and disconnects it on root replacement or unmount. Geometry and fluid animation keep their existing visual behavior.
