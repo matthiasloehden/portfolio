@@ -1,3 +1,6 @@
+import { createDefaultDisplayPreferences } from '@/domain/displayPreferences/defaults';
+import { encodeDisplayPreferences } from '@/domain/displayPreferences/schema';
+
 import type { Page } from '@playwright/test';
 
 import { appPath, expect, test, waitForApp } from './support/app-test';
@@ -100,6 +103,22 @@ test.describe('Idle loading', () => {
     expect(await canvas.evaluate((element) => element.isConnected)).toBe(true);
     await page.getByRole('navigation', { name: 'Footer navigation' }).getByRole('link', { name: 'Work', exact: true }).click();
     expect(await page.locator('.triangle-background canvas').evaluate((element, original) => element === original, canvas)).toBe(true);
+  });
+
+  test('preserves sequential preparation when no background is selected', async ({ page }) => {
+    const defaults = createDefaultDisplayPreferences();
+    await page.addInitScript((preferences) => {
+      localStorage.setItem('portfolio-display-preferences', JSON.stringify(preferences));
+    }, encodeDisplayPreferences({ ...defaults, backgroundPreference: 'none' }));
+    await page.goto(appPath('/work'));
+    await waitForApp(page);
+    await expect(page.locator('.background-scene')).toHaveCount(0);
+    await runIdleCallbacks(page);
+    for (const count of [1, 2, 3, 4]) {
+      await runIdleCallbacks(page);
+      await expect(page.locator('.background-scene')).toHaveCount(count);
+    }
+    await expect(page.locator('.background-scene-active')).toHaveCount(0);
   });
 
 });
