@@ -140,3 +140,5 @@ The display-settings browser tests cover the behavior at its public boundaries:
 
 These scenarios exercise the integrated storage, DOM, CSS-variable, and accessible-control contracts. Additional tests
 should target new behavior rather than duplicate the static registry data.
+
+Legacy keys are removed only after the replacement document is stored successfully. Storage failures remain non-fatal and migrated preferences remain usable in memory. An unsupported future document is preserved: this client uses defaults and does not overwrite that document, even after local edits. Explicit reset removes it and permits persistence again.

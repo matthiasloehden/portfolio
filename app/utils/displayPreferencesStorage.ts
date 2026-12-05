@@ -8,6 +8,7 @@
  * enhancement and must never prevent the portfolio from rendering.
  */
 
+import { createDefaultDisplayPreferences } from '@/domain/displayPreferences/defaults';
 import { BACKGROUND_SETTINGS_PERSISTENCE_POLICY } from '@/config/backgrounds/settingsRegistry';
 import { migrateLegacyDisplayPreferences } from '@/domain/displayPreferences/migrations';
 import {
@@ -49,11 +50,14 @@ function readStorage(storage: DisplayPreferencesStorageAdapter | undefined, key:
   }
 }
 
-function writeStorage(storage: DisplayPreferencesStorageAdapter | undefined, key: string, value: string): void {
+function writeStorage(storage: DisplayPreferencesStorageAdapter | undefined, key: string, value: string): boolean {
+  if (!storage) return false;
   try {
-    storage?.setItem(key, value);
+    storage.setItem(key, value);
+    return true;
   } catch {
     // Private browsing modes and organization policies may deny persistence.
+    return false;
   }
 }
 
@@ -90,11 +94,22 @@ function resolveBrowserStorage(): DisplayPreferencesStorageAdapter | undefined {
 export function createDisplayPreferencesStorage(
   storage: DisplayPreferencesStorageAdapter | undefined = resolveBrowserStorage(),
 ): DisplayPreferencesStorage {
-  function writePreferences(preferences: DisplayPreferencesState): void {
-    writeStorage(storage, DISPLAY_PREFERENCES_STORAGE_KEY, JSON.stringify(encodeDisplayPreferences(preferences)));
+  function hasFutureDocument(): boolean {
+    const value = parseJson(readStorage(storage, DISPLAY_PREFERENCES_STORAGE_KEY));
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+    const version = (value as Record<string, unknown>).version;
+    return typeof version === 'number' && Number.isInteger(version) && version > DISPLAY_PREFERENCES_VERSION;
+  }
+
+  function writePreferences(preferences: DisplayPreferencesState): boolean {
+    // Older clients must not destroy newer documents, including on an automatic startup write.
+    // Explicit reset removes the document through clear() and enables writes again.
+    if (hasFutureDocument()) return false;
+    return writeStorage(storage, DISPLAY_PREFERENCES_STORAGE_KEY, JSON.stringify(encodeDisplayPreferences(preferences)));
   }
 
   function readPreferences(): DisplayPreferencesState {
+    if (hasFutureDocument()) return createDefaultDisplayPreferences();
     const decoded = decodeDisplayPreferences(
       parseJson(readStorage(storage, DISPLAY_PREFERENCES_STORAGE_KEY)),
       BACKGROUND_SETTINGS_PERSISTENCE_POLICY,
@@ -116,8 +131,7 @@ export function createDisplayPreferencesStorage(
       BACKGROUND_SETTINGS_PERSISTENCE_POLICY,
     );
 
-    writePreferences(migrated);
-    removeLegacyPreferences(storage);
+    if (writePreferences(migrated)) removeLegacyPreferences(storage);
     return migrated;
   }
 

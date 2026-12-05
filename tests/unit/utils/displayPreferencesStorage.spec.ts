@@ -92,3 +92,29 @@ describe('display preferences storage', () => {
     expect(() => storage.clear()).not.toThrow();
   });
 });
+
+it('preserves legacy values when migration cannot persist its replacement', () => {
+  const original = new MemoryStorage();
+  original.setItem('portfolio-background', 'triangles');
+  const denied: DisplayPreferencesStorageAdapter = {
+    getItem: (key) => original.getItem(key), removeItem: (key) => original.removeItem(key),
+    setItem: () => { throw new Error('quota exceeded'); },
+  };
+  expect(createDisplayPreferencesStorage(denied).readPreferences().backgroundPreference).toBe('triangles');
+  expect(original.getItem('portfolio-background')).toBe('triangles');
+  expect(createDisplayPreferencesStorage(original).readPreferences().backgroundPreference).toBe('triangles');
+  expect(original.getItem('portfolio-background')).toBeNull();
+});
+
+it('preserves unsupported future documents until an explicit reset', () => {
+  const adapter = new MemoryStorage();
+  const future = JSON.stringify({ version: DISPLAY_PREFERENCES_VERSION + 1, future: 'keep' });
+  adapter.setItem(DISPLAY_PREFERENCES_STORAGE_KEY, future);
+  const storage = createDisplayPreferencesStorage(adapter);
+  expect(storage.readPreferences()).toEqual(createDefaultDisplayPreferences());
+  storage.writePreferences(createDefaultDisplayPreferences());
+  expect(adapter.getItem(DISPLAY_PREFERENCES_STORAGE_KEY)).toBe(future);
+  storage.clear();
+  storage.writePreferences(createDefaultDisplayPreferences());
+  expect(JSON.parse(adapter.getItem(DISPLAY_PREFERENCES_STORAGE_KEY) ?? '').version).toBe(DISPLAY_PREFERENCES_VERSION);
+});
