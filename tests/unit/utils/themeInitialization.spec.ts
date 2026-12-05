@@ -15,7 +15,7 @@ describe('theme initialization script', () => {
   });
 });
 
-function executeBootstrap(value: unknown, path = '/de/work') {
+function executeBootstrap(value: unknown, path = '/de/work', themePreference: string | null = null, systemDark = true) {
   const properties: Record<string, string> = {};
   const dataset: Record<string, string> = {};
   const element = () => ({ setAttribute() {}, getAttribute() { return null; }, remove() {} });
@@ -24,9 +24,9 @@ function executeBootstrap(value: unknown, path = '/de/work') {
     head: { querySelector: () => null, querySelectorAll: () => [], append() {} }, createElement: element,
   };
   new Script(createThemeInitializationScript()).runInNewContext({
-    document, location: { pathname: path }, matchMedia: () => ({ matches: true }),
+    document, location: { pathname: path }, matchMedia: () => ({ matches: systemDark }),
     Math: Object.assign(Object.create(Math), { random: () => 0.3 }),
-    localStorage: { getItem: (key: string) => key === 'portfolio-display-preferences' ? JSON.stringify(value) : null },
+    localStorage: { getItem: (key: string) => key === 'portfolio-display-preferences' ? JSON.stringify(value) : themePreference },
   });
   return { dataset, properties };
 }
@@ -49,4 +49,23 @@ it.each([1, 2, 3, 4, 99])('matches runtime acceptance and resolution for version
 
 it('rejects a partial current document before applying its theme', () => {
   expect(executeBootstrap({ version: 4, themeSettings: { preset: 'crimson' } }).dataset.themePreset).toBe('arctic');
+});
+
+it.each(['auto', 'random'] as const)('matches %s resolution and selected fonts with a stable seed', (preference) => {
+  const preferences = createDefaultDisplayPreferences();
+  preferences.themeSettings.preset = preference;
+  preferences.themeSettings.fonts = { display: 'oswald', body: 'lora' };
+  const stored = encodeDisplayPreferences(preferences);
+  for (const path of ['/', '/de/work', '/fr/academic/', '/personal']) {
+    const bootstrap = executeBootstrap(stored, path);
+    expect(bootstrap.dataset.themePreset).toBe(resolveThemePreset(path, preference, 0.3));
+    expect(bootstrap.dataset.displayFont).toBe('oswald');
+    expect(bootstrap.dataset.bodyFont).toBe('lora');
+  }
+});
+
+it.each([
+  ['system', true, 'dark'], ['system', false, 'light'], ['light', true, 'light'], ['invalid', false, 'dark'],
+] as const)('resolves mode %s with system dark=%s', (preference, systemDark, expectedMode) => {
+  expect(executeBootstrap(null, '/', preference, systemDark).dataset.theme).toBe(expectedMode);
 });
