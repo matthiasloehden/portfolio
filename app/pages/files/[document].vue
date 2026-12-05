@@ -60,6 +60,7 @@ onMounted(async () => {
   }
 
   try {
+    // Static hosting has no authorization boundary; the passphrase decrypts public ciphertext locally.
     const { Decrypter } = await import('age-encryption');
     const decrypter = new Decrypter();
     decrypter.addPassphrase(password);
