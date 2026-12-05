@@ -1,18 +1,7 @@
 <script setup lang="ts">
 /**
- * Vue controller for the Wave Grid background.
- *
- * This component translates pointer, touch, click and scroll events into a
- * short-lived trail of wave points. The trail's bounded lifetime is kept in a
- * DOM-free feature model, while this controller applies reactive setting overrides,
- * resize/context recovery, adaptive quality and the animation-frame lifecycle.
- * WaveRenderer receives already-normalized settings and trail data and remains
- * responsible only for the Three.js scene and GPU resources.
- *
- * The file is organized in execution order: state, event
- * handlers, render control, runtime setup/teardown and prop watchers. This keeps
- * the interaction policy visible in one place while the shader implementation
- * stays independent from Vue and browser listeners.
+ * Owns browser input and scheduling while the DOM-free trail owns effect lifetime.
+ * Static synchronization must reuse the idle phase rather than advance animation.
  */
 
 import { WAVE_MAX_TRAIL_POINTS } from '@/config/backgrounds/definitions/wave';
@@ -21,12 +10,12 @@ import {
   createDefaultBackgroundAnimationSettings,
   createDefaultBackgroundPerformanceSettings,
 } from '@/domain/backgrounds/preferences';
-import {
-  type BackgroundQualityId,
-  type BackgroundSceneEmits,
-  type BackgroundTheme,
-  type WaveBackgroundProps,
-  type WaveSettings,
+import type {
+  BackgroundQualityId,
+  BackgroundSceneEmits,
+  BackgroundTheme,
+  WaveBackgroundProps,
+  WaveSettings,
 } from '@/types/background';
 
 import { BackgroundEnvironment } from '../shared/BackgroundEnvironment';

@@ -14,20 +14,29 @@ interface DocumentRules {
   performanceModes: readonly string[];
 }
 
-/** Self-contained so the same predicate can run synchronously in the first-paint script. */
+/**
+ * Self-contained for serialization into the first-paint script. Avoid nested functions:
+ * compiler name-preservation helpers could otherwise introduce an external dependency.
+ */
 export function acceptsDisplayPreferencesDocument(
   value: unknown,
   rules: DocumentRules,
 ): value is Record<string, unknown> & { version: number } {
-  const record = (candidate: unknown): candidate is Record<string, unknown> =>
-    typeof candidate === 'object' && candidate !== null && !Array.isArray(candidate);
-  if (!record(value) || typeof value.version !== 'number' || !rules.versions.includes(value.version)) return false;
-  const animations = value.backgroundAnimations;
-  const performance = value.backgroundPerformance;
-  return typeof value.backgroundPreference === 'string' && rules.backgrounds.includes(value.backgroundPreference) &&
-    record(animations) && typeof animations.idle === 'boolean' && typeof animations.scroll === 'boolean' &&
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const source = value as Record<string, unknown>;
+  if (typeof source.version !== 'number' || !rules.versions.includes(source.version)) return false;
+  const animationValue = source.backgroundAnimations;
+  const performanceValue = source.backgroundPerformance;
+  if (!animationValue || typeof animationValue !== 'object' || Array.isArray(animationValue)) return false;
+  if (!performanceValue || typeof performanceValue !== 'object' || Array.isArray(performanceValue)) return false;
+  const animations = animationValue as Record<string, unknown>;
+  const performance = performanceValue as Record<string, unknown>;
+  return (
+    typeof source.backgroundPreference === 'string' && rules.backgrounds.includes(source.backgroundPreference) &&
+    typeof animations.idle === 'boolean' && typeof animations.scroll === 'boolean' &&
     ((typeof animations.cursorMovement === 'boolean' && typeof animations.cursorClick === 'boolean') ||
       typeof animations.cursor === 'boolean') &&
-    record(performance) && typeof performance.mode === 'string' && rules.performanceModes.includes(performance.mode) &&
-    typeof performance.showStats === 'boolean';
+    typeof performance.mode === 'string' && rules.performanceModes.includes(performance.mode) &&
+    typeof performance.showStats === 'boolean'
+  );
 }

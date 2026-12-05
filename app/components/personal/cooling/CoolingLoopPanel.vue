@@ -74,7 +74,7 @@ const tubeConnections: TubeConnection[] = [
         ref="diagram"
         class="loop-diagram"
         role="group"
-      :aria-label="content.ariaLabel"
+        :aria-label="content.ariaLabel"
       >
         <CoolingTubing
           :root="diagram"

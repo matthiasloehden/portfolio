@@ -82,7 +82,7 @@ export class InteractionManager {
     const velocityDecay = Math.exp(-delta / 0.36);
     const scrollDecay = Math.exp(-delta / 0.42);
     const momentumDecay = Math.exp(-delta / PARTICLE_CONFIG.interactionMomentumDecayTimeSeconds);
-    const clickDecayTimeSeconds = Math.exp(-delta / PARTICLE_CONFIG.clickDecayTimeSeconds);
+    const clickDecayFactor = Math.exp(-delta / PARTICLE_CONFIG.clickDecayTimeSeconds);
 
     this.state.pointerVelocityX *= velocityDecay;
     this.state.pointerVelocityY *= velocityDecay;
@@ -96,7 +96,7 @@ export class InteractionManager {
     this.clickMomentum *= momentumDecay;
     this.scrollMomentum *= momentumDecay;
     this.syncMomentum();
-    this.state.clickInfluence *= clickDecayTimeSeconds;
+    this.state.clickInfluence *= clickDecayFactor;
 
     return this.state;
   }
@@ -169,13 +169,12 @@ export class InteractionManager {
 
   hasActiveAnimation(): boolean {
     return (
-      this.active && (
-      this.animations.idle ||
-      this.state.pointerInfluence > 0.001 ||
-      this.state.clickInfluence > 0.001 ||
-      Math.abs(this.state.scrollVelocity) > 0.001 ||
-      this.state.interactionMomentum > 0.001
-      )
+      this.active &&
+      (this.animations.idle ||
+        this.state.pointerInfluence > 0.001 ||
+        this.state.clickInfluence > 0.001 ||
+        Math.abs(this.state.scrollVelocity) > 0.001 ||
+        this.state.interactionMomentum > 0.001)
     );
   }
 
