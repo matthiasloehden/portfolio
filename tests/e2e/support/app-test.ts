@@ -1,34 +1,19 @@
 import { expect, test as base, type Page } from '@playwright/test';
 
+import { createDefaultDisplayPreferences } from '@/domain/displayPreferences/defaults';
+import { encodeDisplayPreferences } from '@/domain/displayPreferences/schema';
+
 type AppFixtures = {
   runtimeErrorGuard: void;
+  seedPreferences: boolean;
 };
 
-const LOW_PERFORMANCE_DISPLAY_PREFERENCES = {
-  version: 4,
-  themeSettings: {
-    preset: 'auto',
-    fonts: { display: 'barlow-condensed', body: 'inter' },
-    colorOverrides: { dark: {}, light: {} },
-  },
-  backgroundPreference: 'auto',
-  backgroundAnimations: {
-    idle: true,
-    cursorMovement: true,
-    cursorClick: true,
-    scroll: true,
-  },
-  backgroundPerformance: {
-    mode: 'low',
-    showStats: false,
-  },
-  backgroundSettingOverrides: {
-    wave: {},
-    particles: {},
-    triangles: {},
-    mesh: {},
-  },
-} as const;
+const defaults = createDefaultDisplayPreferences();
+const LOW_PERFORMANCE_DISPLAY_PREFERENCES = encodeDisplayPreferences({
+  ...defaults,
+  themeSettings: { ...defaults.themeSettings, preset: 'auto' },
+  backgroundPerformance: { ...defaults.backgroundPerformance, mode: 'low' },
+});
 
 function isNuxtServerTimingNoise(message: string): boolean {
   return (
@@ -43,19 +28,21 @@ function isNuxtServerTimingNoise(message: string): boolean {
  * considered healthy.
  */
 export const test = base.extend<AppFixtures>({
+  seedPreferences: [true, { option: true }],
   runtimeErrorGuard: [
-    async ({ page }, use) => {
+    async ({ page, seedPreferences }, use) => {
       const errors: string[] = [];
 
       // Each local run may start many WebGL-heavy pages in parallel. The low
       // profile keeps the actual backgrounds enabled while reducing rendering
       // load that is irrelevant to the acceptance criteria. Existing storage
       // must win on reload so persistence tests exercise the real application.
-      await page.addInitScript((preferences) => {
-        if (localStorage.getItem('portfolio-display-preferences') === null) {
-          localStorage.setItem('portfolio-display-preferences', JSON.stringify(preferences));
-        }
-      }, LOW_PERFORMANCE_DISPLAY_PREFERENCES);
+      if (seedPreferences)
+        await page.addInitScript((preferences) => {
+          if (localStorage.getItem('portfolio-display-preferences') === null) {
+            localStorage.setItem('portfolio-display-preferences', JSON.stringify(preferences));
+          }
+        }, LOW_PERFORMANCE_DISPLAY_PREFERENCES);
 
       page.on('pageerror', (error) => errors.push(error.message));
       page.on('console', (message) => {
