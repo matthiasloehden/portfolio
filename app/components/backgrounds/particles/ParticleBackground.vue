@@ -95,7 +95,7 @@ function renderFrame(now: number): void {
   }
 }
 
-function setAnimationState(): void {
+function setAnimationState(requestStaticFrame = false): void {
   const inputActive =
     props.active && environment?.documentVisible !== false && !environment?.prefersReducedMotion && !webglContext?.lost;
   interaction?.setActive(inputActive);
@@ -103,11 +103,13 @@ function setAnimationState(): void {
 
   const shouldAnimate = inputActive && (props.animations.idle || interaction?.hasActiveAnimation() === true);
 
-  if (!frameClock.setRunning(shouldAnimate)) return;
-  performanceRuntime?.resetFrameBaseline();
-  runtime.setAnimationLoop(shouldAnimate ? renderFrame : null);
+  const runningChanged = frameClock.setRunning(shouldAnimate);
+  if (runningChanged) {
+    performanceRuntime?.resetFrameBaseline();
+    runtime.setAnimationLoop(shouldAnimate ? renderFrame : null);
+  }
 
-  if (!shouldAnimate && !webglContext?.lost) {
+  if (!shouldAnimate && !webglContext?.lost && (runningChanged || requestStaticFrame)) {
     runtime.renderStatic();
   }
 }
@@ -164,7 +166,7 @@ function applyParticleSettings(): void {
     const resizeRequired = runtime?.setSettings(getRuntimeSettings()) ?? false;
 
     if (resizeRequired) resize();
-    setAnimationState();
+    setAnimationState(!resizeRequired);
     updatePerformanceStats(performance.now(), true);
   } catch (error: unknown) {
     setFailure(error);

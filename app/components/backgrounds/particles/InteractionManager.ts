@@ -72,8 +72,11 @@ export class InteractionManager {
   }
 
   resize(): void {
-    this.width = Math.max(window.innerWidth, 1);
-    this.height = Math.max(window.innerHeight, 1);
+    const width = Math.max(window.innerWidth, 1);
+    const height = Math.max(window.innerHeight, 1);
+    if (width !== this.width || height !== this.height) this.resetPointerSample();
+    this.width = width;
+    this.height = height;
     this.aspect = this.width / this.height;
   }
 
@@ -103,16 +106,14 @@ export class InteractionManager {
 
   setAnimations(animations: BackgroundAnimationSettings): void {
     const scrollChanged = this.animations.scroll !== animations.scroll;
+    const movementChanged = this.animations.cursorMovement !== animations.cursorMovement;
     this.animations = animations;
     if (scrollChanged) this.rebaseScroll();
+    if (movementChanged) this.resetPointerSample();
 
     if (!animations.cursorMovement) {
-      this.state.pointerVelocityX = 0;
-      this.state.pointerVelocityY = 0;
-      this.state.pointerSpeed = 0;
       this.state.pointerInfluence = 0;
       this.state.touchActive = false;
-      this.hasPointerSample = false;
       this.pointerMomentum = 0;
     }
 
@@ -143,6 +144,13 @@ export class InteractionManager {
     this.lastScrollTime = performance.now();
   }
 
+  private resetPointerSample(): void {
+    this.hasPointerSample = false;
+    this.state.pointerVelocityX = 0;
+    this.state.pointerVelocityY = 0;
+    this.state.pointerSpeed = 0;
+  }
+
   private syncMomentum(): void {
     // Each channel owns its contribution so disabling one cannot erase another.
     this.state.interactionMomentum = Math.max(this.pointerMomentum, this.clickMomentum, this.scrollMomentum);
@@ -150,10 +158,7 @@ export class InteractionManager {
 
   private resetInteractions(): void {
     this.touchTap = null;
-    this.hasPointerSample = false;
-    this.state.pointerVelocityX = 0;
-    this.state.pointerVelocityY = 0;
-    this.state.pointerSpeed = 0;
+    this.resetPointerSample();
     this.state.pointerInfluence = 0;
     this.state.clickInfluence = 0;
     this.state.scrollVelocity = 0;
@@ -225,11 +230,13 @@ export class InteractionManager {
     }
 
     this.syncMomentum();
-    this.lastPointerX = worldX;
-    this.lastPointerY = worldY;
-    this.lastPointerTime = now;
+    if (movementEnabled) {
+      this.lastPointerX = worldX;
+      this.lastPointerY = worldY;
+      this.lastPointerTime = now;
+    }
     this.lastMovementTime = now;
-    this.hasPointerSample = true;
+    this.hasPointerSample = movementEnabled;
   }
 
   private readonly onPointerDown = (event: PointerEvent): void => {

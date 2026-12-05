@@ -72,6 +72,51 @@ describe('particle input ownership', () => {
     expect(manager.update(performance.now(), 0).scrollVelocity).toBe(0);
   });
 
+  it('invalidates movement samples when viewport coordinates change', () => {
+    manager.setActive(true);
+    pointer('pointermove');
+    pointer('pointermove', { clientX: 200 });
+    expect(manager.state.pointerSpeed).toBeGreaterThan(0);
+
+    browser.innerWidth = 2000;
+    browser.innerHeight = 500;
+    manager.resize();
+    pointer('pointermove', { clientX: 200 });
+    expect(manager.state.pointerSpeed).toBe(0);
+    pointer('pointermove', { clientX: 300 });
+    expect(manager.state.pointerSpeed).toBeGreaterThan(0);
+  });
+
+  it('retains the movement baseline when viewport coordinates are unchanged', () => {
+    manager.setActive(true);
+    pointer('pointermove');
+    manager.resize();
+    pointer('pointermove', { clientX: 200 });
+    expect(manager.state.pointerSpeed).toBeGreaterThan(0);
+  });
+
+  it('starts a new movement baseline after click-only input', () => {
+    manager.setActive(true);
+    manager.setAnimations({ ...createDefaultBackgroundAnimationSettings(), cursorMovement: false });
+    pointer('pointerdown');
+    manager.setAnimations(createDefaultBackgroundAnimationSettings());
+    pointer('pointermove', { clientX: 900 });
+    expect(manager.state.pointerSpeed).toBe(0);
+    expect(manager.state.clickInfluence).toBe(1);
+    pointer('pointermove', { clientX: 800 });
+    expect(manager.state.pointerSpeed).toBeGreaterThan(0);
+  });
+
+  it('does not use a touch tap as a subsequent mouse movement sample', () => {
+    manager.setActive(true);
+    pointer('pointermove');
+    pointer('pointerdown', { pointerType: 'touch', clientX: 900 });
+    pointer('pointerup', { pointerType: 'touch', clientX: 900, buttons: 0 });
+    pointer('pointermove', { clientX: 800 });
+    expect(manager.state.pointerSpeed).toBe(0);
+    expect(manager.state.clickInfluence).toBe(1);
+  });
+
   it('removes its global listeners on disposal', () => {
     manager.setActive(true);
     manager.dispose();
