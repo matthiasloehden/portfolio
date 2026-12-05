@@ -77,6 +77,7 @@ let lastTouchSample: {
 } | null = null;
 
 function applyTheme(theme: BackgroundTheme): void {
+  if (webglContext?.lost) return;
   if (!runtime) return;
 
   runtime.setTheme(theme);
@@ -122,6 +123,7 @@ function renderFrame(now: number): void {
 }
 
 function resize(): void {
+  if (webglContext?.lost) return;
   if (!runtime) return;
 
   runtime.resize(runtimeSettings);
@@ -156,9 +158,14 @@ function updatePointerPosition(clientX: number, clientY: number): WavePosition |
   return position;
 }
 
+function inputAllowed(): boolean {
+  return props.active && environment?.documentVisible !== false &&
+    !environment?.prefersReducedMotion && !webglContext?.lost;
+}
+
 function handlePointerMove(event: PointerEvent): void {
   if (
-    !props.active ||
+    !inputAllowed() ||
     (!props.animations.cursorMovement && !props.animations.scroll) ||
     event.pointerType === 'touch'
   ) {
@@ -188,7 +195,7 @@ function handlePointerMove(event: PointerEvent): void {
 }
 
 function addPointerRipple(event: PointerEvent): void {
-  if (!props.active || (!props.animations.cursorClick && !props.animations.scroll)) return;
+  if (!inputAllowed() || (!props.animations.cursorClick && !props.animations.scroll)) return;
 
   const position = updatePointerPosition(event.clientX, event.clientY);
 
@@ -213,7 +220,7 @@ function emitScrollRipple(position: WavePosition, distance: number, now: number)
 }
 
 function addScrollRipple(event: WheelEvent): void {
-  if (!props.active || !props.animations.scroll || environment?.prefersReducedMotion) return;
+  if (!inputAllowed() || !props.animations.scroll || environment?.prefersReducedMotion) return;
 
   const position = updatePointerPosition(event.clientX, event.clientY);
 
@@ -229,7 +236,7 @@ function handleScroll(): void {
   lastScrollOffset = nextScrollOffset;
 
   if (
-    !props.active ||
+    !inputAllowed() ||
     !props.animations.scroll ||
     environment?.prefersReducedMotion ||
     !lastPointerPosition ||
@@ -243,7 +250,7 @@ function handleScroll(): void {
 
 function startTouchRipple(event: TouchEvent): void {
   if (
-    !props.active ||
+    !inputAllowed() ||
     (!props.animations.cursorMovement && !props.animations.cursorClick && !props.animations.scroll)
   ) {
     return;
@@ -262,7 +269,7 @@ function startTouchRipple(event: TouchEvent): void {
 }
 
 function addTouchRipple(event: TouchEvent): void {
-  if (!props.active || (!props.animations.cursorMovement && !props.animations.scroll)) return;
+  if (!inputAllowed() || (!props.animations.cursorMovement && !props.animations.scroll)) return;
 
   const touch = event.touches[0];
 

@@ -53,7 +53,7 @@ function getRuntimeSettings() {
 function renderFrame(now: number): void {
   if (!runtime) return;
 
-  const motionAllowed = props.active && !environment?.prefersReducedMotion;
+  const motionAllowed = props.active && environment?.documentVisible !== false && !environment?.prefersReducedMotion;
   const advanceIdle = motionAllowed && props.animations.idle;
   const needsPointerTransition = runtime.render(now, {
     active: props.active,
@@ -91,6 +91,7 @@ function handlePointerMove(event: PointerEvent): void {
   if (
     !runtime ||
     !props.active ||
+    environment?.documentVisible === false ||
     !props.animations.cursorMovement ||
     environment?.prefersReducedMotion ||
     event.pointerType === 'touch'
@@ -103,13 +104,17 @@ function handlePointerMove(event: PointerEvent): void {
 }
 
 function handlePointerDown(event: PointerEvent): void {
-  if (!runtime || !props.active || !props.animations.cursorClick || environment?.prefersReducedMotion) return;
+  if (
+    !runtime || !props.active || environment?.documentVisible === false ||
+    !props.animations.cursorClick || environment?.prefersReducedMotion
+  ) return;
 
   runtime.setPointer(event.clientX, event.clientY);
   requestRender();
 }
 
 function clearPointer(): void {
+  if (!props.active || environment?.documentVisible === false || environment?.prefersReducedMotion) return;
   runtime?.clearPointer();
   requestRender();
 }
@@ -123,7 +128,7 @@ function handleScroll(): void {
 
   runtime.setScrollOffset(
     window.scrollY,
-    props.active && props.animations.scroll && !environment?.prefersReducedMotion,
+    props.active && environment?.documentVisible !== false && props.animations.scroll && !environment?.prefersReducedMotion,
   );
 
   // Keep the hidden, mounted canvas synchronized so activating it can
@@ -132,8 +137,10 @@ function handleScroll(): void {
 }
 
 function handleVisibilityChange(visible: boolean): void {
-  if (!visible) frameScheduler?.cancel();
-  else requestRender();
+  if (!visible) {
+    runtime?.resetInteractions();
+    frameScheduler?.cancel();
+  } else requestRender();
 }
 
 function handleMotionPreferenceChange(): void {

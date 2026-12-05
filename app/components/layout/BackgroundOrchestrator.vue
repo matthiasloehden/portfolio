@@ -1,6 +1,7 @@
 <!--
   Loads the active scene with hydration, prewarms the others during idle, and
-  keeps every mounted scene available for seamless later transitions.
+  keeps mounted canvases to avoid blank crossfades and repeated GPU allocation.
+  Selecting none still permits preparation, but no scene runs continuously.
 -->
 <script setup lang="ts">
 import PerformanceStatsOverlay from '@/components/backgrounds/shared/PerformanceStatsOverlay.vue';

@@ -37,6 +37,10 @@ export class InteractionManager {
     touchActive: false,
   };
 
+  private active = false;
+  private pointerMomentum = 0;
+  private clickMomentum = 0;
+  private scrollMomentum = 0;
   private width = 1;
   private height = 1;
   private aspect = 1;
@@ -87,14 +91,19 @@ export class InteractionManager {
 
     this.scrollTarget *= scrollDecay;
     this.state.scrollVelocity += (this.scrollTarget - this.state.scrollVelocity) * Math.min(1, delta * 12);
-    this.state.interactionMomentum *= momentumDecay;
+    this.pointerMomentum *= momentumDecay;
+    this.clickMomentum *= momentumDecay;
+    this.scrollMomentum *= momentumDecay;
+    this.syncMomentum();
     this.state.clickInfluence *= clickDecay;
 
     return this.state;
   }
 
   setAnimations(animations: BackgroundAnimationSettings): void {
+    const scrollChanged = this.animations.scroll !== animations.scroll;
     this.animations = animations;
+    if (scrollChanged) this.rebaseScroll();
 
     if (!animations.cursorMovement) {
       this.state.pointerVelocityX = 0;
@@ -102,29 +111,68 @@ export class InteractionManager {
       this.state.pointerSpeed = 0;
       this.state.pointerInfluence = 0;
       this.state.touchActive = false;
+      this.hasPointerSample = false;
+      this.pointerMomentum = 0;
     }
 
     if (!animations.cursorClick) {
       this.state.clickInfluence = 0;
+      this.clickMomentum = 0;
     }
 
     if (!animations.scroll) {
       this.scrollTarget = 0;
       this.state.scrollVelocity = 0;
+      this.scrollMomentum = 0;
     }
 
-    if (!animations.cursorMovement && !animations.cursorClick && !animations.scroll) {
-      this.state.interactionMomentum = 0;
-    }
+    this.syncMomentum();
+  }
+
+  setActive(active: boolean): void {
+    if (this.active === active) return;
+
+    this.active = active;
+    this.resetInteractions();
+  }
+
+  private rebaseScroll(): void {
+    this.lastScrollY = window.scrollY;
+    this.lastScrollTime = performance.now();
+  }
+
+  private syncMomentum(): void {
+    // Each channel owns its contribution so disabling one cannot erase another.
+    this.state.interactionMomentum = Math.max(this.pointerMomentum, this.clickMomentum, this.scrollMomentum);
+  }
+
+  private resetInteractions(): void {
+    this.hasPointerSample = false;
+    this.state.pointerVelocityX = 0;
+    this.state.pointerVelocityY = 0;
+    this.state.pointerSpeed = 0;
+    this.state.pointerInfluence = 0;
+    this.state.clickInfluence = 0;
+    this.state.scrollVelocity = 0;
+    this.state.touchActive = false;
+    this.state.pointerType = 'none';
+    this.pointerMomentum = 0;
+    this.clickMomentum = 0;
+    this.scrollMomentum = 0;
+    this.scrollTarget = 0;
+    this.syncMomentum();
+    this.rebaseScroll();
   }
 
   hasActiveAnimation(): boolean {
     return (
+      this.active && (
       this.animations.idle ||
       this.state.pointerInfluence > 0.001 ||
       this.state.clickInfluence > 0.001 ||
       Math.abs(this.state.scrollVelocity) > 0.001 ||
       this.state.interactionMomentum > 0.001
+      )
     );
   }
 
@@ -164,8 +212,8 @@ export class InteractionManager {
         this.state.pointerInfluence,
         Math.min(1, 0.16 + this.state.pointerSpeed / PARTICLE_CONFIG.maxPointerSpeed),
       );
-      this.state.interactionMomentum = Math.max(
-        this.state.interactionMomentum,
+      this.pointerMomentum = Math.max(
+        this.pointerMomentum,
         Math.min(1, 0.2 + this.state.pointerSpeed / PARTICLE_CONFIG.maxPointerSpeed),
       );
     } else {
@@ -174,6 +222,7 @@ export class InteractionManager {
       this.state.pointerSpeed = 0;
     }
 
+    this.syncMomentum();
     this.lastPointerX = worldX;
     this.lastPointerY = worldY;
     this.lastPointerTime = now;
@@ -182,7 +231,7 @@ export class InteractionManager {
   }
 
   private readonly onPointerDown = (event: PointerEvent): void => {
-    if (!this.animations.cursorMovement && !this.animations.cursorClick) return;
+    if (!this.active || (!this.animations.cursorMovement && !this.animations.cursorClick)) return;
 
     this.setPointer(event, this.animations.cursorMovement);
     this.state.touchActive = event.pointerType === 'touch';
@@ -193,21 +242,22 @@ export class InteractionManager {
 
     if (this.animations.cursorClick) {
       this.state.clickInfluence = 1;
-      this.state.interactionMomentum = Math.max(this.state.interactionMomentum, 0.8);
+      this.clickMomentum = 0.8;
+      this.syncMomentum();
     }
 
     this.onActivity();
   };
 
   private readonly onPointerMove = (event: PointerEvent): void => {
-    if (!this.animations.cursorMovement) return;
+    if (!this.active || !this.animations.cursorMovement) return;
 
     this.setPointer(event, true);
     this.onActivity();
   };
 
   private readonly onPointerEnd = (event: PointerEvent): void => {
-    if (!this.animations.cursorMovement && !this.animations.cursorClick) return;
+    if (!this.active || (!this.animations.cursorMovement && !this.animations.cursorClick)) return;
 
     if (event.pointerType === 'touch') this.state.touchActive = false;
     this.lastMovementTime = performance.now();
@@ -215,13 +265,13 @@ export class InteractionManager {
   };
 
   private readonly onPointerOut = (event: PointerEvent): void => {
-    if (!this.animations.cursorMovement) return;
+    if (!this.active || !this.animations.cursorMovement) return;
 
     if (event.relatedTarget === null && event.pointerType !== 'touch') this.lastMovementTime = performance.now();
   };
 
   private readonly onScroll = (): void => {
-    if (!this.animations.scroll) return;
+    if (!this.active || !this.animations.scroll) return;
 
     const now = performance.now();
     // Ignore long idle gaps between scroll gestures. Otherwise the first wheel
@@ -234,20 +284,17 @@ export class InteractionManager {
       -PARTICLE_CONFIG.maxScrollImpulse,
       Math.min(PARTICLE_CONFIG.maxScrollImpulse, viewportVelocity),
     );
-    this.state.interactionMomentum = Math.max(
-      this.state.interactionMomentum,
+    this.scrollMomentum = Math.max(
+      this.scrollMomentum,
       Math.abs(this.scrollTarget) / PARTICLE_CONFIG.maxScrollImpulse,
     );
+    this.syncMomentum();
     this.lastScrollY = currentY;
     this.lastScrollTime = now;
     this.onActivity();
   };
 
   private readonly onBlur = (): void => {
-    this.state.touchActive = false;
-    this.state.pointerInfluence = 0;
-    this.state.clickInfluence = 0;
-    this.state.interactionMomentum = 0;
-    this.scrollTarget = 0;
+    this.resetInteractions();
   };
 }

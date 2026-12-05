@@ -46,6 +46,7 @@ let interaction: InteractionManager | null = null;
 let performanceRuntime: BackgroundPerformanceRuntime<(typeof PARTICLE_QUALITY_PRESETS)[number]> | null = null;
 
 let previousTime = 0;
+let running = false;
 let environment: BackgroundEnvironment | null = null;
 let resizeController: BackgroundResizeController | null = null;
 let webglContext: WebGLContextLifecycle | null = null;
@@ -56,6 +57,7 @@ function getRuntimeSettings() {
 }
 
 function resize(): void {
+  if (webglContext?.lost) return;
   runtime?.resize();
   interaction?.resize();
   runtime?.renderStatic();
@@ -88,15 +90,17 @@ function renderFrame(now: number): void {
 }
 
 function setAnimationState(): void {
+  const inputActive = props.active && environment?.documentVisible !== false &&
+    !environment?.prefersReducedMotion && !webglContext?.lost;
+  interaction?.setActive(inputActive);
   if (!runtime) return;
 
   const shouldAnimate =
-    props.active &&
-    environment?.documentVisible !== false &&
-    !environment?.prefersReducedMotion &&
-    !webglContext?.lost &&
+    inputActive &&
     (props.animations.idle || interaction?.hasActiveAnimation() === true);
 
+  if (running === shouldAnimate) return;
+  running = shouldAnimate;
   previousTime = 0;
   runtime.setAnimationLoop(shouldAnimate ? renderFrame : null);
 
@@ -169,6 +173,8 @@ function initialize(): void {
 }
 
 function cleanup(forceContextLoss: boolean): void {
+  running = false;
+  previousTime = 0;
   interaction?.dispose();
   interaction = null;
 
@@ -185,13 +191,14 @@ function onMotionPreferenceChange(): void {
 }
 
 function onThemeChange(theme: BackgroundTheme): void {
+  if (webglContext?.lost) return;
   runtime?.setTheme(theme);
   runtime?.renderStatic();
 }
 
 function onContextLost(): void {
   setFailure('WebGL context lost');
-  runtime?.setAnimationLoop(null);
+  setAnimationState();
 }
 
 function onContextRestored(): void {

@@ -62,7 +62,7 @@ function getRuntimeSettings() {
 }
 
 function scheduleFrame(): void {
-  frameScheduler?.request();
+  if (environment?.documentVisible !== false) frameScheduler?.request();
 }
 
 function renderFrame(now: number): void {
@@ -115,7 +115,10 @@ function resetInteractions(): void {
 }
 
 function handlePointerMove(event: PointerEvent): void {
-  if (!runtime || !props.active || !props.animations.cursorMovement || environment?.prefersReducedMotion) return;
+  if (
+    !runtime || !props.active || environment?.documentVisible === false ||
+    !props.animations.cursorMovement || environment?.prefersReducedMotion
+  ) return;
 
   const now = performance.now();
   const position = runtime.projectPointer(event.clientX, event.clientY);
@@ -145,7 +148,10 @@ function handlePointerMove(event: PointerEvent): void {
 }
 
 function handlePointerDown(event: PointerEvent): void {
-  if (!runtime || !props.active || !props.animations.cursorClick || environment?.prefersReducedMotion) return;
+  if (
+    !runtime || !props.active || environment?.documentVisible === false ||
+    !props.animations.cursorClick || environment?.prefersReducedMotion
+  ) return;
 
   const now = performance.now();
   const position = runtime.projectPointer(event.clientX, event.clientY);
@@ -176,6 +182,7 @@ function handleScroll(): void {
   }
 
   if (
+    environment?.documentVisible === false ||
     !props.animations.scroll ||
     environment?.prefersReducedMotion ||
     !pointerPresent ||
@@ -195,6 +202,7 @@ function handleScroll(): void {
 }
 
 function clearPointer(): void {
+  if (!props.active || environment?.documentVisible === false || environment?.prefersReducedMotion) return;
   pointerPresent = false;
   lastPointerPosition = null;
   scheduleFrame();
@@ -203,8 +211,10 @@ function clearPointer(): void {
 function handleVisibilityChange(visible: boolean): void {
   lastFrameTime = 0;
 
-  if (!visible) frameScheduler?.cancel();
-  else if (props.active) scheduleFrame();
+  if (!visible) {
+    runtime?.resetInteractions();
+    frameScheduler?.cancel();
+  } else if (props.active) scheduleFrame();
 }
 
 function handleThemeChange(theme: BackgroundTheme): void {

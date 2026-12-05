@@ -90,3 +90,14 @@ low, medium, and high values, and the field reset returns control to the perform
 
 The shared overlay receives normalized resolution, DPR, mode, preset, FPS, and frame time fields. Each renderer adds a
 small set of scene-specific diagnostics. Inactive scene frames are excluded from adaptive measurements.
+
+## Retained scene lifecycle
+
+Mounted scenes retain their canvases and resources. This avoids blank crossfade frames and repeated CPU/GPU allocation. Active and visible are separate from mounted. Inactive, hidden, reduced-motion and context-lost scenes do not collect particle input or run continuous simulation. A disposed scene has released its resources.
+
+| Static work while inactive | Wave | Particles | Mesh | Triangles |
+| --- | --- | --- | --- | --- |
+| Theme and resize synchronization | Yes | Yes | Yes | Yes |
+| Document scroll synchronization | No | No | Yes | Yes |
+
+Selecting `none` hides all scenes and stops continuous rendering. The sequential idle prewarm policy still prepares resources. Background idle, movement, click and scroll are independent scene channels. Application reduced motion suspends all scene motion. Static synchronization must not advance idle time or create interaction impulses.
