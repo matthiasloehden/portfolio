@@ -13,6 +13,7 @@ const secondarySources = computed(() => props.content.groups.slice(1).flatMap((g
   <SharedPanelFrame v-bind="content.frame">
     <div
       class="grid grid-cols-1 gap-3 p-4 min-[32.5rem]:grid-cols-2 sm:p-5 md:p-6 xl:p-7"
+      role="group"
       :aria-label="content.ariaLabel"
     >
       <section

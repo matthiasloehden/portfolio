@@ -73,7 +73,8 @@ const tubeConnections: TubeConnection[] = [
       <div
         ref="diagram"
         class="loop-diagram"
-        :aria-label="content.ariaLabel"
+        role="group"
+      :aria-label="content.ariaLabel"
       >
         <CoolingTubing
           :root="diagram"
@@ -83,7 +84,7 @@ const tubeConnections: TubeConnection[] = [
         <CoolingRadiator
           class="radiator-top"
           code="R01"
-          title="Top radiator"
+          :title="$t('hardwarePanel.topRadiator')"
           orientation="horizontal"
           :ports="[
             {
@@ -186,7 +187,7 @@ const tubeConnections: TubeConnection[] = [
         <CoolingRadiator
           class="radiator-bottom"
           code="R02"
-          title="Bottom radiator"
+          :title="$t('hardwarePanel.bottomRadiator')"
           orientation="horizontal"
           :ports="[
             {

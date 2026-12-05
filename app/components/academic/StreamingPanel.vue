@@ -10,6 +10,7 @@ defineProps<{
   <SharedPanelFrame v-bind="content.frame">
     <div
       class="grid grid-cols-1 items-center gap-3 p-5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] sm:p-6 md:p-8 xl:p-10"
+      role="group"
       :aria-label="content.ariaLabel"
     >
       <template
@@ -38,6 +39,7 @@ defineProps<{
 
     <div
       class="flex flex-wrap gap-[0.45rem] border-t border-line px-4 py-[0.9rem]"
+      role="group"
       :aria-label="$t('accessibility.technologiesUsed')"
     >
       <span

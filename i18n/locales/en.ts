@@ -20,6 +20,7 @@ const messages = {
     externalYouTube: ' on YouTube (opens in a new tab)',
   },
   accessibility: {
+    learningPlatformPreview: 'Learning platform interface preview',
     viewSection: 'View {section} section',
     relatedTopics: 'Related topics',
     developmentPrinciples: 'Development principles',
@@ -34,6 +35,8 @@ const messages = {
     plannedBlocks: 'Planned blocks',
   },
   hardwarePanel: {
+    topRadiator: 'Top radiator',
+    bottomRadiator: 'Bottom radiator',
     mainboard: 'MAINBOARD',
     pump: 'PUMP',
     vertical: 'VERTICAL',

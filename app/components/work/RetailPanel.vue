@@ -40,6 +40,7 @@ defineProps<{
 
       <div
         class="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-4 border border-line-strong p-[0.8rem] text-center font-mono text-[0.62rem] text-muted"
+        role="group"
         :aria-label="content.sync.label"
       >
         <span>{{ content.sync.source }}</span>

@@ -81,3 +81,12 @@ test.describe('Accessibility', () => {
     await expectNoAccessibilityViolations(page, testInfo, '#display-settings');
   });
 });
+
+test('application previews expose descriptive groups without fake navigation landmarks', async ({ page }) => {
+  await page.goto('/work');
+  await waitForApp(page);
+  const preview = page.getByRole('group', { name: 'Learning platform interface preview', exact: true });
+  await expect(preview).toBeAttached();
+  await expect(preview.getByRole('navigation')).toHaveCount(0);
+  await expect(preview.getByRole('group', { name: /navigation/ })).toHaveCount(1);
+});

@@ -22,6 +22,7 @@ export default {
     externalYouTube: ' auf YouTube (wird in einem neuen Tab geöffnet)',
   },
   accessibility: {
+    learningPlatformPreview: 'Vorschau der Lernplattform',
     viewSection: 'Bereich {section} ansehen',
     relatedTopics: 'Verwandte Themen',
     developmentPrinciples: 'Entwicklungsprinzipien',
@@ -36,6 +37,8 @@ export default {
     plannedBlocks: 'Geplante Lernblöcke',
   },
   hardwarePanel: {
+    topRadiator: 'Oberer Radiator',
+    bottomRadiator: 'Unterer Radiator',
     mainboard: 'HAUPTPLATINE',
     pump: 'PUMPE',
     vertical: 'VERTIKAL',

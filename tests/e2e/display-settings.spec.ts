@@ -681,7 +681,7 @@ test('restores an empty committed numeric field and preserves experimental entri
   await waitForApp(page);
   const dialog = await openDisplaySettings(page);
   await openTriangleAppearanceSettings(dialog);
-  const density = dialog.getByRole('spinbutton', { name: 'Triangle density', exact: true });
+  const density = dialog.getByRole('spinbutton', { name: 'Triangle density value', exact: true });
   const original = await density.inputValue();
   await density.fill('');
   await density.press('Tab');

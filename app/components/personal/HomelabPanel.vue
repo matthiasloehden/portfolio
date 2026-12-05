@@ -13,6 +13,7 @@ const nodeClasses = 'grid min-h-[7.5rem] content-between border border-line bg-s
   <SharedPanelFrame v-bind="content.frame">
     <div
       class="grid grid-cols-1 items-center p-5 sm:grid-cols-[minmax(8rem,0.55fr)_2.5rem_minmax(12rem,1fr)] sm:p-6 md:grid-cols-[minmax(8rem,0.55fr)_3.5rem_minmax(12rem,1fr)] md:p-8 xl:grid-cols-[minmax(8rem,0.55fr)_5rem_minmax(12rem,1fr)] xl:p-10"
+      role="group"
       :aria-label="content.ariaLabel"
     >
       <div
