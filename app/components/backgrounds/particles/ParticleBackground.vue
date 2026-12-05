@@ -57,34 +57,44 @@ function getRuntimeSettings() {
 }
 
 function resize(): void {
-  if (webglContext?.lost) return;
-  runtime?.resize();
-  interaction?.resize();
-  runtime?.renderStatic();
+  try {
+    if (webglContext?.lost) return;
+    runtime?.resize();
+    interaction?.resize();
+    runtime?.renderStatic();
+  } catch (error: unknown) {
+    setFailure(error);
+    cleanup(false);
+  }
 }
 
 function renderFrame(now: number): void {
-  if (!runtime || !interaction || webglContext?.lost) return;
+  try {
+    if (!runtime || !interaction || webglContext?.lost) return;
 
-  const delta = frameClock.sample(now);
+    const delta = frameClock.sample(now);
 
-  const interactionState = interaction.update(now, delta);
+    const interactionState = interaction.update(now, delta);
 
-  runtime.render(now, delta, interactionState, props.animations);
+    runtime.render(now, delta, interactionState, props.animations);
 
-  const qualityChange = performanceRuntime?.recordFrame(now);
+    const qualityChange = performanceRuntime?.recordFrame(now);
 
-  if (qualityChange) {
-    runtime.setSettings(getRuntimeSettings());
-    runtime.setQuality(qualityChange, environment?.theme ?? 'dark');
-    resize();
-    updatePerformanceStats(now, true);
-  }
+    if (qualityChange) {
+      runtime.setSettings(getRuntimeSettings());
+      runtime.setQuality(qualityChange, environment?.theme ?? 'dark');
+      resize();
+      updatePerformanceStats(now, true);
+    }
 
-  updatePerformanceStats(now);
+    updatePerformanceStats(now);
 
-  if (!props.animations.idle && !interaction.hasActiveAnimation()) {
-    setAnimationState();
+    if (!props.animations.idle && !interaction.hasActiveAnimation()) {
+      setAnimationState();
+    }
+  } catch (error: unknown) {
+    setFailure(error);
+    cleanup(false);
   }
 }
 
@@ -133,19 +143,29 @@ function applyPerformanceMode(): void {
 }
 
 function syncParticlePerformancePreset(): void {
-  if (!performanceRuntime) return;
+  try {
+    if (!performanceRuntime) return;
 
-  runtime?.setSettings(getRuntimeSettings());
-  runtime?.setQuality(performanceRuntime.currentPreset, environment?.theme ?? 'dark');
-  resize();
+    runtime?.setSettings(getRuntimeSettings());
+    runtime?.setQuality(performanceRuntime.currentPreset, environment?.theme ?? 'dark');
+    resize();
+  } catch (error: unknown) {
+    setFailure(error);
+    cleanup(false);
+  }
 }
 
 function applyParticleSettings(): void {
-  const resizeRequired = runtime?.setSettings(getRuntimeSettings()) ?? false;
+  try {
+    const resizeRequired = runtime?.setSettings(getRuntimeSettings()) ?? false;
 
-  if (resizeRequired) resize();
-  setAnimationState();
-  updatePerformanceStats(performance.now(), true);
+    if (resizeRequired) resize();
+    setAnimationState();
+    updatePerformanceStats(performance.now(), true);
+  } catch (error: unknown) {
+    setFailure(error);
+    cleanup(false);
+  }
 }
 
 function initialize(): void {
@@ -187,9 +207,14 @@ function onMotionPreferenceChange(): void {
 }
 
 function onThemeChange(theme: BackgroundTheme): void {
-  if (webglContext?.lost) return;
-  runtime?.setTheme(theme);
-  runtime?.renderStatic();
+  try {
+    if (webglContext?.lost) return;
+    runtime?.setTheme(theme);
+    runtime?.renderStatic();
+  } catch (error: unknown) {
+    setFailure(error);
+    cleanup(false);
+  }
 }
 
 function onContextLost(): void {

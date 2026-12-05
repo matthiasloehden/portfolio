@@ -15,6 +15,7 @@ import { particleFragmentShader, particleVertexShader, positionShader, velocityS
 
 export class ParticleSimulation {
   readonly particleCount: number;
+  private disposed = false;
 
   private readonly compute: GPUComputationRenderer;
   private readonly positionVariable: Variable;
@@ -35,77 +36,96 @@ export class ParticleSimulation {
     const resolution = Math.ceil(Math.sqrt(settings.particleCount));
     this.particleCount = settings.particleCount;
     this.compute = new GPUComputationRenderer(resolution, resolution, renderer);
-    this.compute.setDataType(THREE.HalfFloatType);
+    const orphanTextures = new Set<THREE.DataTexture>();
+    let geometry: THREE.BufferGeometry | undefined;
+    let material: THREE.ShaderMaterial | undefined;
+    let points: THREE.Points | undefined;
 
-    const initialPosition = this.compute.createTexture();
-    const initialVelocity = this.compute.createTexture();
-    this.seedTextures(initialPosition, initialVelocity, aspect);
+    try {
+      this.compute.setDataType(THREE.HalfFloatType);
 
-    this.velocityVariable = this.compute.addVariable('textureVelocity', velocityShader, initialVelocity);
-    this.positionVariable = this.compute.addVariable('texturePosition', positionShader, initialPosition);
-    this.compute.setVariableDependencies(this.velocityVariable, [this.velocityVariable, this.positionVariable]);
-    this.compute.setVariableDependencies(this.positionVariable, [this.positionVariable, this.velocityVariable]);
+      const initialPosition = this.compute.createTexture();
+      orphanTextures.add(initialPosition);
+      const initialVelocity = this.compute.createTexture();
+      orphanTextures.add(initialVelocity);
+      this.seedTextures(initialPosition, initialVelocity, aspect);
 
-    const velocityUniforms = this.velocityVariable.material.uniforms;
-    velocityUniforms.uTime = { value: 0 };
-    velocityUniforms.uDelta = { value: 0 };
-    velocityUniforms.uAmbientStrength = { value: PARTICLE_CONFIG.ambientStrength };
-    velocityUniforms.uNoiseScale = { value: PARTICLE_CONFIG.noiseScale };
-    velocityUniforms.uNoiseSpeed = { value: settings.noiseSpeed };
-    velocityUniforms.uDamping = { value: PARTICLE_CONFIG.damping };
-    velocityUniforms.uInteractionDamping = { value: PARTICLE_CONFIG.interactionDamping };
-    velocityUniforms.uInteractionMomentum = { value: 0 };
-    velocityUniforms.uInteractionMaxVelocity = { value: PARTICLE_CONFIG.interactionMaxVelocity };
-    velocityUniforms.uPointerRadius = { value: settings.interactionRadius };
-    velocityUniforms.uPointerRepulsion = { value: settings.repulsionStrength };
-    velocityUniforms.uClickAttraction = { value: settings.clickStrength };
-    velocityUniforms.uClickInfluence = { value: 0 };
-    velocityUniforms.uPointerVelocityTransfer = { value: PARTICLE_CONFIG.pointerVelocityTransfer };
-    velocityUniforms.uPointerVortexStrength = { value: settings.vortexStrength };
-    velocityUniforms.uPointerInfluence = { value: 0 };
-    velocityUniforms.uIdleRingRadius = { value: PARTICLE_CONFIG.idleRingRadius };
-    velocityUniforms.uIdleRingThickness = { value: PARTICLE_CONFIG.idleRingThickness };
-    velocityUniforms.uIdleAttraction = { value: PARTICLE_CONFIG.idleAttraction };
-    velocityUniforms.uIdleOrbitStrength = { value: PARTICLE_CONFIG.idleOrbitStrength };
-    velocityUniforms.uScrollVelocity = { value: 0 };
-    velocityUniforms.uScrollStrength = { value: settings.scrollStrength };
-    velocityUniforms.uMaxVelocity = { value: PARTICLE_CONFIG.maxVelocity };
-    velocityUniforms.uAspect = { value: aspect };
-    velocityUniforms.uBoundaryCollisions = { value: settings.boundaryCollisions };
-    velocityUniforms.uBoundaryRestitution = { value: PARTICLE_CONFIG.boundaryRestitution };
-    velocityUniforms.uPointer = { value: this.pointer };
-    velocityUniforms.uPointerVelocity = { value: this.pointerVelocity };
+      this.velocityVariable = this.compute.addVariable('textureVelocity', velocityShader, initialVelocity);
+      orphanTextures.delete(initialVelocity);
+      this.positionVariable = this.compute.addVariable('texturePosition', positionShader, initialPosition);
+      orphanTextures.delete(initialPosition);
+      this.compute.setVariableDependencies(this.velocityVariable, [this.velocityVariable, this.positionVariable]);
+      this.compute.setVariableDependencies(this.positionVariable, [this.positionVariable, this.velocityVariable]);
 
-    const positionUniforms = this.positionVariable.material.uniforms;
-    positionUniforms.uDelta = { value: 0 };
-    positionUniforms.uAspect = { value: aspect };
-    positionUniforms.uBoundaryCollisions = { value: settings.boundaryCollisions };
-    positionUniforms.uSimulationMargin = { value: PARTICLE_CONFIG.simulationMargin };
+      const velocityUniforms = this.velocityVariable.material.uniforms;
+      velocityUniforms.uTime = { value: 0 };
+      velocityUniforms.uDelta = { value: 0 };
+      velocityUniforms.uAmbientStrength = { value: PARTICLE_CONFIG.ambientStrength };
+      velocityUniforms.uNoiseScale = { value: PARTICLE_CONFIG.noiseScale };
+      velocityUniforms.uNoiseSpeed = { value: settings.noiseSpeed };
+      velocityUniforms.uDamping = { value: PARTICLE_CONFIG.damping };
+      velocityUniforms.uInteractionDamping = { value: PARTICLE_CONFIG.interactionDamping };
+      velocityUniforms.uInteractionMomentum = { value: 0 };
+      velocityUniforms.uInteractionMaxVelocity = { value: PARTICLE_CONFIG.interactionMaxVelocity };
+      velocityUniforms.uPointerRadius = { value: settings.interactionRadius };
+      velocityUniforms.uPointerRepulsion = { value: settings.repulsionStrength };
+      velocityUniforms.uClickAttraction = { value: settings.clickStrength };
+      velocityUniforms.uClickInfluence = { value: 0 };
+      velocityUniforms.uPointerVelocityTransfer = { value: PARTICLE_CONFIG.pointerVelocityTransfer };
+      velocityUniforms.uPointerVortexStrength = { value: settings.vortexStrength };
+      velocityUniforms.uPointerInfluence = { value: 0 };
+      velocityUniforms.uIdleRingRadius = { value: PARTICLE_CONFIG.idleRingRadius };
+      velocityUniforms.uIdleRingThickness = { value: PARTICLE_CONFIG.idleRingThickness };
+      velocityUniforms.uIdleAttraction = { value: PARTICLE_CONFIG.idleAttraction };
+      velocityUniforms.uIdleOrbitStrength = { value: PARTICLE_CONFIG.idleOrbitStrength };
+      velocityUniforms.uScrollVelocity = { value: 0 };
+      velocityUniforms.uScrollStrength = { value: settings.scrollStrength };
+      velocityUniforms.uMaxVelocity = { value: PARTICLE_CONFIG.maxVelocity };
+      velocityUniforms.uAspect = { value: aspect };
+      velocityUniforms.uBoundaryCollisions = { value: settings.boundaryCollisions };
+      velocityUniforms.uBoundaryRestitution = { value: PARTICLE_CONFIG.boundaryRestitution };
+      velocityUniforms.uPointer = { value: this.pointer };
+      velocityUniforms.uPointerVelocity = { value: this.pointerVelocity };
 
-    const error = this.compute.init();
-    if (error) throw new Error(`Particle GPU simulation failed: ${error}`);
+      const positionUniforms = this.positionVariable.material.uniforms;
+      positionUniforms.uDelta = { value: 0 };
+      positionUniforms.uAspect = { value: aspect };
+      positionUniforms.uBoundaryCollisions = { value: settings.boundaryCollisions };
+      positionUniforms.uSimulationMargin = { value: PARTICLE_CONFIG.simulationMargin };
 
-    this.geometry = this.createGeometry(resolution);
-    this.material = new THREE.ShaderMaterial({
-      uniforms: {
-        uPositionTexture: { value: this.compute.getCurrentRenderTarget(this.positionVariable).texture },
-        uVelocityTexture: { value: this.compute.getCurrentRenderTarget(this.velocityVariable).texture },
-        uPointSize: { value: settings.pointSize },
-        uDpr: { value: Math.min(window.devicePixelRatio, settings.pixelRatioCap) },
-        uColor: { value: new THREE.Color(color) },
-        uOpacity: { value: settings.opacity },
-      },
-      vertexShader: particleVertexShader,
-      fragmentShader: particleFragmentShader,
-      transparent: true,
-      depthWrite: false,
-      depthTest: false,
-      blending: THREE.NormalBlending,
-    });
+      const error = this.compute.init();
+      if (error) throw new Error(`Particle GPU simulation failed: ${error}`);
 
-    this.points = new THREE.Points(this.geometry, this.material);
-    this.points.frustumCulled = false;
-    this.scene.add(this.points);
+      this.geometry = geometry = this.createGeometry(resolution);
+      this.material = material = new THREE.ShaderMaterial({
+        uniforms: {
+          uPositionTexture: { value: this.compute.getCurrentRenderTarget(this.positionVariable).texture },
+          uVelocityTexture: { value: this.compute.getCurrentRenderTarget(this.velocityVariable).texture },
+          uPointSize: { value: settings.pointSize },
+          uDpr: { value: Math.min(window.devicePixelRatio, settings.pixelRatioCap) },
+          uColor: { value: new THREE.Color(color) },
+          uOpacity: { value: settings.opacity },
+        },
+        vertexShader: particleVertexShader,
+        fragmentShader: particleFragmentShader,
+        transparent: true,
+        depthWrite: false,
+        depthTest: false,
+        blending: THREE.NormalBlending,
+      });
+
+      this.points = points = new THREE.Points(this.geometry, this.material);
+      this.points.frustumCulled = false;
+      this.scene.add(this.points);
+    } catch (error: unknown) {
+      if (points) this.scene.remove(points);
+      geometry?.dispose();
+      material?.dispose();
+      // Registered variables own their initial textures; only untransferred textures remain here.
+      for (const texture of orphanTextures) texture.dispose();
+      this.compute.dispose();
+      throw error;
+    }
   }
 
   update(time: number, delta: number, interaction: InteractionState, animations: BackgroundAnimationSettings): void {
@@ -173,6 +193,8 @@ export class ParticleSimulation {
   }
 
   dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
     this.scene.remove(this.points);
     this.geometry.dispose();
     this.material.dispose();

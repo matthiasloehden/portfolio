@@ -164,7 +164,9 @@ export class ParticleRenderer implements BackgroundRendererContract<ParticleRend
 
     // Particle state lives in a square GPGPU texture, so count changes require
     // a complete simulation rebuild rather than a uniform update.
-    this.simulation?.dispose();
+    const previous = this.simulation;
+    this.simulation = null;
+    previous?.dispose();
     this.simulation = new ParticleSimulation(
       this.renderer.instance,
       this.scene,

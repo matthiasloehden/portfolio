@@ -77,11 +77,16 @@ let lastTouchSample: {
 } | null = null;
 
 function applyTheme(theme: BackgroundTheme): void {
-  if (webglContext?.lost) return;
-  if (!runtime) return;
+  try {
+    if (webglContext?.lost) return;
+    if (!runtime) return;
 
-  runtime.setTheme(theme);
-  runtime.render(performance.now(), interactionTrail.points, runtimeSettings);
+    runtime.setTheme(theme);
+    runtime.render(performance.now(), interactionTrail.points, runtimeSettings);
+  } catch (error: unknown) {
+    setFailure(error);
+    cleanup(false);
+  }
 }
 
 function syncRuntimeSettings(): void {
@@ -103,42 +108,58 @@ function resetInteractions(): void {
 }
 
 function renderFrame(now: number): void {
-  if (!runtime || webglContext?.lost) return;
+  try {
+    if (!runtime || webglContext?.lost) return;
 
-  interactionTrail.removeExpired(now, runtimeSettings.trailLifetime);
-  runtime.render(now, interactionTrail.points, runtimeSettings);
+    interactionTrail.removeExpired(now, runtimeSettings.trailLifetime);
+    runtime.render(now, interactionTrail.points, runtimeSettings);
 
-  const qualityChange = performanceRuntime?.recordFrame(now);
+    const qualityChange = performanceRuntime?.recordFrame(now);
 
-  if (qualityChange) {
-    applyWaveSettings();
-    updatePerformanceStats(now, true);
-  }
+    if (qualityChange) {
+      applyWaveSettings();
+      updatePerformanceStats(now, true);
+    }
 
-  updatePerformanceStats(now);
+    updatePerformanceStats(now);
 
-  if (!props.animations.idle && interactionTrail.length === 0) {
-    setAnimationState();
+    if (!props.animations.idle && interactionTrail.length === 0) {
+      setAnimationState();
+    }
+  } catch (error: unknown) {
+    setFailure(error);
+    cleanup(false);
   }
 }
 
 function resize(): void {
-  if (webglContext?.lost) return;
-  if (!runtime) return;
+  try {
+    if (webglContext?.lost) return;
+    if (!runtime) return;
 
-  runtime.resize(runtimeSettings);
-  runtime.render(performance.now(), interactionTrail.points, runtimeSettings);
+    runtime.resize(runtimeSettings);
+    runtime.render(performance.now(), interactionTrail.points, runtimeSettings);
+  } catch (error: unknown) {
+    setFailure(error);
+    cleanup(false);
+  }
 }
 
 function syncWaveRendererSettings(): boolean {
-  syncRuntimeSettings();
+  try {
+    syncRuntimeSettings();
 
-  if (!runtime) return false;
+    if (!runtime) return false;
 
-  const resizeRequired = runtime.applySettings(runtimeSettings);
-  interactionTrail.trim(runtimeSettings.trailLength);
+    const resizeRequired = runtime.applySettings(runtimeSettings);
+    interactionTrail.trim(runtimeSettings.trailLength);
 
-  return resizeRequired;
+    return resizeRequired;
+  } catch (error: unknown) {
+    setFailure(error);
+    cleanup(false);
+    return false;
+  }
 }
 
 function applyWaveSettings(): void {

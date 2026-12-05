@@ -41,3 +41,9 @@ Touch dragging does not create local particle wake while its intent is ambiguous
 ## Simulation time
 
 The frame clock resets only when the loop starts or stops. Its first frame has zero delta. Repeated input does not reset a running clock. Interaction decay and both GPU passes use the same delta, capped at 0.033 seconds by a shared constant. Performance sampling uses actual frame timestamps, without this cap. Resume cannot integrate a hidden-tab gap.
+
+## GPU ownership and rebuilds
+
+Particle state uses square ping-pong textures with side length `ceil(sqrt(particleCount))`. The compute targets use Half-Float; initial seed textures use the library's input format. Count changes release the previous simulation before allocating its replacement. They reset particle state. There is no parallel full-size simulation or GPU readback.
+
+The compute renderer owns registered variables, their initial textures and render targets. Construction failure releases unregistered textures separately. Geometry, draw material and scene attachment belong to the simulation. A failed runtime rebuild stops the scene and uses the existing fallback. Context restoration creates fresh resources. Ordinary scene changes retain resources.
