@@ -21,6 +21,8 @@ export const PARTICLE_CONFIG = {
   interactionMaxVelocity: 1.35,
   clickDecay: 0.9,
   pointerVelocityTransfer: 0.72,
+  // A tap may drift within this CSS-pixel distance without becoming a drag.
+  touchTapThresholdCssPx: 10,
   touchRadiusScale: 1.25,
   touchStrength: 1.35,
   idleRingRadius: 0.43,

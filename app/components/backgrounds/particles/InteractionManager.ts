@@ -37,6 +37,7 @@ export class InteractionManager {
     touchActive: false,
   };
 
+  private touchTap: { pointerId: number; x: number; y: number } | null = null;
   private active = false;
   private pointerMomentum = 0;
   private clickMomentum = 0;
@@ -64,7 +65,7 @@ export class InteractionManager {
     window.addEventListener('pointerdown', this.onPointerDown, { passive: true });
     window.addEventListener('pointermove', this.onPointerMove, { passive: true });
     window.addEventListener('pointerup', this.onPointerEnd, { passive: true });
-    window.addEventListener('pointercancel', this.onPointerEnd, { passive: true });
+    window.addEventListener('pointercancel', this.onPointerCancel, { passive: true });
     window.addEventListener('pointerout', this.onPointerOut, { passive: true });
     window.addEventListener('scroll', this.onScroll, { passive: true });
     window.addEventListener('blur', this.onBlur);
@@ -116,6 +117,7 @@ export class InteractionManager {
     }
 
     if (!animations.cursorClick) {
+      this.touchTap = null;
       this.state.clickInfluence = 0;
       this.clickMomentum = 0;
     }
@@ -147,6 +149,7 @@ export class InteractionManager {
   }
 
   private resetInteractions(): void {
+    this.touchTap = null;
     this.hasPointerSample = false;
     this.state.pointerVelocityX = 0;
     this.state.pointerVelocityY = 0;
@@ -180,7 +183,7 @@ export class InteractionManager {
     window.removeEventListener('pointerdown', this.onPointerDown);
     window.removeEventListener('pointermove', this.onPointerMove);
     window.removeEventListener('pointerup', this.onPointerEnd);
-    window.removeEventListener('pointercancel', this.onPointerEnd);
+    window.removeEventListener('pointercancel', this.onPointerCancel);
     window.removeEventListener('pointerout', this.onPointerOut);
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('blur', this.onBlur);
@@ -233,6 +236,14 @@ export class InteractionManager {
   private readonly onPointerDown = (event: PointerEvent): void => {
     if (!this.active || (!this.animations.cursorMovement && !this.animations.cursorClick)) return;
 
+    if (event.pointerType === 'touch') {
+      // Delay attraction until release so native page scrolling never starts a pull.
+      this.touchTap = event.isPrimary && this.touchTap === null
+        ? { pointerId: event.pointerId, x: event.clientX, y: event.clientY }
+        : null;
+      return;
+    }
+
     this.setPointer(event, this.animations.cursorMovement);
     this.state.touchActive = event.pointerType === 'touch';
 
@@ -250,7 +261,16 @@ export class InteractionManager {
   };
 
   private readonly onPointerMove = (event: PointerEvent): void => {
-    if (!this.active || !this.animations.cursorMovement) return;
+    if (!this.active) return;
+    if (event.pointerType === 'touch') {
+      const tap = this.touchTap;
+      if (tap && (event.pointerId !== tap.pointerId ||
+        Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > PARTICLE_CONFIG.touchTapThresholdCssPx)) {
+        this.touchTap = null;
+      }
+      return;
+    }
+    if (!this.animations.cursorMovement) return;
 
     this.setPointer(event, true);
     this.onActivity();
@@ -259,9 +279,26 @@ export class InteractionManager {
   private readonly onPointerEnd = (event: PointerEvent): void => {
     if (!this.active || (!this.animations.cursorMovement && !this.animations.cursorClick)) return;
 
-    if (event.pointerType === 'touch') this.state.touchActive = false;
+    if (event.pointerType === 'touch') {
+      const tap = this.touchTap;
+      this.touchTap = null;
+      if (!tap || event.pointerId !== tap.pointerId || !this.animations.cursorClick ||
+        Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > PARTICLE_CONFIG.touchTapThresholdCssPx) return;
+      this.setPointer(event, false);
+      this.state.touchActive = false;
+      this.state.clickInfluence = 1;
+      this.clickMomentum = Math.max(this.clickMomentum, 0.8);
+      this.syncMomentum();
+    }
     this.lastMovementTime = performance.now();
     this.onActivity();
+  };
+
+  private readonly onPointerCancel = (): void => {
+    if (!this.active) return;
+    this.touchTap = null;
+    this.state.touchActive = false;
+    this.hasPointerSample = false;
   };
 
   private readonly onPointerOut = (event: PointerEvent): void => {
@@ -271,7 +308,9 @@ export class InteractionManager {
   };
 
   private readonly onScroll = (): void => {
-    if (!this.active || !this.animations.scroll) return;
+    if (!this.active) return;
+    this.touchTap = null;
+    if (!this.animations.scroll) return;
 
     const now = performance.now();
     // Ignore long idle gaps between scroll gestures. Otherwise the first wheel

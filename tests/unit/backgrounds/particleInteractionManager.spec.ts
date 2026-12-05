@@ -67,4 +67,37 @@ describe('particle input ownership', () => {
     pointer('pointerdown');
     expect(activity).not.toHaveBeenCalled();
   });
+  it('creates touch attraction only after a valid release', () => {
+    manager.setActive(true);
+    pointer('pointerdown', { pointerType: 'touch' });
+    expect(manager.state.clickInfluence).toBe(0);
+    expect(manager.state.pointerInfluence).toBe(0);
+    pointer('pointerup', { pointerType: 'touch', buttons: 0 });
+    expect(manager.state.clickInfluence).toBe(1);
+  });
+
+  it.each(['movement', 'scroll', 'cancel', 'multitouch', 'blur', 'deactivation'])(
+    'rejects a touch tap after %s', (reason) => {
+      manager.setActive(true);
+      pointer('pointerdown', { pointerType: 'touch' });
+      if (reason === 'movement') pointer('pointermove', { pointerType: 'touch', clientX: 120 });
+      if (reason === 'scroll') browser.dispatchEvent(new Event('scroll'));
+      if (reason === 'cancel') pointer('pointercancel', { pointerType: 'touch' });
+      if (reason === 'multitouch') pointer('pointerdown', { pointerType: 'touch', pointerId: 2, isPrimary: false });
+      if (reason === 'blur') browser.dispatchEvent(new Event('blur'));
+      if (reason === 'deactivation') { manager.setActive(false); manager.setActive(true); }
+      pointer('pointerup', { pointerType: 'touch', buttons: 0 });
+      expect(manager.state.clickInfluence).toBe(0);
+    },
+  );
+
+  it('rejects scrolling even when its effect channel is disabled', () => {
+    manager.setActive(true);
+    manager.setAnimations({ ...createDefaultBackgroundAnimationSettings(), scroll: false });
+    pointer('pointerdown', { pointerType: 'touch' });
+    browser.dispatchEvent(new Event('scroll'));
+    pointer('pointerup', { pointerType: 'touch' });
+    expect(manager.state.clickInfluence).toBe(0);
+  });
+
 });

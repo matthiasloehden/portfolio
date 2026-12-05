@@ -31,3 +31,9 @@ restoration. The settings panel can select a fixed preset or auto mode and enabl
 
 Internal configuration lives in `config.ts`, editable values live in the background settings definition, and shader
 source lives in the adjacent `shaders.ts` file.
+
+## Touch intent
+
+Mouse clicks still act immediately and follow the current pointer. A primary touch starts a tap candidate. Release creates click attraction only within 10 CSS px of the starting point. Movement beyond that distance, actual page scroll, cancellation, a second touch, blur or deactivation cancels the candidate. Listeners remain passive.
+
+Touch dragging does not create local particle wake while its intent is ambiguous; native scrolling owns that gesture. The scroll channel remains independent. This conservative policy avoids finger-centered attraction during scrolling. Deliberate local touch dragging and anchored mouse attraction remain separate product decisions. Wave and Triangles retain their own touch effects. Physical mobile checks are still required.
