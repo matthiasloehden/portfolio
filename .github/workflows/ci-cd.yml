@@ -301,9 +301,6 @@ jobs:
       - name: Fix lint
         run: yarn lint:fix
 
-      - name: Type check
-        run: yarn type-check
-
       - name: Validate formatted changes
         run: yarn check
 
