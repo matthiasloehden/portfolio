@@ -64,6 +64,7 @@ let webglContext: WebGLContextLifecycle | null = null;
 
 const interactionTrail = new WaveInteractionTrail();
 
+let running = false;
 let lastPoint: WaveTrailPoint | null = null;
 let lastWheelEmission = 0;
 let lastTouchEmission = 0;
@@ -341,6 +342,8 @@ function setAnimationState(): void {
     motionAllowed &&
     (props.animations.idle || interactionTrail.isActive(now, runtimeSettings.trailLifetime));
 
+  if (running !== shouldAnimate) performanceRuntime?.resetFrameBaseline();
+  running = shouldAnimate;
   runtime.setMotion(props.active && motionAllowed && props.animations.idle, props.active && motionAllowed);
   runtime.setAnimationLoop(shouldAnimate ? renderFrame : null);
 
@@ -393,6 +396,8 @@ function initialize(): void {
 }
 
 function cleanup(forceContextLoss: boolean): void {
+  running = false;
+  performanceRuntime?.resetFrameBaseline();
   runtime?.dispose(forceContextLoss);
   runtime = null;
 }
@@ -405,6 +410,8 @@ function onMotionPreferenceChange(): void {
 function onContextLost(): void {
   setFailure('WebGL context lost');
 
+  running = false;
+  performanceRuntime?.resetFrameBaseline();
   runtime?.setAnimationLoop(null);
 }
 
@@ -459,7 +466,10 @@ onMounted(() => {
   environment = new BackgroundEnvironment({
     onMotionPreferenceChange,
     onThemeChange: applyTheme,
-    onVisibilityChange: setAnimationState,
+    onVisibilityChange: () => {
+      resetInteractions();
+      setAnimationState();
+    },
   });
   resizeController = new BackgroundResizeController(resize, [canvas.value]);
 

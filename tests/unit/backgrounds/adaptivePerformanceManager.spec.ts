@@ -57,11 +57,24 @@ describe('AdaptivePerformanceManager', () => {
     expect(manager.currentPreset.id).toBe('high');
   });
 
-  it('ignores non-rendering time gaps', () => {
+  it('ignores explicitly identified non-rendering time gaps', () => {
     const manager = new AdaptivePerformanceManager(presets, 'auto', 0, { sampleFrames: 1 });
 
     manager.recordFrame(100);
+    manager.resetFrameBaseline();
     expect(manager.recordFrame(250)).toBeNull();
     expect(manager.averageFrameTime).toBe(0);
   });
+});
+
+it('adapts to sustained rendering slower than ten frames per second', () => {
+  const manager = new AdaptivePerformanceManager(presets, 'auto', 0, {
+    warmupFrames: 0, sampleFrames: 2, poorPerformanceWindows: 2,
+  });
+  for (let frame = 0; frame <= 4; frame += 1) manager.recordFrame(frame * 125);
+  expect(manager.currentPreset.id).toBe('medium');
+  expect(manager.averageFrameTime).toBe(125);
+  manager.resetFrameBaseline();
+  manager.recordFrame(10000);
+  expect(manager.currentPreset.id).toBe('medium');
 });

@@ -95,6 +95,7 @@ function renderFrame(now: number): void {
   if (props.active) updatePerformanceStats(now);
 
   if (shouldContinue) scheduleFrame();
+  else performanceRuntime?.resetFrameBaseline();
 }
 
 function resize(): void {
@@ -212,7 +213,8 @@ function handleVisibilityChange(visible: boolean): void {
   lastFrameTime = 0;
 
   if (!visible) {
-    runtime?.resetInteractions();
+    resetInteractions();
+    performanceRuntime?.resetFrameBaseline();
     frameScheduler?.cancel();
   } else if (props.active) scheduleFrame();
 }

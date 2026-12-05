@@ -109,6 +109,7 @@ function setAnimationState(): void {
     (props.animations.idle || interaction?.hasActiveAnimation() === true);
 
   if (!frameClock.setRunning(shouldAnimate)) return;
+  performanceRuntime?.resetFrameBaseline();
   runtime.setAnimationLoop(shouldAnimate ? renderFrame : null);
 
   if (!shouldAnimate && !webglContext?.lost) {

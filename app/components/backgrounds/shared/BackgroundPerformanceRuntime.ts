@@ -68,6 +68,10 @@ export class BackgroundPerformanceRuntime<Preset extends BackgroundQualityPreset
     return this.manager.setMode(mode, chooseInitialBackgroundQuality());
   }
 
+  resetFrameBaseline(): void {
+    this.manager.resetFrameBaseline();
+  }
+
   resetMeasurements(): void {
     this.manager.resetMeasurements();
     this.lastStatsUpdate = Number.NEGATIVE_INFINITY;

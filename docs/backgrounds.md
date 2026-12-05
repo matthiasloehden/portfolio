@@ -103,3 +103,5 @@ Mounted scenes retain their canvases and resources. This avoids blank crossfade 
 Selecting `none` hides all scenes and stops continuous rendering. The sequential idle prewarm policy still prepares resources. Background idle, movement, click and scroll are independent scene channels. Application reduced motion suspends all scene motion. Static synchronization must not advance idle time or create interaction impulses.
 
 Resize signals share one animation-frame request. A resolution media query detects DPR changes even when the CSS box does not change. Scene initialization still performs immediate layout. Drawing buffers change only when their dimensions or effective DPR change; camera and geometry updates have separate inputs. Mesh also tracks document height independently.
+
+Frame sampling uses actual render timestamps, including sustained intervals above 100 ms. Scene owners reset the baseline on known pauses and loop transitions; the first resumed frame contributes no interval. Resetting the baseline does not change quality. Existing warm-up/window sizes, manual presets and downward-only adaptation remain unchanged.

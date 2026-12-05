@@ -70,13 +70,16 @@ function renderFrame(now: number): void {
 
   if (environment?.documentVisible !== false && (advanceIdle || needsPointerTransition)) {
     frameScheduler?.request();
-  }
+  } else performanceRuntime?.resetFrameBaseline();
 }
 
 function requestRender(): void {
   if (environment?.documentVisible === false || !runtime) return;
 
-  if (frameScheduler?.request()) runtime.resetFrameTime();
+  if (frameScheduler?.request()) {
+    runtime.resetFrameTime();
+    performanceRuntime?.resetFrameBaseline();
+  }
 }
 
 function resize(): void {
@@ -139,6 +142,7 @@ function handleScroll(): void {
 function handleVisibilityChange(visible: boolean): void {
   if (!visible) {
     runtime?.resetInteractions();
+    performanceRuntime?.resetFrameBaseline();
     frameScheduler?.cancel();
   } else requestRender();
 }

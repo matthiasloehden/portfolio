@@ -34,7 +34,7 @@ export class AdaptivePerformanceManager<Preset extends BackgroundQualityPreset> 
   private sampleCount = 0;
   private sampleTotal = 0;
   private poorWindows = 0;
-  private previousFrameTime = 0;
+  private previousFrameTime: number | null = null;
   private qualityIndex = 0;
   private mode: BackgroundPerformanceMode;
 
@@ -81,13 +81,17 @@ export class AdaptivePerformanceManager<Preset extends BackgroundQualityPreset> 
     this.sampleCount = 0;
     this.sampleTotal = 0;
     this.poorWindows = 0;
-    this.previousFrameTime = 0;
+    this.resetFrameBaseline();
     this.averageFrameTime = 0;
     this.fps = 0;
   }
 
+  resetFrameBaseline(): void {
+    this.previousFrameTime = null;
+  }
+
   recordFrame(now: number): Preset | null {
-    if (this.previousFrameTime === 0) {
+    if (this.previousFrameTime === null) {
       this.previousFrameTime = now;
       return null;
     }
@@ -95,8 +99,8 @@ export class AdaptivePerformanceManager<Preset extends BackgroundQualityPreset> 
     const frameTime = now - this.previousFrameTime;
     this.previousFrameTime = now;
 
-    // Ignore tab restoration, debugger pauses and other non-rendering gaps.
-    if (!Number.isFinite(frameTime) || frameTime <= 0 || frameTime > 100) {
+    // Scene owners reset the baseline for known pauses. Slow continuous frames must still count.
+    if (!Number.isFinite(frameTime) || frameTime <= 0) {
       return null;
     }
 
