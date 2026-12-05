@@ -14,7 +14,11 @@ useSeoMeta({
       id="content"
       class="relative z-1 site-container"
     >
-      <WorkHero :content="work.workHero" />
+      <SharedDetailHero
+        title-id="work-title"
+        :content="work.workHero"
+        desktop-alignment="start"
+      />
       <SharedCaseStudyList v-bind="work.workOverview" />
       <WorkContext :content="work.workContext" />
 
