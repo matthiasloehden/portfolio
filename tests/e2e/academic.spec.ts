@@ -32,7 +32,9 @@ test.describe('Academic page', () => {
 
     await expect(page.getByLabel(streamingPanel.ariaLabel, { exact: true })).toBeAttached();
     await expect(page.getByText(authenticationPanel.status, { exact: true })).toBeAttached();
-    await expect(page.getByText(servicePanel.frameworks[1].name, { exact: true })).toBeAttached();
+    const framework = servicePanel.frameworks[1];
+    if (!framework) throw new Error('The service panel must have a second framework');
+    await expect(page.getByText(framework.name, { exact: true })).toBeAttached();
 
     await overview.getByRole('link', { name: passkeysCase.listTitle }).click();
     await expect(page).toHaveURL((url) => url.hash === `#${passkeysCase.id}`);

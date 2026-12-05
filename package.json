@@ -19,7 +19,7 @@
     "test:e2e:a11y": "playwright test tests/e2e/accessibility.spec.ts",
     "test:e2e:headed": "playwright test --headed",
     "documents:encrypt": "tsx --env-file=.env.documents scripts/encrypt-documents.ts",
-    "type-check": "nuxi prepare && vue-tsc --build",
+    "type-check": "nuxi prepare && vue-tsc --build && vue-tsc --noEmit -p tsconfig.tooling.json",
     "check": "yarn type-check && yarn lint && yarn format:check && yarn test:unit"
   },
   "dependencies": {

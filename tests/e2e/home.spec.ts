@@ -15,7 +15,9 @@ test.describe('Home page', () => {
       themePreset: 'arctic',
     });
 
-    await expect(page.getByText(homeHero.highlights[0].description, { exact: true })).toBeVisible();
+    const highlight = homeHero.highlights[0];
+    if (!highlight) throw new Error('The home page must have a highlight');
+    await expect(page.getByText(highlight.description, { exact: true })).toBeVisible();
     await expect(
       page.getByRole('heading', { name: getDisplayHeadingText(homeAbout.title), exact: true }),
     ).toBeAttached();
@@ -37,6 +39,7 @@ test.describe('Home page', () => {
     }
 
     const firstCapability = homeCapabilities.items[0];
+    if (!firstCapability) throw new Error('The home page must have a capability');
     await capabilities.getByRole('link', { name: `View ${firstCapability.title} section`, exact: true }).click();
     await expect(page).toHaveURL((url) => url.pathname === APP_ROUTE_PATHS[firstCapability.to.name]);
     await expect(page.getByRole('heading', { level: 1, name: getDisplayHeadingText(workHero.title) })).toBeVisible();
