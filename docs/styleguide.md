@@ -64,6 +64,6 @@ Interactive elements need visible focus states and descriptive labels. Navigatio
 `aria-current`; the mobile menu exposes its expanded state. Decorative prefixes are hidden from assistive technology
 when they add no meaning. Maintain sufficient contrast in both themes and test keyboard navigation at every breakpoint.
 
-Reveal elements use a base-layer zero delay so each element starts without an inherited delay. Component Tailwind utilities can override it. The reveal observer supports repeated entry, releases removed nodes and suspends intersections during reduced motion. CSS also exposes focused content and reduced-motion content before observer callbacks run.
+Reveal elements use a base-layer zero delay so each element starts without an inherited delay. Component Tailwind utilities can override it. The reveal observer supports repeated entry, releases removed nodes and suspends intersections during reduced motion. It owns the `is-revealed` class and restores the recorded state when Vue replaces a registered element's class attribute. CSS also exposes focused content and reduced-motion content before observer callbacks run.
 
 Application previews contain illustrative labels, not navigation controls. They use named groups rather than navigation landmarks. Technical diagrams retain readable text and meaningful groups; decorative SVGs remain hidden. Never hide interactive descendants inside an image-like role.

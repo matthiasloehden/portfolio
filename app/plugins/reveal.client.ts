@@ -1,7 +1,7 @@
 /** Repeatable reveals retain observers only for connected elements. */
 export default defineNuxtPlugin((nuxtApp) => {
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const bound = new Set<HTMLElement>();
+  const bound = new Map<HTMLElement, boolean>();
   let disposed = false;
   const intersectionObserver =
     'IntersectionObserver' in window
@@ -11,7 +11,7 @@ export default defineNuxtPlugin((nuxtApp) => {
             for (const entry of entries) {
               const element = entry.target as HTMLElement;
               if (!element.isConnected || !bound.has(element)) continue;
-              element.classList.toggle('is-revealed', entry.isIntersecting || element.contains(document.activeElement));
+              setRevealed(element, entry.isIntersecting || element.contains(document.activeElement));
             }
           },
           {
@@ -27,12 +27,17 @@ export default defineNuxtPlugin((nuxtApp) => {
     scope.querySelectorAll<HTMLElement>('[data-reveal]').forEach(visit);
   }
 
+  function setRevealed(element: HTMLElement, revealed: boolean): void {
+    bound.set(element, revealed);
+    if (element.classList.contains('is-revealed') !== revealed) element.classList.toggle('is-revealed', revealed);
+  }
+
   function bindElement(element: HTMLElement): void {
     if (!element.isConnected || bound.has(element)) return;
-    bound.add(element);
+    const revealed = motionPreference.matches || !intersectionObserver;
+    setRevealed(element, revealed);
     element.dataset.revealBound = 'true';
-    if (motionPreference.matches || !intersectionObserver) element.classList.add('is-revealed');
-    else intersectionObserver.observe(element);
+    if (intersectionObserver && !motionPreference.matches) intersectionObserver.observe(element);
   }
 
   function unbindElement(element: HTMLElement): void {
@@ -46,6 +51,13 @@ export default defineNuxtPlugin((nuxtApp) => {
   const domObserver = new MutationObserver((mutations) => {
     if (disposed) return;
     for (const mutation of mutations) {
+      if (mutation.type === 'attributes' && mutation.target instanceof HTMLElement) {
+        const element = mutation.target;
+        const revealed = bound.get(element);
+        // Vue can replace class attributes on retained nodes without a new intersection event.
+        if (revealed !== undefined) setRevealed(element, revealed);
+        continue;
+      }
       for (const node of mutation.removedNodes) if (node instanceof HTMLElement) visitScope(node, unbindElement);
       for (const node of mutation.addedNodes) if (node instanceof HTMLElement) visitScope(node, bindElement);
     }
@@ -54,8 +66,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   function syncMotionPreference(): void {
     intersectionObserver?.disconnect();
     intersectionObserver?.takeRecords();
-    for (const element of bound) {
-      if (motionPreference.matches || !intersectionObserver) element.classList.add('is-revealed');
+    for (const element of bound.keys()) {
+      if (motionPreference.matches || !intersectionObserver) setRevealed(element, true);
       else intersectionObserver.observe(element);
     }
   }
@@ -65,7 +77,12 @@ export default defineNuxtPlugin((nuxtApp) => {
     if (disposed) return;
     document.documentElement.classList.add('motion-ready');
     visitScope(document, bindElement);
-    domObserver.observe(document.body, { childList: true, subtree: true });
+    domObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class'],
+    });
     motionPreference.addEventListener('change', syncMotionPreference);
   });
 
@@ -75,7 +92,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     domObserver.disconnect();
     intersectionObserver?.disconnect();
     motionPreference.removeEventListener('change', syncMotionPreference);
-    for (const element of bound) delete element.dataset.revealBound;
+    for (const element of bound.keys()) delete element.dataset.revealBound;
     bound.clear();
   }
   nuxtApp.vueApp.onUnmount(cleanup);
