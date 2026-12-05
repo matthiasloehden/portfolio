@@ -1,22 +1,11 @@
 # Triangles
 
-The work page uses an animated Canvas2D triangle pattern. Pointer movement draws a short highlight trail, clicks create
-a focused pulse, and scrolling keeps the interaction aligned with page content.
+The work page uses a Canvas2D triangle pattern. Pointer movement adds a highlight trail, clicks add a pulse, and scrolling keeps effects aligned with document content.
 
-## Runtime structure
+[TriangleBackground.vue](../app/components/backgrounds/triangles/TriangleBackground.vue) owns input and scheduling. [TriangleRenderer.ts](../app/components/backgrounds/triangles/TriangleRenderer.ts) owns projection, visible tiles, reusable paths and drawing. Public controls live in [triangles.ts](../app/config/backgrounds/definitions/triangles.ts); internal composition and quality thresholds live in [config.ts](../app/components/backgrounds/triangles/config.ts).
 
-- `TriangleBackground.vue` owns Vue props, browser events, lifecycle, and frame scheduling.
-- `TriangleRenderer.ts` owns grid generation, pointer projection, drawing, and Canvas2D resources.
-- `config.ts` defines internal visual behavior and adaptive quality thresholds.
-- `settings.ts` defines public controls, defaults, performance values, and runtime limits.
+The viewport-sized canvas draws a rotated document-space grid. Pointer projection undoes screen translation and rotation before adding document scroll. Only visible tiles and overscan cells are generated. Stable seeds preserve tile appearance across window rebuilds.
 
-The renderer generates only the geometry required around the viewport. Stable seeds ensure that regenerated tiles keep
-the same appearance while the page moves. Reusable Canvas paths avoid rebuilding identical triangle shapes per tile.
+[TriangleHighlightTrail.ts](../app/components/backgrounds/triangles/TriangleHighlightTrail.ts) bounds highlights by insertion order. Backdated clicks and segments need not have sorted timestamps. Expiry compacts all live entries in place and expires exact lifetime equality. Long segments generate only the final samples that can fit, while retaining their original interpolation and time offsets.
 
-Reduced motion preserves the composition without continuous animation. Inactive scenes pause their loop but remain
-mounted so switching backgrounds does not introduce an empty frame.
-
-The performance preset controls triangle density and render resolution until a visitor explicitly overrides either
-field. Other appearance and interaction controls retain their scene defaults.
-
-Trails preserve insertion order for capacity eviction. Layered effects can insert older timestamps after newer ones, so expiry compacts all surviving points in place without sorting. Wave retains points at exact lifetime equality; Triangles expires them. Long triangle segments generate only the final samples that can fit in the bounded trail.
+The preset controls density and render resolution until explicitly overridden. Inactive scenes retain resources and draw static scroll-synchronization frames without advancing idle time or adding highlights. Reduced motion keeps a static composition. Touch highlights remain scene-specific. See [backgrounds.md](backgrounds.md).

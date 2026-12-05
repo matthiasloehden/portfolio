@@ -13,6 +13,7 @@ export type BackgroundId = (typeof BACKGROUND_IDS)[number];
 export type BackgroundPreference = 'auto' | BackgroundId | 'none' | 'random';
 export type BackgroundAnimation = 'idle' | 'cursorMovement' | 'cursorClick' | 'scroll';
 
+/** Scene channels are independent of the application-wide reduced-motion preference. */
 export interface BackgroundAnimationSettings {
   idle: boolean;
   cursorMovement: boolean;
@@ -37,7 +38,7 @@ export interface BackgroundQualityPreset {
   slowFrameThresholdMs: number;
 }
 
-/** Resolution data every background renderer exposes to diagnostics. */
+/** Drawing-buffer width/height in pixels; DPR is the effective ratio to CSS pixels. */
 export interface BackgroundRendererStats {
   width: number;
   height: number;

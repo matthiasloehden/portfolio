@@ -6,8 +6,10 @@ Nuxt generates static localized pages for GitHub Pages. Vue owns UI state and br
 flowchart TD
   Pages[Pages and layouts] --> Components[Feature and shared components]
   Components --> Composables[Application composables]
-  Composables --> Config[Configuration and registries]
-  Config --> Domain[Domain rules and validation]
+  Composables --> Registry[Background settings registry]
+  Registry --> Domain[Domain rules and validation]
+  Composables --> Domain
+  Domain --> Definitions[Immutable theme definitions]
   Composables --> Utilities[Browser utilities]
   Composables --> Content[Typed locale content]
   Components --> Renderers[Scene renderers]

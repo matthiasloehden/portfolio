@@ -1,49 +1,37 @@
-# Interactive particle background
+# Particle field
 
-The personal page uses a transparent, GPU-accelerated particle field behind the normal page content. Position and
-velocity are updated on the GPU, while JavaScript supplies timing and normalized interaction data.
+The Personal page uses a transparent Three.js particle field. Position and velocity update on the GPU. JavaScript supplies timing, normalized input and resolved settings. The rendering engine, Half-Float targets, force constants and intended rotating idle donut are retained.
 
-## Runtime structure
+## Ownership and state
 
-- `ParticleBackground.vue` owns Vue props, browser lifecycle, adaptive performance, and failure recovery.
-- `InteractionManager.ts` normalizes pointer, click, touch, and scroll input and decays each channel independently.
-- `ParticleRenderer.ts` owns the camera, scene, particle-count rebuilds, and the public renderer contract.
-- `ParticleSimulation.ts` owns GPGPU textures, particle geometry, shader uniforms, and simulation resources.
-- `ThreeBackgroundRenderer.ts` provides the WebGL2/Three.js setup shared with Wave Grid.
-- `config/backgrounds/definitions/particles.ts` defines public controls, defaults, performance values, and runtime limits.
+| Module | Responsibility |
+| --- | --- |
+| [ParticleBackground.vue](../app/components/backgrounds/particles/ParticleBackground.vue) | Input activation, environment signals, timing and fallback |
+| [InteractionManager.ts](../app/components/backgrounds/particles/InteractionManager.ts) | Gesture classification, baselines and channel decay |
+| [ParticleRenderer.ts](../app/components/backgrounds/particles/ParticleRenderer.ts) | Camera, scene and simulation replacement |
+| [ParticleSimulation.ts](../app/components/backgrounds/particles/ParticleSimulation.ts) | Compute variables, geometry, uniforms and draw material |
+| [particles.ts](../app/config/backgrounds/definitions/particles.ts) | Public controls, presets and runtime bounds |
+| [config.ts](../app/components/backgrounds/particles/config.ts) | Internal forces, time constants and quality thresholds |
+| [shaders.ts](../app/components/backgrounds/particles/shaders.ts) | Velocity, position and point drawing programs |
 
-The velocity shader combines a slow curl field with radial pointer repulsion, directional velocity transfer, and a
-tangential vortex. Clicking applies a short attraction impulse. Scroll velocity contributes a damped global impulse,
-including on touch devices where native scrolling may cancel pointer input. The canvas uses `pointer-events: none`, so it
-never blocks links or browser gestures. An optional boundary-collision mode reflects particles at the visible viewport
-edges; the default mode continues to wrap them in a slightly larger simulation area.
+Position and velocity are separate ping-pong compute variables. Their targets use Half-Float, which uses less storage than Float32 at lower precision. Initial seed textures use the library's input format. Quantization and real mobile GPU cost were not measured in this refactor.
 
-## Performance and fallback behavior
+Square textures have side length `ceil(sqrt(particleCount))`. Count changes detach and dispose the old simulation before creating its replacement. They reset particle state. There is no parallel full-size simulation or GPU readback. The compute renderer owns registered variables, seed textures and targets. Constructor failure releases unregistered textures separately. The simulation owns its draw geometry, material and scene attachment. A failed runtime rebuild stops the scene and uses the existing fallback.
 
-The high, medium, and low presets use 50,176, 25,600, and 12,544 particles respectively. The particle-count setting can
-override these values and rebuilds the square GPGPU state texture when changed. Auto mode selects an initial
-preset from viewport, pointer, and CPU hints, then steps down after sustained slow frame windows. Performance-aware
-public settings such as the pixel-ratio cap follow that preset unless a visitor has overridden the field.
+## Forces and independent channels
 
-Reduced motion produces a static frame, hidden tabs stop rendering, and inactive scenes stay mounted but pause their
-loop for flash-free background changes. WebGL context loss shows the CSS fallback and recreates the renderer after
-restoration. The settings panel can select a fixed preset or auto mode and enable the shared performance overlay.
+The velocity shader combines curl flow with radial recovery toward a seed-dependent ring and tangential orbit. Pointer or scroll activity reduces idle recovery temporarily. Decaying interaction state allows that recovery to return. Movement repels and transfers velocity; click influence attracts near the current pointer. Scrolling adds a global vortex with a small opposing vertical bias. These forces are unchanged.
 
-Internal configuration lives in `config.ts`, editable values live in the background settings definition, and shader
-source lives in the adjacent `shaders.ts` file.
+Movement, click and scroll own separate momentum contributions. Disabling one clears only that contribution. Inactive, hidden, reduced-motion and context-lost scenes ignore new input and clear transient state. Reactivation invalidates the pointer sample and rebases scroll. The canvas does not receive pointer events or block normal content.
 
 ## Touch intent
 
-Mouse clicks still act immediately and follow the current pointer. A primary touch starts a tap candidate. Release creates click attraction only within 10 CSS px of the starting point. Movement beyond that distance, actual page scroll, cancellation, a second touch, blur or deactivation cancels the candidate. Listeners remain passive.
+Mouse clicks act immediately. A primary touch starts a candidate, not attraction. Release creates the tap impulse only within 10 CSS px of its start. Excess movement, actual page scroll, cancellation, multi-touch, blur or deactivation cancels it. Listeners remain passive.
 
-Touch dragging does not create local particle wake while its intent is ambiguous; native scrolling owns that gesture. The scroll channel remains independent. This conservative policy avoids finger-centered attraction during scrolling. Deliberate local touch dragging and anchored mouse attraction remain separate product decisions. Wave and Triangles retain their own touch effects. Physical mobile checks are still required.
+Ambiguous touch dragging does not create local wake; native scrolling owns that gesture. The scroll effect remains independent. Deliberate local touch dragging and anchored mouse attraction remain separate product decisions. Wave and Triangles retain their own touch effects. Native Chromium gesture coverage is authored; the original mobile symptom still requires physical-device checks.
 
-## Simulation time
+## Time and lifecycle
 
-The frame clock resets only when the loop starts or stops. Its first frame has zero delta. Repeated input does not reset a running clock. Interaction decay and both GPU passes use the same delta, capped at 0.033 seconds by a shared constant. Performance sampling uses actual frame timestamps, without this cap. Resume cannot integrate a hidden-tab gap.
+[ParticleFrameClock.ts](../app/components/backgrounds/particles/ParticleFrameClock.ts) resets only on actual loop transitions. Its first frame has zero delta. Repeated input does not reset a running clock. Interaction decay and both compute passes share a delta capped at 0.033 seconds. Performance sampling uses actual frame timestamps without that cap.
 
-## GPU ownership and rebuilds
-
-Particle state uses square ping-pong textures with side length `ceil(sqrt(particleCount))`. The compute targets use Half-Float; initial seed textures use the library's input format. Count changes release the previous simulation before allocating its replacement. They reset particle state. There is no parallel full-size simulation or GPU readback.
-
-The compute renderer owns registered variables, their initial textures and render targets. Construction failure releases unregistered textures separately. Geometry, draw material and scene attachment belong to the simulation. A failed runtime rebuild stops the scene and uses the existing fallback. Context restoration creates fresh resources. Ordinary scene changes retain resources.
+Inactive scenes retain resources but do not simulate. Static theme/resize frames draw existing state without a compute pass. Context loss blocks drawing and rebuilds until fresh initialization on restoration. Optional boundary collisions reflect at viewport bounds; the default wraps in a larger area. Orientation changes update aspect uniforms without rebuilding textures. Long-term ring recovery, quantization and boundary behavior remain unmeasured. See [testing.md](testing.md).

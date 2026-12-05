@@ -1,16 +1,7 @@
 <script setup lang="ts">
 /**
- * Vue controller for the Living Mesh background.
- *
- * This component bridges Vue props and browser state with the imperative mesh
- * renderer. It observes resize, visibility, pointer and scroll changes, applies
- * performance presets and requests frames only while motion or an interaction
- * transition still needs rendering. Inactive backgrounds remain mounted for a
- * flash-free scene transition, but their animation work is paused.
- *
- * Runtime state and shared services come first, followed by frame scheduling,
- * browser handlers, renderer setup/teardown and watchers. MeshRenderer therefore
- * stays focused on geometry, animation and Canvas2D drawing.
+ * The retained canvas uses document coordinates. Inactive scroll synchronization
+ * needs a static frame so reactivation can crossfade at the current page position.
  */
 
 import { createRuntimeBackgroundSettings } from '@/config/backgrounds/settingsRegistry';

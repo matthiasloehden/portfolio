@@ -51,10 +51,7 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
-      // These imports live behind client-only background components, so Vite
-      // does not reliably discover them before the first browser request.
-      // Pre-bundling them prevents a cold E2E run from invalidating modules
-      // while the initial Playwright workers are hydrating the app.
+      // Pre-bundling GPU dependencies prevents cold-load module invalidation during hydration.
       include: ['three', 'three/addons/misc/GPUComputationRenderer.js'],
     },
     server: {

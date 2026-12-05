@@ -6,6 +6,7 @@ export interface TrianglePosition {
 }
 
 interface TriangleHighlightPoint extends TrianglePosition {
+  /** Monotonic browser timestamp in milliseconds. */
   time: number;
   strength: number;
 }

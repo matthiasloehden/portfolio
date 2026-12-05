@@ -1,17 +1,7 @@
 <script setup lang="ts">
 /**
- * Vue controller for the Particles background.
- *
- * This component connects reactive scene settings to the imperative rendering
- * code. It owns browser listeners, mount/unmount cleanup, resize handling and
- * the decision whether another animation frame is needed. InteractionManager
- * converts pointer, click and scroll input into renderer-neutral simulation
- * state; ParticleRenderer consumes that state and owns the GPU resources.
- *
- * The file follows the runtime flow: component state and shared services first,
- * then frame/resize control, lifecycle callbacks, reactive watchers and finally
- * the canvas markup. Keeping that boundary here prevents Vue and DOM concerns
- * from leaking into the particle simulation.
+ * Input and scheduling stay outside GPU ownership. Inactive instances remain mounted,
+ * so activation must gate work independently of component lifetime.
  */
 
 import { createRuntimeBackgroundSettings } from '@/config/backgrounds/settingsRegistry';

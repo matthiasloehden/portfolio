@@ -1,16 +1,7 @@
 <script setup lang="ts">
 /**
- * Vue controller for the Triangles background.
- *
- * This component owns browser input, document visibility, resize observation,
- * adaptive quality and on-demand frame scheduling. Pointer and scroll events
- * are converted into document-space positions before they are passed to the
- * renderer, which keeps the interaction stable while the page moves.
- *
- * State and shared services are declared first; frame control and input handlers
- * follow; setup, teardown and reactive watchers come last. TriangleRenderer is
- * deliberately isolated from Vue and browser listeners and only receives the
- * state required to draw the current frame.
+ * Document-space highlights and the retained canvas must stay aligned with scroll.
+ * Static synchronization draws without advancing idle time or creating highlights.
  */
 
 import { createRuntimeBackgroundSettings } from '@/config/backgrounds/settingsRegistry';

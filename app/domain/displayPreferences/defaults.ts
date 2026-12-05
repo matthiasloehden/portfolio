@@ -6,13 +6,7 @@ import { createBackgroundSettingOverrides } from '@/domain/backgrounds/settingOv
 import { createDefaultThemeSettings } from '@/domain/themes/settings';
 import { DEFAULT_THEME_PREFERENCE, type DisplayPreferencesState, type ThemePreference } from '@/types/display';
 
-/**
- * Creates the complete user-editable display state at its product defaults.
- *
- * This factory is the single source of truth for reset behavior, dirty-state
- * detection and persistence fallbacks. Keeping that policy outside Vue makes
- * the same contract reusable by a future framework-neutral package.
- */
+/** One default policy serves reset, dirty-state detection and persistence fallbacks. */
 export function createDefaultDisplayPreferences(): DisplayPreferencesState {
   return {
     themeSettings: createDefaultThemeSettings(),

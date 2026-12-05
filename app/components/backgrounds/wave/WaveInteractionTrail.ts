@@ -4,11 +4,12 @@ export interface WavePosition {
 }
 
 export interface WaveTrailPoint extends WavePosition {
+  /** Monotonic browser timestamp in milliseconds. */
   createdAt: number;
   velocity: number;
 }
 
-/** Owns the ordered, bounded lifetime of wave interactions independently from WebGL rendering. */
+/** Owns the insertion-ordered, bounded lifetime of wave interactions independently from WebGL rendering. */
 export class WaveInteractionTrail {
   private readonly mutablePoints: WaveTrailPoint[] = [];
 

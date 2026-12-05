@@ -1,15 +1,6 @@
 /**
- * GPU renderer for the Wave Grid background.
- *
- * The renderer owns the Three.js scene, perspective camera, line geometry and
- * shader material. Each frame it encodes the current interaction trail into a
- * compact texture that the vertex shader uses to displace the grid. It also
- * projects screen coordinates onto the grid plane, but it never decides which
- * browser events should create a wave.
- *
- * Construction and public lifecycle methods appear first, followed by pointer
- * projection, diagnostics/disposal and the private trail-texture update. Vue
- * reactivity, event listeners and frame scheduling stay in WaveBackground.
+ * Owns GPU geometry and compact RGBA8 trail uploads. Input policy stays with the
+ * scene controller so browser events cannot bypass activation and motion gates.
  */
 import * as THREE from 'three';
 

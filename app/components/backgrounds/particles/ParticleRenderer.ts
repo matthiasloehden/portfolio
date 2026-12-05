@@ -1,16 +1,6 @@
 /**
- * GPU renderer for the Particles background.
- *
- * The renderer creates the Three.js scene, orthographic camera and particle
- * simulation, then exposes the small lifecycle used by ParticleBackground:
- * resize, render, theme/quality updates, diagnostics and disposal. Rebuilding
- * the simulation is intentionally contained here because particle-count
- * changes alter the dimensions of its state textures.
- *
- * Browser events, Vue reactivity and frame scheduling do not belong in this
- * class. Public lifecycle methods are grouped before the private rebuild helper,
- * so the supported renderer API can be read from top to bottom before its
- * implementation details.
+ * Count changes alter square GPU texture dimensions. This renderer owns replacement
+ * and disposal; input collection and loop scheduling remain with the scene controller.
  */
 import * as THREE from 'three';
 

@@ -1,146 +1,39 @@
-# Theme architecture
+# Themes and persistence
 
-The display menu provides three layers of theme control:
-
-1. `System`, `Dark`, or `Light` chooses the active color mode.
-2. A color-scheme preference selects a preset, follows the current page, or chooses one at random.
-3. Advanced settings can override individual colors and select heading and body fonts independently.
-
-The implementation keeps those choices separate. Changing the operating-system color mode does not replace a selected
-preset, and changing a preset does not discard explicit color overrides.
-
-Dark is the default color mode. System-based and light rendering remain explicit choices in the display menu.
-
-Arctic Blue is the default color scheme. Automatic page-based selection remains available explicitly. Random selection
-stays stable while the current page is active and is drawn again when it is selected again or navigation changes the
-page. The pre-hydration initialization script resolves a stored random preference before the interface renders.
+Color mode, preset, fonts and explicit color overrides are independent preferences. Changing a preset preserves overrides. Dark mode and Arctic are the product defaults; system mode, light mode, automatic per-page presets and random selection are explicit choices.
 
 ## Source of truth
 
-[`app/config/themes.ts`](../app/config/themes.ts) owns all public theme definitions:
-
-- `THEME_PRESETS` contains the named schemes and their complete dark and light palettes.
-- `THEME_COLOR_CONTROLS` maps editable color tokens to their semantic CSS custom properties.
-- `THEME_DISPLAY_FONTS` contains narrow families that are safe for the large portfolio headings.
-- `THEME_BODY_FONTS` contains screen-readable families for paragraphs and general interface copy.
-- Sanitizers validate persisted identifiers before they reach the DOM.
-
-The corresponding contracts and identifier registries live in
-[`app/types/theme.ts`](../app/types/theme.ts). Shared hexadecimal parsing lives in
-[`app/utils/color.ts`](../app/utils/color.ts), so generic form controls and renderer adapters do not depend on the theme
-feature. Adding a color token or font requires updating the typed registry rather than maintaining unrelated option
-lists in the UI, persistence layer, and runtime.
-
-## Palette resolution
-
-Every preset supplies the complete semantic palette for both `dark` and `light`. An effective color is resolved in this
-order:
-
-1. An explicit override for the active color mode.
-2. The selected preset's value for that mode.
-
-Overrides are stored separately for light and dark mode. A visitor can therefore adjust a dark background without
-accidentally applying it to the light palette. Switching presets preserves overrides deliberately; resetting an
-individual field returns that token to the currently selected preset.
-
-Color inputs accept `#RRGGBB` and `#RRGGBBAA`. The latter allows opacity for tokens such as surfaces, borders, and text
-selection without introducing a second alpha control.
-
-## Tailwind integration
-
-[`app/assets/style/theme.css`](../app/assets/style/theme.css) exposes semantic Tailwind colors through `@theme inline`:
-
-```css
---color-background: var(--background);
---color-foreground: var(--foreground);
---color-primary: var(--primary);
-```
-
-Components continue to use stable utilities such as `bg-background`, `text-foreground`, `border-line`, and `bg-primary`.
-The theme runtime only replaces the underlying CSS custom properties, so components do not need preset-specific classes
-or conditional styling.
-
-The `:root` values in `theme.css` intentionally mirror the default Arctic scheme as a no-script fallback. They are the
-only duplicated palette values; interactive clients replace them from the typed registry before hydration.
-
-The background renderers read the same computed semantic colors through
-[`themeColors.ts`](../app/components/backgrounds/shared/themeColors.ts). A theme update dispatches one shared event, which
-keeps Canvas2D and WebGL scenes aligned with the Tailwind interface.
-
-## Typography
-
-Heading and body typography are independent settings. This prevents a body-font choice from changing the geometry of
-the oversized display headings.
-
-Available heading families range from compact technical faces to editorial and expressive styles:
-
-- Barlow Condensed
-- Archivo Narrow
-- Cinzel
-- Oswald
-- Playfair Display
-- Roboto Condensed
-- Space Grotesk
-
-Available body families are:
-
-- Inter
-- IBM Plex Sans
-- JetBrains Mono
-- Lora
-- Merriweather
-- Nunito Sans
-- Roboto
-- Source Sans 3
-
-The default Barlow Condensed, Inter, and fixed IBM Plex Mono interface font remain self-hosted. Optional families are
-served by Google Fonts only when selected. The runtime assigns the selected families to `--display-font` and
-`--body-font`, which back Tailwind's `font-display` and `font-sans` utilities.
-
-## UI responsibilities
-
-The settings interface is split into focused components:
-
-| Component | Responsibility |
+| Module | Responsibility |
 | --- | --- |
-| `ThemeSettingsSection.vue` | Theme feature boundary, derived active values, and preference actions |
-| `ThemePresetSelectField.vue` | Main-menu color-scheme listbox, palette previews, and keyboard interaction |
-| `ThemeSettingsFields.vue` | Advanced typography and grouped color controls |
-| `HexColorInput.vue` | Draft input state, hex validation, preview swatch, and per-token reset |
-| `DisplaySettings.vue` | Eager trigger shell, dismissal, focus restoration, and idle scheduling |
-| `display-settings/Panel.vue` | Lazy display-panel layout, preference controls, and global reset |
+| [definitions.ts](../app/config/themes/definitions.ts) | Complete palettes, token mappings and font definitions |
+| [selection.ts](../app/config/themes/selection.ts) | Default, per-page and stable random selection |
+| [settings.ts](../app/domain/themes/settings.ts) | Untrusted-value validation and palette resolution |
+| [updates.ts](../app/domain/themes/updates.ts) | Immutable theme edits |
+| [versioning.ts](../app/domain/displayPreferences/versioning.ts) | Storage keys and supported versions |
+| [schema.ts](../app/domain/displayPreferences/schema.ts) | Complete document decoding and encoding |
+| [displayPreferencesStorage.ts](../app/utils/displayPreferencesStorage.ts) | Browser storage and migration cleanup |
 
-The custom preset listbox supports pointer input, arrow keys, Home, End, and Escape. The closed control shows the current
-palette preview without requiring the advanced section to be opened.
+An explicit color override wins over the selected preset for its active mode. Light and dark overrides are stored separately. Hex inputs accept RGB and RGBA; valid values normalize to lowercase.
 
-## Persistence and initialization
+## First paint and runtime
 
-[`displayPreferencesStorage.ts`](../app/utils/displayPreferencesStorage.ts) stores theme settings inside the versioned
-display-preferences document. Stored values are treated as untrusted input: identifiers are checked against the registry,
-colors are validated, and incomplete older documents receive current defaults. Deprecated font profiles migrate to
-Barlow Condensed and Inter so the earlier wide editorial heading option cannot survive an upgrade.
+[themeInitialization.ts](../app/utils/themeInitialization.ts) applies theme tokens synchronously before hydration to prevent a flash of the default theme. [documentAcceptance.ts](../app/domain/displayPreferences/documentAcceptance.ts) supplies the same self-contained acceptance predicate to that script and the runtime decoder. The script embeds small acceptance rules, not the scene settings registry. Incomplete documents are rejected before theme settings are read.
 
-Storage keys, the current schema version, and the versions containing theme settings are centralized in
-[`app/config/displayPreferences.ts`](../app/config/displayPreferences.ts). The migration layer and the pre-hydration
-script therefore cannot drift onto different schema assumptions.
+Random selection uses one seed that hydration reuses. [themeRuntime.ts](../app/utils/themeRuntime.ts) applies subsequent changes and preserves View Transitions. A per-document generation guard prevents an older asynchronous callback from overwriting a newer selection.
 
-[`themeInitialization.ts`](../app/utils/themeInitialization.ts) applies the saved mode, preset, overrides, and fonts before
-Vue hydrates. The composable repeats the operation after full validation and owns subsequent reactive changes. This
-avoids a flash of the default palette or typography while keeping persistence parsing out of the UI components.
+Tailwind utilities use semantic CSS variables. The initial dark/light CSS fallbacks match Arctic, allowing byte-alpha quantization differences. Scene renderers read semantic colors but retain their intentional scene-specific opacity and fallback values. No palette unification is required.
 
-## Test coverage
+## Fonts and UI
 
-The display-settings browser tests cover the behavior at its public boundaries:
+Heading and body fonts are independent. Barlow Condensed, Inter and the fixed IBM Plex Mono interface font are self-hosted. Optional families load from Google Fonts when selected. The registry is the authoritative list of available families.
 
-- preset, heading-font, body-font, and color-override application;
-- persistence across reloads and per-token reset behavior;
-- migration from the deprecated font-profile schema;
-- legacy background-setting migration through the same versioned document;
-- keyboard and automatically detectable WCAG behavior for the open theme controls.
+The eager DisplaySettings shell owns dismissal, trigger focus and idle loading. Its lazy Panel owns internal page navigation and reset. ThemeSettingsSection connects preference actions; ThemeSettingsFields renders grouped controls. Generic select and color inputs keep their own keyboard and draft contracts. Select arrows change the active option; Enter commits, Escape cancels, and Tab/outside click commit without stealing focus. Existing semantics are retained.
 
-These scenarios exercise the integrated storage, DOM, CSS-variable, and accessible-control contracts. Additional tests
-should target new behavior rather than duplicate the static registry data.
+## Storage failure and compatibility
 
-Legacy keys are removed only after the replacement document is stored successfully. Storage failures remain non-fatal and migrated preferences remain usable in memory. An unsupported future document is preserved: this client uses defaults and does not overwrite that document, even after local edits. Explicit reset removes it and permits persistence again.
+The default factory serves reset, dirty-state detection and persistence fallbacks. Only explicit scene overrides are persisted. Legacy keys are removed only after the replacement write succeeds. A failed write leaves migrated values usable in memory and preserves legacy input for a later successful migration.
 
-The inline first-paint script and runtime decoder share a self-contained document-acceptance predicate. The script embeds that predicate with small version/background rules; it does not embed the scene settings registry. Both paths reject incomplete documents before reading theme settings, sanitize theme values and normalize valid hex overrides to lowercase. Behavioral VM tests compare the resulting tokens and font IDs.
+An unsupported future document is preserved. This client uses defaults and does not replace that document after local edits. Explicit reset removes it and permits persistence again. The separate color-mode key keeps its existing behavior. Browser storage failures remain non-fatal.
+
+See [architecture.md](architecture.md) for app-scoped state and browser-handle ownership, and [testing.md](testing.md) for verification responsibilities.
