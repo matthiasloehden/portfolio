@@ -28,6 +28,7 @@ import { WebGLContextLifecycle } from '../shared/WebGLContextLifecycle';
 import { useBackgroundCanvas } from '../shared/useBackgroundCanvas';
 import { useBackgroundPerformanceSettings } from '../shared/useBackgroundPerformanceSettings';
 import { InteractionManager } from './InteractionManager';
+import { ParticleFrameClock } from './ParticleFrameClock';
 import { ParticleRenderer } from './ParticleRenderer';
 import { PARTICLE_CONFIG, PARTICLE_QUALITY_PRESETS } from './config';
 
@@ -45,8 +46,7 @@ let runtime: ParticleRenderer | null = null;
 let interaction: InteractionManager | null = null;
 let performanceRuntime: BackgroundPerformanceRuntime<(typeof PARTICLE_QUALITY_PRESETS)[number]> | null = null;
 
-let previousTime = 0;
-let running = false;
+const frameClock = new ParticleFrameClock();
 let environment: BackgroundEnvironment | null = null;
 let resizeController: BackgroundResizeController | null = null;
 let webglContext: WebGLContextLifecycle | null = null;
@@ -66,8 +66,7 @@ function resize(): void {
 function renderFrame(now: number): void {
   if (!runtime || !interaction || webglContext?.lost) return;
 
-  const delta = previousTime === 0 ? 1 / 60 : Math.min((now - previousTime) / 1_000, 0.05);
-  previousTime = now;
+  const delta = frameClock.sample(now);
 
   const interactionState = interaction.update(now, delta);
 
@@ -99,9 +98,7 @@ function setAnimationState(): void {
     inputActive &&
     (props.animations.idle || interaction?.hasActiveAnimation() === true);
 
-  if (running === shouldAnimate) return;
-  running = shouldAnimate;
-  previousTime = 0;
+  if (!frameClock.setRunning(shouldAnimate)) return;
   runtime.setAnimationLoop(shouldAnimate ? renderFrame : null);
 
   if (!shouldAnimate && !webglContext?.lost) {
@@ -173,8 +170,7 @@ function initialize(): void {
 }
 
 function cleanup(forceContextLoss: boolean): void {
-  running = false;
-  previousTime = 0;
+  frameClock.setRunning(false);
   interaction?.dispose();
   interaction = null;
 

@@ -37,3 +37,7 @@ source lives in the adjacent `shaders.ts` file.
 Mouse clicks still act immediately and follow the current pointer. A primary touch starts a tap candidate. Release creates click attraction only within 10 CSS px of the starting point. Movement beyond that distance, actual page scroll, cancellation, a second touch, blur or deactivation cancels the candidate. Listeners remain passive.
 
 Touch dragging does not create local particle wake while its intent is ambiguous; native scrolling owns that gesture. The scroll channel remains independent. This conservative policy avoids finger-centered attraction during scrolling. Deliberate local touch dragging and anchored mouse attraction remain separate product decisions. Wave and Triangles retain their own touch effects. Physical mobile checks are still required.
+
+## Simulation time
+
+The frame clock resets only when the loop starts or stops. Its first frame has zero delta. Repeated input does not reset a running clock. Interaction decay and both GPU passes use the same delta, capped at 0.033 seconds by a shared constant. Performance sampling uses actual frame timestamps, without this cap. Resume cannot integrate a hidden-tab gap.

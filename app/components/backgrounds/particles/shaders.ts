@@ -1,3 +1,5 @@
+import { PARTICLE_MAX_DELTA_SECONDS } from './config';
+
 export const velocityShader = /* glsl */ `
   uniform float uTime;
   uniform float uDelta;
@@ -109,7 +111,7 @@ export const velocityShader = /* glsl */ `
     vec2 position = positionData.xy;
     vec2 velocity = velocityData.xy;
     float seed = positionData.w;
-    float dt = min(uDelta, 0.033);
+    float dt = min(uDelta, ${PARTICLE_MAX_DELTA_SECONDS});
 
     float pointerActivity = clamp(max(uPointerInfluence, uClickInfluence), 0.0, 1.0);
     float scrollActivity = smoothstep(0.03, 0.55, abs(uScrollVelocity));
@@ -200,7 +202,7 @@ export const positionShader = /* glsl */ `
     vec2 uv = gl_FragCoord.xy / resolution.xy;
     vec4 positionData = texture2D(texturePosition, uv);
     vec3 velocity = texture2D(textureVelocity, uv).xyz;
-    vec3 position = positionData.xyz + velocity * min(uDelta, 0.033);
+    vec3 position = positionData.xyz + velocity * min(uDelta, ${PARTICLE_MAX_DELTA_SECONDS});
 
     float limitX = uAspect * uSimulationMargin;
     float limitY = uSimulationMargin;

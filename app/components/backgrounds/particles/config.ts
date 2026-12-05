@@ -10,6 +10,8 @@ export const PARTICLE_QUALITY_PRESETS = [
   { id: 'low', slowFrameThreshold: 30 },
 ] as const satisfies readonly ParticleQualityPreset[];
 
+export const PARTICLE_MAX_DELTA_SECONDS = 0.033;
+
 export const PARTICLE_CONFIG = {
   darkColor: '#6d9fe8',
   lightColor: '#205da7',
