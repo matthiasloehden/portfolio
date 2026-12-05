@@ -74,12 +74,12 @@ function renderFrame(now: number): void {
   const trailActive = props.active && runtime.hasActiveTrail(now);
   const shouldContinue = documentVisible && (idleMotionEnabled || trailActive);
 
-  if (shouldContinue && lastFrameTime !== 0 && now - lastFrameTime < TRIANGLE_CONFIG.frameBudget.active) {
+  if (shouldContinue && lastFrameTime !== 0 && now - lastFrameTime < TRIANGLE_CONFIG.frameBudgetMs.active) {
     scheduleFrame();
     return;
   }
 
-  const delta = lastFrameTime === 0 ? TRIANGLE_CONFIG.frameBudget.active : Math.min(now - lastFrameTime, 48);
+  const delta = lastFrameTime === 0 ? TRIANGLE_CONFIG.frameBudgetMs.active : Math.min(now - lastFrameTime, 48);
 
   lastFrameTime = now;
 
@@ -140,7 +140,7 @@ function handlePointerMove(event: PointerEvent): void {
   const distance = Math.hypot(position.x - lastPointerPosition.x, position.worldY - lastPointerPosition.worldY);
   const timeSinceLastPoint = now - lastPointerPointTime;
 
-  if (distance >= TRIANGLE_CONFIG.minPointerDistance || timeSinceLastPoint >= TRIANGLE_CONFIG.minPointerInterval) {
+  if (distance >= TRIANGLE_CONFIG.minPointerDistance || timeSinceLastPoint >= TRIANGLE_CONFIG.minPointerIntervalMs) {
     runtime.addHighlightSegment(lastPointerPosition, position, 1, now);
     lastPointerPosition = position;
     lastPointerPointTime = now;

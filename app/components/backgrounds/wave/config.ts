@@ -3,22 +3,20 @@ import type { BackgroundQualityPreset, BackgroundTheme } from '@/types/backgroun
 import { getBackgroundThemeColor } from '../shared/themeColors';
 import type { WavePalette } from './types';
 
-export type WaveQualityPreset = BackgroundQualityPreset;
-
 export const WAVE_QUALITY_PRESETS = [
-  { id: 'high', slowFrameThreshold: 22 },
-  { id: 'medium', slowFrameThreshold: 26 },
-  { id: 'low', slowFrameThreshold: 32 },
-] as const satisfies readonly WaveQualityPreset[];
+  { id: 'high', slowFrameThresholdMs: 22 },
+  { id: 'medium', slowFrameThresholdMs: 26 },
+  { id: 'low', slowFrameThresholdMs: 32 },
+] as const satisfies readonly BackgroundQualityPreset[];
 
 /** Minimum time between scroll-generated ripples. */
-export const SCROLL_RIPPLE_THROTTLE = 80;
+export const SCROLL_RIPPLE_THROTTLE_MS = 80;
 
 /** Minimum time between touch-movement ripples. */
-export const TOUCH_RIPPLE_THROTTLE = 80;
+export const TOUCH_RIPPLE_THROTTLE_MS = 80;
 
 /** Time offset between layered ripple points. */
-export const RIPPLE_LAYER_OFFSET = 55;
+export const RIPPLE_LAYER_OFFSET_MS = 55;
 
 /** Number of points used for a deliberate click or tap ripple. */
 export const CLICK_RIPPLE_LAYERS = 3;

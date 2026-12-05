@@ -40,9 +40,9 @@ import { WaveRenderer } from './WaveRenderer';
 import {
   CLICK_RIPPLE_LAYERS,
   DEFAULT_RIPPLE_LAYERS,
-  RIPPLE_LAYER_OFFSET,
-  SCROLL_RIPPLE_THROTTLE,
-  TOUCH_RIPPLE_THROTTLE,
+  RIPPLE_LAYER_OFFSET_MS,
+  SCROLL_RIPPLE_THROTTLE_MS,
+  TOUCH_RIPPLE_THROTTLE_MS,
   WAVE_QUALITY_PRESETS,
 } from './config';
 
@@ -98,7 +98,7 @@ function syncRuntimeSettings(): void {
 }
 
 function addRipple(position: WavePosition, now: number, velocity: number, layers: number): void {
-  interactionTrail.addRipple(position, now, velocity, layers, RIPPLE_LAYER_OFFSET, runtimeSettings.trailLength);
+  interactionTrail.addRipple(position, now, velocity, layers, RIPPLE_LAYER_OFFSET_MS, runtimeSettings.trailLength);
 }
 
 function resetInteractions(): void {
@@ -154,7 +154,7 @@ function syncWaveRendererSettings(): boolean {
 
     if (!runtime) return false;
 
-    const resizeRequired = runtime.applySettings(runtimeSettings);
+    const resizeRequired = runtime.setSettings(runtimeSettings);
     interactionTrail.trim(runtimeSettings.trailLength);
 
     return resizeRequired;
@@ -233,7 +233,7 @@ function addPointerRipple(event: PointerEvent): void {
 }
 
 function emitScrollRipple(position: WavePosition, distance: number, now: number): void {
-  if (now - lastWheelEmission < SCROLL_RIPPLE_THROTTLE) return;
+  if (now - lastWheelEmission < SCROLL_RIPPLE_THROTTLE_MS) return;
 
   const velocity = Math.min(1, Math.max(0.72, distance / 65));
 
@@ -313,7 +313,7 @@ function addTouchRipple(event: TouchEvent): void {
     !props.animations.cursorMovement ||
     environment?.prefersReducedMotion ||
     !previousSample ||
-    now - lastTouchEmission < TOUCH_RIPPLE_THROTTLE ||
+    now - lastTouchEmission < TOUCH_RIPPLE_THROTTLE_MS ||
     !position
   ) {
     return;

@@ -128,7 +128,7 @@ export class WaveRenderer implements BackgroundRendererContract<WaveRendererStat
     this.camera.updateProjectionMatrix();
   }
 
-  applySettings(settings: WaveSettings): boolean {
+  setSettings(settings: WaveSettings): boolean {
     if (!this.grid || !this.material) return false;
 
     const previousSettings = this.settings;

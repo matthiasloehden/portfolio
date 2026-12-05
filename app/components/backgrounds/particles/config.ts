@@ -2,13 +2,11 @@ import type { BackgroundQualityPreset, BackgroundTheme } from '@/types/backgroun
 
 import { getBackgroundThemeColor } from '../shared/themeColors';
 
-export type ParticleQualityPreset = BackgroundQualityPreset;
-
 export const PARTICLE_QUALITY_PRESETS = [
-  { id: 'high', slowFrameThreshold: 22 },
-  { id: 'medium', slowFrameThreshold: 25 },
-  { id: 'low', slowFrameThreshold: 30 },
-] as const satisfies readonly ParticleQualityPreset[];
+  { id: 'high', slowFrameThresholdMs: 22 },
+  { id: 'medium', slowFrameThresholdMs: 25 },
+  { id: 'low', slowFrameThresholdMs: 30 },
+] as const satisfies readonly BackgroundQualityPreset[];
 
 export const PARTICLE_MAX_DELTA_SECONDS = 0.033;
 
@@ -19,9 +17,9 @@ export const PARTICLE_CONFIG = {
   noiseScale: 1.15,
   damping: 0.968,
   interactionDamping: 0.994,
-  interactionMomentumDecay: 2.4,
+  interactionMomentumDecayTimeSeconds: 2.4,
   interactionMaxVelocity: 1.35,
-  clickDecay: 0.9,
+  clickDecayTimeSeconds: 0.9,
   pointerVelocityTransfer: 0.72,
   // A tap may drift within this CSS-pixel distance without becoming a drag.
   touchTapThresholdCssPx: 10,
@@ -33,7 +31,7 @@ export const PARTICLE_CONFIG = {
   idleOrbitStrength: 0.085,
   maxScrollImpulse: 2.4,
   maxPointerSpeed: 4.5,
-  interactionDecay: 0.72,
+  pointerDecayTimeSeconds: 0.72,
   simulationMargin: 1.16,
   boundaryRestitution: 0.88,
   maxVelocity: 0.72,

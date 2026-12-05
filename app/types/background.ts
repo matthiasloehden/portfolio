@@ -34,7 +34,7 @@ export interface BackgroundPerformanceSettings {
 
 export interface BackgroundQualityPreset {
   id: BackgroundQualityId;
-  slowFrameThreshold: number;
+  slowFrameThresholdMs: number;
 }
 
 /** Resolution data every background renderer exposes to diagnostics. */

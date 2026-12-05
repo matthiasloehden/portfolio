@@ -4,9 +4,9 @@ import { AdaptivePerformanceManager } from '@/components/backgrounds/shared/Adap
 import type { BackgroundQualityPreset } from '@/types/background';
 
 const presets = [
-  { id: 'high', slowFrameThreshold: 20 },
-  { id: 'medium', slowFrameThreshold: 24 },
-  { id: 'low', slowFrameThreshold: 30 },
+  { id: 'high', slowFrameThresholdMs: 20 },
+  { id: 'medium', slowFrameThresholdMs: 24 },
+  { id: 'low', slowFrameThresholdMs: 30 },
 ] as const satisfies readonly BackgroundQualityPreset[];
 
 describe('AdaptivePerformanceManager', () => {

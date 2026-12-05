@@ -32,7 +32,7 @@ describe('particle renderer failure ownership', () => {
     vi.stubGlobal('window', { innerWidth: 100, innerHeight: 100, devicePixelRatio: 1 });
     const settings = createRuntimeBackgroundSettings('particles', {}, 'low');
     const renderer = ParticleRenderer.create({ clientWidth: 100, clientHeight: 100 } as HTMLCanvasElement,
-      { id: 'low', slowFrameThreshold: 30 }, 'dark', settings);
+      { id: 'low', slowFrameThresholdMs: 30 }, 'dark', settings);
     resources.fail = true;
     expect(() => renderer.setSettings({ ...settings, particleCount: settings.particleCount + 1 }))
       .toThrow('injected allocation failure');
@@ -45,7 +45,7 @@ describe('particle renderer failure ownership', () => {
     vi.stubGlobal('window', { innerWidth: 100, innerHeight: 100, devicePixelRatio: 1 });
     resources.fail = true;
     expect(() => ParticleRenderer.create({ clientWidth: 100, clientHeight: 100 } as HTMLCanvasElement,
-      { id: 'low', slowFrameThreshold: 30 }, 'dark', createRuntimeBackgroundSettings('particles', {}, 'low')))
+      { id: 'low', slowFrameThresholdMs: 30 }, 'dark', createRuntimeBackgroundSettings('particles', {}, 'low')))
       .toThrow('injected allocation failure');
     expect(resources.disposeRenderer).toHaveBeenCalledTimes(1);
     expect(resources.disposeSimulation).not.toHaveBeenCalled();

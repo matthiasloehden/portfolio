@@ -117,7 +117,7 @@ export class AdaptivePerformanceManager<Preset extends BackgroundQualityPreset> 
 
     if (this.mode !== 'auto' || this.frameCount <= this.warmupFrames) return null;
 
-    this.poorWindows = this.averageFrameTime > this.currentPreset.slowFrameThreshold ? this.poorWindows + 1 : 0;
+    this.poorWindows = this.averageFrameTime > this.currentPreset.slowFrameThresholdMs ? this.poorWindows + 1 : 0;
 
     if (this.poorWindows < this.poorPerformanceWindows) return null;
     if (this.qualityIndex >= this.presets.length - 1) return null;

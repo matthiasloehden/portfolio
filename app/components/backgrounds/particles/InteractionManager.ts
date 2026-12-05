@@ -78,11 +78,11 @@ export class InteractionManager {
   }
 
   update(now: number, delta: number): InteractionState {
-    const pointerDecay = Math.exp(-delta / PARTICLE_CONFIG.interactionDecay);
+    const pointerDecay = Math.exp(-delta / PARTICLE_CONFIG.pointerDecayTimeSeconds);
     const velocityDecay = Math.exp(-delta / 0.36);
     const scrollDecay = Math.exp(-delta / 0.42);
-    const momentumDecay = Math.exp(-delta / PARTICLE_CONFIG.interactionMomentumDecay);
-    const clickDecay = Math.exp(-delta / PARTICLE_CONFIG.clickDecay);
+    const momentumDecay = Math.exp(-delta / PARTICLE_CONFIG.interactionMomentumDecayTimeSeconds);
+    const clickDecayTimeSeconds = Math.exp(-delta / PARTICLE_CONFIG.clickDecayTimeSeconds);
 
     this.state.pointerVelocityX *= velocityDecay;
     this.state.pointerVelocityY *= velocityDecay;
@@ -96,7 +96,7 @@ export class InteractionManager {
     this.clickMomentum *= momentumDecay;
     this.scrollMomentum *= momentumDecay;
     this.syncMomentum();
-    this.state.clickInfluence *= clickDecay;
+    this.state.clickInfluence *= clickDecayTimeSeconds;
 
     return this.state;
   }

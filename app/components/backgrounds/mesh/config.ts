@@ -3,17 +3,15 @@ import type { BackgroundQualityPreset, BackgroundTheme } from '@/types/backgroun
 import { getBackgroundThemeColor, getBackgroundThemeRgb } from '../shared/themeColors';
 import type { MeshPalette } from './types';
 
-export type MeshQualityPreset = BackgroundQualityPreset;
-
 export const MESH_QUALITY_PRESETS = [
-  { id: 'high', slowFrameThreshold: 22 },
-  { id: 'medium', slowFrameThreshold: 27 },
-  { id: 'low', slowFrameThreshold: 34 },
-] as const satisfies readonly MeshQualityPreset[];
+  { id: 'high', slowFrameThresholdMs: 22 },
+  { id: 'medium', slowFrameThresholdMs: 27 },
+  { id: 'low', slowFrameThresholdMs: 34 },
+] as const satisfies readonly BackgroundQualityPreset[];
 
 export const MESH_CONFIG = {
   pointerWakeAttackRate: 7.5,
-  pointerActivityHold: 160,
+  pointerActivityHoldMs: 160,
   pointerWakeRadius: 320,
   pointerWakeMinRadius: 72,
   pointerCoreRadius: 58,

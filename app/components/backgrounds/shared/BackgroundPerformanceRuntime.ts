@@ -23,12 +23,12 @@ import {
 } from './AdaptivePerformanceManager';
 
 export interface BackgroundPerformanceRuntimeOptions extends AdaptivePerformanceManagerOptions {
-  statsUpdateInterval?: number;
+  statsUpdateIntervalMs?: number;
 }
 
 export class BackgroundPerformanceRuntime<Preset extends BackgroundQualityPreset> {
   private readonly manager: AdaptivePerformanceManager<Preset>;
-  private readonly statsUpdateInterval: number;
+  private readonly statsUpdateIntervalMs: number;
   private lastStatsUpdate = Number.NEGATIVE_INFINITY;
   private selectedMode: BackgroundPerformanceMode;
 
@@ -39,7 +39,7 @@ export class BackgroundPerformanceRuntime<Preset extends BackgroundQualityPreset
   ) {
     this.selectedMode = mode;
     this.manager = new AdaptivePerformanceManager(presets, mode, chooseInitialBackgroundQuality(), options);
-    this.statsUpdateInterval = options.statsUpdateInterval ?? 250;
+    this.statsUpdateIntervalMs = options.statsUpdateIntervalMs ?? 250;
   }
 
   get currentPreset(): Preset {
@@ -78,7 +78,7 @@ export class BackgroundPerformanceRuntime<Preset extends BackgroundQualityPreset
   }
 
   shouldPublishStats(now: number, force = false): boolean {
-    if (!force && now - this.lastStatsUpdate < this.statsUpdateInterval) return false;
+    if (!force && now - this.lastStatsUpdate < this.statsUpdateIntervalMs) return false;
 
     this.lastStatsUpdate = now;
     return true;

@@ -181,7 +181,7 @@ export class MeshRenderer implements BackgroundRendererContract<MeshRendererStat
 
     this.syncMeshWindow();
 
-    const activityIsFresh = state.active && now - this.lastPointerActivity < MESH_CONFIG.pointerActivityHold;
+    const activityIsFresh = state.active && now - this.lastPointerActivity < MESH_CONFIG.pointerActivityHoldMs;
 
     this.updatePointerTransition(now, delta, state.active, activityIsFresh);
     this.updatePointPositions(state.motionAllowed);

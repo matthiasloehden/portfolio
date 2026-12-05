@@ -107,3 +107,19 @@ Resize signals share one animation-frame request. A resolution media query detec
 Frame sampling uses actual render timestamps, including sustained intervals above 100 ms. Scene owners reset the baseline on known pauses and loop transitions; the first resumed frame contributes no interval. Resetting the baseline does not change quality. Existing warm-up/window sizes, manual presets and downward-only adaptation remain unchanged.
 
 Resolved quality is published on scene initialization/activation, mode changes and adaptation. The settings editor uses that state independently of the overlay. Frame sampling continues in automatic mode with diagnostics hidden. Periodic renderer-detail snapshots are created only when the overlay is enabled; events from inactive scenes cannot replace active state.
+
+## Units and independent breakpoints
+
+| Boundary | Coordinates or units |
+| --- | --- |
+| Pointer events and layout | CSS pixels |
+| Canvas drawing buffer | CSS size × effective device-pixel ratio |
+| Mesh | Document CSS pixels; vertical position includes scroll |
+| Triangles | Rotated document coordinates; pointer projection undoes translation and rotation |
+| Wave | World-space x/z plane, projected through the camera |
+| Particles | Normalized simulation space; horizontal extent follows viewport aspect |
+| Cooling | 1000 × 700 design units mapped from measured DOM ports |
+
+Frame timestamps and diagnostic thresholds use milliseconds. Particle integration and decay time constants use seconds. Serialized scene settings keep their existing names and units.
+
+Layout breakpoints (420/620/820 CSS px), Mesh/Triangle composition breakpoints (640/1000), Wave's camera threshold (720), and initial quality heuristics (820 × 620 plus hardware/pointer signals) serve independent purposes. They do not need identical values. Renderer lifecycle uses `create`, `setSettings`, `setTheme`, `resize`, `getPerformanceStats` and `dispose`; render arguments remain scene-specific.

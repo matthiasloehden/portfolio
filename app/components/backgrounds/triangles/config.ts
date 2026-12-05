@@ -3,13 +3,11 @@ import type { BackgroundQualityPreset, BackgroundTheme } from '@/types/backgroun
 import { getBackgroundThemeColor, getBackgroundThemeRgb } from '../shared/themeColors';
 import type { TrianglePalette } from './types';
 
-export type TriangleQualityPreset = BackgroundQualityPreset;
-
 export const TRIANGLE_QUALITY_PRESETS = [
-  { id: 'high', slowFrameThreshold: 38 },
-  { id: 'medium', slowFrameThreshold: 42 },
-  { id: 'low', slowFrameThreshold: 48 },
-] as const satisfies readonly TriangleQualityPreset[];
+  { id: 'high', slowFrameThresholdMs: 38 },
+  { id: 'medium', slowFrameThresholdMs: 42 },
+  { id: 'low', slowFrameThresholdMs: 48 },
+] as const satisfies readonly BackgroundQualityPreset[];
 
 export const TRIANGLE_CONFIG = {
   rotationRadians: Math.PI / 4,
@@ -22,7 +20,7 @@ export const TRIANGLE_CONFIG = {
     mobile: 640,
     tablet: 1_000,
   },
-  frameBudget: {
+  frameBudgetMs: {
     // One millisecond of tolerance prevents 60 Hz timestamps from being
     // mistaken for an over-budget frame while still capping faster displays.
     active: 1_000 / 60 - 1,
@@ -34,7 +32,7 @@ export const TRIANGLE_CONFIG = {
   maxHighlightPoints: 32,
   trailSpacing: 18,
   minPointerDistance: 8,
-  minPointerInterval: 24,
+  minPointerIntervalMs: 24,
   overscanCells: 2,
   minimumColumns: 6,
   minimumRows: 5,

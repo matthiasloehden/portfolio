@@ -16,6 +16,7 @@ import * as THREE from 'three';
 
 import type {
   BackgroundAnimationSettings,
+  BackgroundQualityPreset,
   BackgroundRendererContract,
   BackgroundTheme,
   ParticleSettings,
@@ -24,7 +25,7 @@ import type {
 import { ThreeBackgroundRenderer } from '../shared/ThreeBackgroundRenderer';
 import type { InteractionState } from './InteractionManager';
 import { ParticleSimulation } from './ParticleSimulation';
-import { getParticleColor, type ParticleQualityPreset } from './config';
+import { getParticleColor } from './config';
 import type { ParticleRendererStats } from './types';
 
 export class ParticleRenderer implements BackgroundRendererContract<ParticleRendererStats> {
@@ -32,13 +33,13 @@ export class ParticleRenderer implements BackgroundRendererContract<ParticleRend
   private scene: THREE.Scene | null = null;
   private camera: THREE.OrthographicCamera | null = null;
   private simulation: ParticleSimulation | null = null;
-  private quality: ParticleQualityPreset;
+  private quality: BackgroundQualityPreset;
   private particleColor = '';
   private cameraAspect = 0;
 
   private constructor(
     private readonly canvas: HTMLCanvasElement,
-    quality: ParticleQualityPreset,
+    quality: BackgroundQualityPreset,
     private settings: ParticleSettings,
   ) {
     this.quality = quality;
@@ -46,7 +47,7 @@ export class ParticleRenderer implements BackgroundRendererContract<ParticleRend
 
   static create(
     canvas: HTMLCanvasElement,
-    quality: ParticleQualityPreset,
+    quality: BackgroundQualityPreset,
     theme: BackgroundTheme,
     settings: ParticleSettings,
   ): ParticleRenderer {
@@ -94,7 +95,7 @@ export class ParticleRenderer implements BackgroundRendererContract<ParticleRend
     this.simulation?.resize(aspect, dpr);
   }
 
-  setQuality(quality: ParticleQualityPreset, theme: BackgroundTheme): void {
+  setQuality(quality: BackgroundQualityPreset, theme: BackgroundTheme): void {
     if (quality.id === this.quality.id) {
       this.setTheme(theme);
       return;
