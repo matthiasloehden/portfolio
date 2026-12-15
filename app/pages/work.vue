@@ -5,6 +5,10 @@ const work = computed(() => portfolio.value.work);
 useSeoMeta({
   title: () => work.value.workMeta.title,
   description: () => work.value.workMeta.description,
+  ogTitle: () => work.value.workMeta.title,
+  ogDescription: () => work.value.workMeta.description,
+  twitterTitle: () => work.value.workMeta.title,
+  twitterDescription: () => work.value.workMeta.description,
 });
 </script>
 

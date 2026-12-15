@@ -13,8 +13,8 @@ import {
 } from '@/domain/themes/updates';
 
 describe('theme configuration', () => {
-  it('uses Arctic blue as the default color scheme', () => {
-    expect(createDefaultThemeSettings().preset).toBe('arctic');
+  it('uses the automatic page-dependent color scheme by default', () => {
+    expect(createDefaultThemeSettings().preset).toBe('auto');
   });
 
   it('sanitizes IDs and accepts only known, normalized color tokens', () => {

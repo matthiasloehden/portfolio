@@ -17,20 +17,30 @@ export const learningCase: WorkCaseStudyContent = {
   id: 'learning-platform',
   number: '01',
   listTitle: 'Learning platform',
-  listCategory: 'Learning platform',
+  listCategory: 'Content & authorization',
   category: 'Enterprise client',
   type: 'Learning & content',
   title: ['Enterprise', ['learning', ' platform']],
   accent: [false, true],
-  summary: 'Learning platform with a custom CMS, role-based access, and multiple content formats.',
+  summary:
+    'Enterprise learning platform with an extensible block-based CMS, interactive learning features and fine-grained access control.',
   paragraphs: [
-    'Our team at TopRed Media was responsible for developing the application and managing its content. Its custom CMS supported events, videos, podcasts, and articles in one system.',
-    'Custom access rights controlled who could reach specific parts of the platform, making permissions a core product capability alongside publishing.',
+    'The platform combined events, videos, podcasts and articles with interactive quizzes, certificates and badges.',
+    'I developed and maintained the platform’s frontend and backend over several years. My work included building custom content blocks for the CMS and implementing permissions that controlled access to individual sections and content items.',
   ],
   facts: [
-    { label: 'Purpose', value: 'Learning and knowledge' },
-    { label: 'Delivery', value: 'Custom CMS and access rights' },
-    { label: 'Formats', value: 'Events, video, podcasts, articles' },
+    {
+      label: 'Content model',
+      value: 'Extensible block-based CMS',
+    },
+    {
+      label: 'Learning',
+      value: 'Quizzes, certificates, badges',
+    },
+    {
+      label: 'Authorization',
+      value: 'Fine-grained access control',
+    },
   ],
 };
 
@@ -38,21 +48,29 @@ export const retailCase: WorkCaseStudyContent = {
   id: 'retail-operations',
   number: '02',
   listTitle: 'Retail operations',
-  listCategory: 'Shop operations',
+  listCategory: 'Business workflows & data integration',
   category: 'Enterprise client',
   type: 'Retail operations',
   title: [['Retail', ' operations'], 'platform'],
   accent: [true, false],
-  summary: 'Operational platform for shop data, tasks, workflows, and Excel-based reporting.',
+  summary: 'Enterprise platform for managing shops, operational tasks and business workflows.',
   paragraphs: [
-    'Our team built a central platform for managing shop data, operational tasks, and workflows.',
-    'Each shop had a structured profile covering location data, floor layouts, opening hours, and processes such as location and postal changes.',
-    'Shop, task, and related platform data could be exported into Excel reports for further analysis. The process also worked in reverse: edited spreadsheets could be uploaded and synchronized back to the database.',
+    'Each shop had a central profile with location data, floor plans and opening hours. The platform also handled administrative workflows such as changes to shop addresses and postal codes.',
+    'From initial development through years of production use, my work covered the entire application. Technical highlights included bidirectional Excel synchronization and photo management for individual tasks, with built-in cropping, rotation, galleries and slideshows.',
   ],
   facts: [
-    { label: 'Purpose', value: 'Shop and task management' },
-    { label: 'Data', value: 'Locations, layouts, hours, tasks' },
-    { label: 'Reporting', value: 'Bidirectional Excel/database sync' },
+    {
+      label: 'Business logic',
+      value: 'Shop management and workflows',
+    },
+    {
+      label: 'Data integration',
+      value: 'Bidirectional Excel synchronization',
+    },
+    {
+      label: 'Media',
+      value: 'Image editing, galleries and slideshows',
+    },
   ],
 };
 
@@ -68,7 +86,7 @@ export const signageCase: WorkCaseStudyContent = {
   summary: 'Python service and Electron UI for remote display control and operational monitoring.',
   paragraphs: [
     'I was responsible for a Python service with an Electron frontend that ran on digital-signage players and controlled connected displays during advertisement playback.',
-    'The service communicated with displays over RS-232, reported player status to the central platform, and could be managed remotely through the Electron interface.',
+    'The service communicated with displays over RS-232, reported player status to the central platform and could be managed remotely through the Electron interface.',
   ],
   facts: [
     { label: 'My responsibility', value: 'Python service and Electron UI' },
@@ -87,11 +105,11 @@ export const clientCase: WorkCaseStudyContent = {
   title: ['Configurable', 'client platform'],
   accent: [true, false],
   summary:
-    'Reusable application packages combined into client-specific platforms for content, communication, and access control.',
+    'Reusable application packages combined into client-specific platforms for content, communication and access control.',
   paragraphs: [
     'Across our projects, recurring functionality was developed as reusable packages instead of being rebuilt for each application.',
     'These packages became the foundation of a configurable platform that TopRed Media could adapt for individual clients.',
-    'Features such as CMS content, live chat, events, teams, roles, and permissions could be combined and configured per client, supporting different use cases from personal training to kindergarten communication.',
+    'Features such as CMS content, live chat, events, teams, roles and permissions could be combined and configured per client, supporting different use cases from personal training to kindergarten communication.',
   ],
   facts: [
     { label: 'Architecture', value: 'Modular application foundation' },
@@ -108,12 +126,21 @@ export const workHero: WorkHeroContent = {
   title: ['Production', 'software.'],
   accent: [false, true],
   introduction: [
-    'At TopRed Media GmbH, I contributed across the full lifecycle of production enterprise applications, from initial development through years of continued development and maintenance.',
+    'At TopRed Media GmbH, I was responsible for developing, maintaining and operating enterprise software across multiple projects. Some of the applications I built from the ground up have now been in production for over six years.',
   ],
   facts: [
-    { label: 'Company', value: 'TopRed Media GmbH' },
-    { label: 'Role', value: 'Apprentice → full-stack developer' },
-    { label: 'Systems', value: 'Four selected projects' },
+    {
+      label: 'Company',
+      value: 'TopRed Media GmbH',
+    },
+    {
+      label: 'Role',
+      value: 'Full-Stack Developer',
+    },
+    {
+      label: 'Systems',
+      value: 'Four production systems',
+    },
   ],
   scrollLabel: 'Explore selected work',
   scrollHref: '#work-list',
@@ -133,18 +160,18 @@ export const workContext: WorkContextContent = {
   title: ['Core', 'technologies', 'across these', 'projects.'],
   accent: [false, true, false, false],
   stack: {
-    languages: ['PHP', 'SQL', 'JavaScript'],
+    languages: ['PHP', 'SQL', 'JavaScript', 'Python'],
     backend: ['Laravel', 'MySQL', 'Redis', 'Meilisearch'],
-    frontend: ['Vue', 'Inertia.js', 'Tailwind CSS'],
+    frontend: ['Vue', 'Inertia.js', 'Tailwind CSS', 'Electron'],
   },
-  highlightsLabel: 'Highlights',
+  highlightsLabel: 'Engineering expertise',
   highlights: [
-    'Backend development, reusable packages, and modular application design',
-    'Automated testing, CI/CD, deployment, and server configuration',
-    'Single-page applications with Laravel, Vue, and Inertia.js',
-    'Caching and evaluating complex user permissions with Redis',
+    'Modular software architecture and reusable Laravel packages',
+    'Full-stack development of enterprise applications',
+    'Complex authorization logic and permission caching with Redis',
     'Search and filtering of large datasets with Meilisearch',
-    'Integrating applications with external services and physical systems',
+    'CI/CD, deployment and production infrastructure management',
+    'Integration of external services and physical hardware',
   ],
 };
 
@@ -216,7 +243,7 @@ export const clientPanel: WorkClientPanelContent = {
 };
 
 export const workMeta = {
-  title: 'Professional Work | Matthias Löhden',
+  title: 'Professional Experience | Matthias Löhden',
   description:
-    'Professional software projects by Matthias Löhden at TopRed Media GmbH, including learning, shop management, digital signage, and communication platforms.',
+    'Six years of software development experience spanning enterprise applications, software architecture, system integration, testing and production infrastructure.',
 };

@@ -1,9 +1,9 @@
-import { DEFAULT_THEME_PRESET_ID, THEME_PRESETS, getThemePreset } from '@/config/themes/definitions';
+import { THEME_PRESETS, getThemePreset } from '@/config/themes/definitions';
 import { THEME_PRESET_IDS, type ThemePresetId, type ThemePresetPreference } from '@/types/theme';
 import { getCanonicalContentPath } from '@/utils/localizedPath';
 import { selectByRandomValue } from '@/utils/randomSelection';
 
-export const DEFAULT_THEME_PRESET_PREFERENCE: ThemePresetPreference = DEFAULT_THEME_PRESET_ID;
+export const DEFAULT_THEME_PRESET_PREFERENCE: ThemePresetPreference = 'auto';
 
 export const AUTOMATIC_THEME_PRESETS: Readonly<Record<string, ThemePresetId>> = {
   '/': 'arctic',

@@ -604,7 +604,7 @@ test('migrates one representative legacy background override into the versioned 
   expect(storedDocument).toMatchObject({
     version: 4,
     themeSettings: {
-      preset: 'arctic',
+      preset: 'auto',
       fonts: { display: 'barlow-condensed', body: 'inter' },
       colorOverrides: { dark: {}, light: {} },
     },

@@ -1,6 +1,7 @@
 import {
   AUTOMATIC_LOCALE,
   DEFAULT_LOCALE,
+  SUPPORTED_LOCALES,
   type LanguagePreference,
   type SupportedLocale,
   isSupportedLocale,
@@ -22,7 +23,7 @@ export function useLanguagePreference() {
   const route = useRoute();
   const switchLocalePath = useSwitchLocalePath();
   const storedAutomaticPreference = useCookie<typeof AUTOMATIC_LOCALE | null>(LANGUAGE_PREFERENCE_COOKIE, {
-    default: () => null,
+    default: () => AUTOMATIC_LOCALE,
     maxAge: COOKIE_MAX_AGE,
     sameSite: 'lax',
   });
@@ -30,7 +31,7 @@ export function useLanguagePreference() {
   // the cookie remains the persistence boundary instead of coordinating instances.
   const automaticPreference = useState<typeof AUTOMATIC_LOCALE | null>(
     'portfolio-automatic-language-preference',
-    () => null,
+    () => AUTOMATIC_LOCALE,
   );
   const clientReady = useState('portfolio-language-preference-ready', () => false);
   const automaticLocale = useState<SupportedLocale>('portfolio-automatic-locale', () => DEFAULT_LOCALE);
@@ -42,7 +43,9 @@ export function useLanguagePreference() {
 
     return isSupportedLocale(locale.value) ? locale.value : DEFAULT_LOCALE;
   });
-  const hasLanguagePreferenceChanges = computed(() => selectedPreference.value !== DEFAULT_LOCALE);
+  const hasLanguagePreferenceChanges = computed(
+    () => clientReady.value && selectedPreference.value !== AUTOMATIC_LOCALE,
+  );
 
   function detectBrowserLocale(): SupportedLocale {
     if (!import.meta.client) return DEFAULT_LOCALE;
@@ -63,6 +66,16 @@ export function useLanguagePreference() {
     await switchToLocale(automaticLocale.value, replace);
   }
 
+  function isDefaultLocaleRoute(): boolean {
+    const basePath = useRuntimeConfig().app.baseURL.replace(/\/$/, '');
+    let path = window.location.pathname;
+
+    if (basePath && path.startsWith(`${basePath}/`)) path = path.slice(basePath.length);
+
+    const firstSegment = path.split('/').filter(Boolean)[0];
+    return !SUPPORTED_LOCALES.includes(firstSegment as SupportedLocale);
+  }
+
   function persistAutomaticPreference(preference: typeof AUTOMATIC_LOCALE | null): void {
     automaticPreference.value = preference;
     storedAutomaticPreference.value = preference;
@@ -80,9 +93,8 @@ export function useLanguagePreference() {
   }
 
   async function restoreDefaultLanguagePreference(): Promise<void> {
-    persistAutomaticPreference(null);
-    automaticLocale.value = DEFAULT_LOCALE;
-    await switchToLocale(DEFAULT_LOCALE);
+    persistAutomaticPreference(AUTOMATIC_LOCALE);
+    await applyAutomaticLocale();
   }
 
   function onBrowserLanguageChange(): void {
@@ -94,7 +106,9 @@ export function useLanguagePreference() {
 
     automaticPreference.value = storedAutomaticPreference.value;
     clientReady.value = true;
-    if (automaticPreference.value === AUTOMATIC_LOCALE) void applyAutomaticLocale(true);
+    if (automaticPreference.value === AUTOMATIC_LOCALE && isDefaultLocaleRoute()) {
+      void applyAutomaticLocale(true);
+    }
     window.addEventListener('languagechange', onBrowserLanguageChange);
     clientDisposers.set(app, () => window.removeEventListener('languagechange', onBrowserLanguageChange));
   }

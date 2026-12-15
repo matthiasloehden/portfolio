@@ -34,10 +34,15 @@ test.describe('Localization', () => {
 
     let dialog = await openDisplaySettings(page);
     const language = dialog.getByRole('combobox', { name: 'Language', exact: true });
-    await expect(language).toContainText('English');
-    await expect(language.getByLabel('Recommended original version')).toBeVisible();
+    await expect(language).toContainText('Auto');
     await language.click();
     await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(7);
+    await expect(
+      page
+        .getByRole('listbox')
+        .getByRole('option', { name: /^English/ })
+        .getByLabel('Recommended original version'),
+    ).toBeVisible();
     await expect(
       page
         .getByRole('listbox')
@@ -79,7 +84,7 @@ test.describe('Localization', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
   });
 
-  test('uses browser language negotiation only after automatic mode is selected', async ({ page }) => {
+  test('uses browser language negotiation by default and keeps automatic mode selected', async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'language', { get: () => 'es-MX' });
       Object.defineProperty(navigator, 'languages', { get: () => ['es-MX', 'en-US'] });
@@ -87,14 +92,15 @@ test.describe('Localization', () => {
 
     await page.goto(appPath('/work'));
     await waitForApp(page);
-    await expect(page).toHaveURL((url) => url.pathname === appPath('/work'));
-
-    let dialog = await openDisplaySettings(page);
-    await dialog.getByRole('combobox', { name: 'Language', exact: true }).click();
-    await page.getByRole('listbox').getByRole('option', { name: 'Auto', exact: true }).click();
-
     await expect(page).toHaveURL((url) => url.pathname === appPath('/es/work'));
     await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES');
+
+    let dialog = await openDisplaySettings(page, {
+      open: 'Abrir configuración de pantalla',
+      dialog: 'Configuración de pantalla',
+      close: 'Cerrar configuración de pantalla',
+    });
+    await expect(dialog.getByRole('combobox', { name: 'Idioma', exact: true })).toContainText('Auto');
 
     await page.reload();
     await waitForApp(page);
@@ -108,10 +114,10 @@ test.describe('Localization', () => {
     await expect(dialog.getByRole('combobox', { name: 'Idioma', exact: true })).toContainText('Auto');
     await dialog.getByRole('button', { name: 'Restaurar la configuración predeterminada' }).click();
 
-    await expect(page).toHaveURL((url) => url.pathname === appPath('/work'));
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
+    await expect(page).toHaveURL((url) => url.pathname === appPath('/es/work'));
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES');
     await page.reload();
     await waitForApp(page);
-    await expect(page).toHaveURL((url) => url.pathname === appPath('/work'));
+    await expect(page).toHaveURL((url) => url.pathname === appPath('/es/work'));
   });
 });

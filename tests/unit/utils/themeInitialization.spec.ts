@@ -68,7 +68,7 @@ it.each([1, 2, 3, 4, 99])('matches runtime acceptance and resolution for version
 });
 
 it('rejects a partial current document before applying its theme', () => {
-  expect(executeBootstrap({ version: 4, themeSettings: { preset: 'crimson' } }).dataset.themePreset).toBe('arctic');
+  expect(executeBootstrap({ version: 4, themeSettings: { preset: 'crimson' } }).dataset.themePreset).toBe('crimson');
 });
 
 it.each(['auto', 'random'] as const)('matches %s resolution and selected fonts with a stable seed', (preference) => {

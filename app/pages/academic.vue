@@ -5,6 +5,10 @@ const academic = computed(() => portfolio.value.academic);
 useSeoMeta({
   title: () => academic.value.academicMeta.title,
   description: () => academic.value.academicMeta.description,
+  ogTitle: () => academic.value.academicMeta.title,
+  ogDescription: () => academic.value.academicMeta.description,
+  twitterTitle: () => academic.value.academicMeta.title,
+  twitterDescription: () => academic.value.academicMeta.description,
 });
 </script>
 

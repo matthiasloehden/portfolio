@@ -7,6 +7,10 @@ const personal = computed(() => portfolio.value.personal);
 useSeoMeta({
   title: () => personal.value.personalMeta.title,
   description: () => personal.value.personalMeta.description,
+  ogTitle: () => personal.value.personalMeta.title,
+  ogDescription: () => personal.value.personalMeta.description,
+  twitterTitle: () => personal.value.personalMeta.title,
+  twitterDescription: () => personal.value.personalMeta.description,
 });
 </script>
 
