@@ -3,12 +3,12 @@ import { site } from '@/data/site';
 import type { HomeAboutContent, HomeCapabilitiesContent, HomeHeroContent } from '@/types/content';
 
 export const homeHero = {
-  kicker: 'Softwareentwickler · Informatikstudent · Deutschland',
-  title: ['Ich entwickle', 'Anwendungen.'],
+  kicker: 'Matthias Löhden · Deutschland',
+  title: ['Senior Software', 'Engineer.'],
   accent: [false, true],
   introduction: [
-    'Ich bin Matthias, ausgebildeter Fachinformatiker für Anwendungsentwicklung mit drei Jahren Berufserfahrung und studiere derzeit Informatik an der IU.',
-    'Meine Erfahrung reicht von produktiven Anwendungen über Backend- und Frontend-Entwicklung bis zu Datenbanken, Integrationen, Systemwartung und DevOps.',
+    'Ich bin Matthias, Softwareentwickler mit Erfahrung in der Entwicklung von Unternehmenssoftware, Systemintegration und DevOps.',
+    'Ich entwickle Webanwendungen, Desktopsoftware und Hardwareanbindungen – vom ersten Entwurf bis zum langfristigen Betrieb.',
   ],
   actions: [
     { label: 'Kontakt aufnehmen', href: `mailto:${site.email}` },
@@ -17,15 +17,15 @@ export const homeHero = {
   profile: {
     filename: 'profil.ts',
     name: 'Matthias',
-    role: 'Softwareentwickler',
-    focus: ['Anwendungen', 'Systeme', 'Performance', 'Wartbarkeit'],
+    role: 'Senior Software Engineer',
+    focus: ['Softwarearchitektur', 'Systemintegration', 'Softwarequalität'],
     status: 'Systeme betriebsbereit',
     location: 'DE / MEZ',
   },
   highlights: [
-    { number: '01', title: 'Seit 2019', description: 'Professionelle Softwareentwicklung' },
-    { number: '02', title: 'B.Sc. Informatik', description: 'Derzeitiges Studium an der IU' },
-    { number: '03', title: 'Von der Idee bis zur Wartung', description: 'Konzeption, Umsetzung, Weiterentwicklung' },
+    { number: '01', title: '6 Jahre', description: 'Professionelle Softwareentwicklung' },
+    { number: '02', title: 'Gesamter Softwarelebenszyklus', description: 'Von den Anforderungen bis zum Betrieb' },
+    { number: '03', title: 'B.Sc. Informatik', description: 'Derzeit im Studium an der IU' },
   ],
 } satisfies HomeHeroContent;
 
@@ -35,10 +35,11 @@ export const homeAbout = {
   title: [['Praktische ', 'Erfahrung,'], 'gestützt durch', ['starke ', 'Grundlagen.']],
   accent: [false, false, false],
   paragraphs: [
-    'Von 2019 bis 2022 absolvierte ich bei TopRed Media meine Ausbildung zum Fachinformatiker für Anwendungsentwicklung und arbeitete dort anschließend bis 2025 als Full-Stack-Entwickler. Seit 2022 verbinde ich diese praktische Erfahrung mit meinem Informatikstudium an der IU, unter anderem in den Bereichen verteilte Systeme, IT-Sicherheit und Softwaredesign.',
-    'Ich möchte verstehen, wie Systeme funktionieren und warum sie so aufgebaut sind. Dabei geht es mir darum, das eigentliche Problem zu erfassen, technische Entscheidungen bewusst zu treffen und zuverlässige, wartbare sowie zweckmäßige Lösungen zu entwickeln.',
+    'Ich war sechs Jahre bei TopRed Media tätig. Dort schloss ich 2022 meine Ausbildung zum Fachinformatiker für Anwendungsentwicklung ab und arbeitete anschließend bis 2025 als Full-Stack-Entwickler.',
+    'Meine Aufgaben umfassten den gesamten Softwareentwicklungsprozess: von der Anforderungsanalyse und technischen Konzeption über Implementierung und Tests bis zum produktiven Betrieb.',
+    'Seit 2022 studiere ich Informatik an der IU mit dem Ziel Bachelor of Science.',
   ],
-  principles: ['Anwendungen', 'Systeme', 'Performance', 'Wartbarkeit'],
+  principles: ['Modularität', 'Zuverlässigkeit', 'Testbarkeit', 'Wartbarkeit'],
 } satisfies HomeAboutContent;
 
 export const homeCapabilities = {
@@ -109,7 +110,7 @@ export const homeCapabilities = {
 } satisfies HomeCapabilitiesContent;
 
 export const homeMeta = {
-  title: 'Matthias Löhden | Softwareentwickler',
+  title: 'Matthias Löhden | Senior Software Engineer',
   description:
-    'Portfolio von Matthias Löhden, einem Softwareentwickler für schnelle, zuverlässige und wartbare Anwendungen und Systeme.',
+    'Senior Software Engineer mit Erfahrung in Unternehmensanwendungen, Softwarearchitektur, Systemintegration, DevOps und produktivem Betrieb.',
 };

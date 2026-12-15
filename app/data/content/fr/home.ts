@@ -3,12 +3,12 @@ import { site } from '@/data/site';
 import type { HomeAboutContent, HomeCapabilitiesContent, HomeHeroContent } from '@/types/content';
 
 export const homeHero = {
-  kicker: 'Ingénieur logiciel · Étudiant en informatique · Allemagne',
-  title: ['Je développe', 'des applications.'],
+  kicker: 'Matthias Löhden · Allemagne',
+  title: ['Ingénieur logiciel', 'senior.'],
   accent: [false, true],
   introduction: [
-    "Je m'appelle Matthias, un développeur d'applications formé avec trois ans d'expérience professionnelle, étudiant actuellement l'informatique à IU.",
-    'Mon expérience couvre les applications de production, le développement backend et frontend, les bases de données, les intégrations, la maintenance du système et DevOps.',
+    'Je m’appelle Matthias. Je suis ingénieur logiciel, avec une expérience en développement de logiciels d’entreprise, en intégration de systèmes et en DevOps.',
+    'Mon travail couvre les applications web, les logiciels de bureau et l’intégration matérielle, de la conception initiale à l’exploitation sur le long terme.',
   ],
   actions: [
     { label: 'Démarrer une conversation', href: `mailto:${site.email}` },
@@ -17,15 +17,15 @@ export const homeHero = {
   profile: {
     filename: 'profile.ts',
     name: 'Matthias',
-    role: 'ingénieur logiciel',
-    focus: ['applications', 'systèmes', 'performance', 'maintenabilité'],
+    role: 'ingénieur logiciel senior',
+    focus: ['architecture logicielle', 'intégration de systèmes', 'qualité logicielle'],
     status: 'Systèmes opérationnels',
     location: 'DE / CET',
   },
   highlights: [
-    { number: '01', title: 'Depuis 2019', description: 'Développement de logiciels professionnels' },
-    { number: '02', title: 'B.Sc. Informatique', description: "Étudiant actuellement à l'IU" },
-    { number: '03', title: 'De la conception à la maintenance', description: 'Conception, livraison, évolution' },
+    { number: '01', title: '6 ans', description: 'Développement logiciel professionnel' },
+    { number: '02', title: 'Cycle de vie logiciel complet', description: 'Des besoins à l’exploitation' },
+    { number: '03', title: 'B.Sc. en informatique', description: 'Études en cours à l’IU' },
   ],
 } satisfies HomeHeroContent;
 
@@ -35,10 +35,11 @@ export const homeAbout = {
   title: [['Une expérience ', 'concrète,'], 'appuyée par', ['de solides ', 'fondamentaux.']],
   accent: [false, false, false],
   paragraphs: [
-    "J'ai effectué mon apprentissage en développement d'applications chez TopRed Media de 2019 à 2022 et y ai continué en tant que développeur full-stack jusqu'en 2025. Depuis 2022, j'ai associé cette expérience pratique à des études d'informatique à IU, avec des cours sur les systèmes distribués, la sécurité et la conception de logiciels.",
-    "J'aime comprendre comment fonctionnent les systèmes et pourquoi ils sont construits tels qu'ils sont. Je veux comprendre le problème réel, prendre des décisions techniques délibérées et créer des solutions fiables, maintenables et adaptées à l'objectif.",
+    'J’ai passé six ans chez TopRed Media. J’y ai terminé mon apprentissage en développement d’applications en 2022, puis travaillé comme développeur full-stack jusqu’en 2025.',
+    'Mes responsabilités couvraient tout le cycle de développement logiciel, de l’analyse des besoins et de la conception technique à l’implémentation, aux tests et à l’exploitation en production.',
+    'Depuis 2022, je prépare un Bachelor of Science en informatique à l’IU.',
   ],
-  principles: ['Applications', 'Systèmes', 'Performance', 'Maintenabilité'],
+  principles: ['Modularité', 'Fiabilité', 'Testabilité', 'Maintenabilité'],
 } satisfies HomeAboutContent;
 
 export const homeCapabilities = {
@@ -109,7 +110,7 @@ export const homeCapabilities = {
 } satisfies HomeCapabilitiesContent;
 
 export const homeMeta = {
-  title: 'Matthias Löhden | Ingénieur logiciel',
+  title: 'Matthias Löhden | Ingénieur logiciel senior',
   description:
-    'Portfolio de Matthias Löhden, un ingénieur logiciel qui crée des applications et des systèmes rapides, fiables et maintenables.',
+    'Ingénieur logiciel senior avec une expérience en applications d’entreprise, architecture logicielle, intégration de systèmes, DevOps et exploitation en production.',
 };

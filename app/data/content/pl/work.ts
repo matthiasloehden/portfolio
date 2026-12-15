@@ -17,21 +17,21 @@ export const learningCase: WorkCaseStudyContent = {
   id: 'learning-platform',
   number: '01',
   listTitle: 'Platforma edukacyjna',
-  listCategory: 'Platforma edukacyjna',
+  listCategory: 'Treści i uprawnienia',
   category: 'Klient korporacyjny',
   type: 'Nauka i treść',
   title: ['Przedsiębiorstwo', ['nauka', ' platforma']],
   accent: [false, true],
   summary:
-    'Platforma edukacyjna z niestandardowym systemem CMS, dostępem opartym na rolach i wieloma formatami treści.',
+    'Platforma szkoleniowa dla przedsiębiorstw z rozszerzalnym systemem CMS opartym na blokach, interaktywnymi funkcjami edukacyjnymi i szczegółową kontrolą dostępu.',
   paragraphs: [
-    'Za rozwój aplikacji i zarządzanie jej zawartością odpowiadał nasz zespół w TopRed Media. Niestandardowy CMS obsługuje wydarzenia, filmy, podcasty i artykuły w jednym systemie.',
-    'Niestandardowe prawa dostępu pozwalają kontrolować, kto może uzyskać dostęp do określonych części platformy, dzięki czemu uprawnienia stają się podstawową funkcją produktu obok publikowania.',
+    'Platforma łączyła wydarzenia, filmy, podcasty i artykuły z interaktywnymi quizami, certyfikatami i odznakami.',
+    'Przez kilka lat rozwijałem i utrzymywałem frontend oraz backend platformy. Tworzyłem własne bloki treści dla systemu CMS i wdrażałem uprawnienia regulujące dostęp do poszczególnych sekcji i treści.',
   ],
   facts: [
-    { label: 'Zamiar', value: 'Nauka i wiedza' },
-    { label: 'Dostawa', value: 'Niestandardowy CMS i prawa dostępu' },
-    { label: 'Formaty', value: 'Wydarzenia, wideo, podcasty, artykuły' },
+    { label: 'Model treści', value: 'Rozszerzalny CMS oparty na blokach' },
+    { label: 'Nauka', value: 'Quizy, certyfikaty, odznaki' },
+    { label: 'Uprawnienia', value: 'Szczegółowa kontrola dostępu' },
   ],
 };
 
@@ -39,21 +39,20 @@ export const retailCase: WorkCaseStudyContent = {
   id: 'retail-operations',
   number: '02',
   listTitle: 'Działalność detaliczna',
-  listCategory: 'Działalność sklepu',
+  listCategory: 'Procesy biznesowe i integracja danych',
   category: 'Klient korporacyjny',
   type: 'Działalność detaliczna',
   title: [['Sprzedaż detaliczna', ' operacje'], 'platforma'],
   accent: [true, false],
-  summary: 'Platforma operacyjna dla danych sklepu, zadań, przepływów pracy i raportowania w oparciu o Excel.',
+  summary: 'Platforma biznesowa do zarządzania sklepami, zadaniami operacyjnymi i procesami biznesowymi.',
   paragraphs: [
-    'Nasz zespół stworzył centralną platformę do zarządzania danymi sklepów, zadaniami operacyjnymi i przepływami pracy.',
-    'Każdy sklep miał ustrukturyzowany profil obejmujący dane lokalizacyjne, plany pięter, godziny otwarcia oraz procesy takie jak zmiany lokalizacji i kodu pocztowego.',
-    'Dane sklepów, zadań i inne dane platformy można było eksportować do raportów Excel w celu dalszej analizy. Proces działał również w drugą stronę: edytowane arkusze kalkulacyjne można było przesyłać i synchronizować z bazą danych.',
+    'Każdy sklep miał centralny profil z danymi lokalizacyjnymi, planami pomieszczeń i godzinami otwarcia. Platforma obsługiwała również procesy administracyjne, takie jak zmiany adresów sklepów i kodów pocztowych.',
+    'Od początkowej fazy rozwoju po lata użytkowania w środowisku produkcyjnym pracowałem nad całą aplikacją. Do najważniejszych funkcji technicznych należały dwukierunkowa synchronizacja z Excelem oraz zarządzanie zdjęciami dla poszczególnych zadań, z wbudowanym kadrowaniem, obracaniem, galeriami i pokazami slajdów.',
   ],
   facts: [
-    { label: 'Zamiar', value: 'Zarządzanie sklepem i zadaniami' },
-    { label: 'Dane', value: 'Lokalizacje, układy, godziny, zadania' },
-    { label: 'Raportowanie', value: 'Dwukierunkowa synchronizacja programu Excel/bazy danych' },
+    { label: 'Logika biznesowa', value: 'Zarządzanie sklepami i procesami' },
+    { label: 'Integracja danych', value: 'Dwukierunkowa synchronizacja z Excelem' },
+    { label: 'Multimedia', value: 'Edycja zdjęć, galerie i pokazy slajdów' },
   ],
 };
 
@@ -110,12 +109,12 @@ export const workHero: WorkHeroContent = {
   title: ['Produkcja', 'oprogramowanie.'],
   accent: [false, true],
   introduction: [
-    'W TopRed Media GmbH uczestniczyłem w całym cyklu życia produkcyjnych aplikacji biznesowych, od początkowego wdrożenia przez lata dalszego rozwoju i utrzymania.',
+    'W TopRed Media GmbH odpowiadałem za rozwój, utrzymanie i eksploatację oprogramowania dla przedsiębiorstw w wielu projektach. Niektóre aplikacje, które stworzyłem od podstaw, działają już w środowisku produkcyjnym od ponad sześciu lat.',
   ],
   facts: [
     { label: 'Firma', value: 'TopRed Media GmbH' },
-    { label: 'Rola', value: 'Praktykant → Programista full-stack' },
-    { label: 'Systemy', value: 'Cztery wybrane projekty' },
+    { label: 'Rola', value: 'Programista full-stack' },
+    { label: 'Systemy', value: 'Cztery systemy produkcyjne' },
   ],
   scrollLabel: 'Zapoznaj się z wybraną pracą',
   scrollHref: '#work-list',
@@ -139,14 +138,14 @@ export const workContext: WorkContextContent = {
     backend: ['Laravel', 'MySQL', 'Redis', 'Meilisearch'],
     frontend: ['Vue', 'Inertia.js', 'Tailwind CSS'],
   },
-  highlightsLabel: 'Przegląd najważniejszych wydarzeń',
+  highlightsLabel: 'Kompetencje techniczne',
   highlights: [
-    'Rozwój backendu, pakiety wielokrotnego użytku i modułowe projektowanie aplikacji',
-    'Testy automatyczne, CI/CD, wdrażanie i konfiguracja serwerów',
-    'Aplikacje jednostronicowe z Laravel, Vue i Inertia.js',
-    'Buforowanie i ocena złożonych uprawnień użytkowników za pomocą Redis',
+    'Modułowa architektura oprogramowania i pakiety Laravel wielokrotnego użytku',
+    'Tworzenie aplikacji biznesowych w modelu full-stack',
+    'Złożona logika autoryzacji i buforowanie uprawnień w Redis',
     'Wyszukiwanie i filtrowanie dużych zbiorów danych za pomocą Meilisearch',
-    'Integracja aplikacji z usługami zewnętrznymi i systemami fizycznymi',
+    'CI/CD, wdrażanie i zarządzanie infrastrukturą produkcyjną',
+    'Integracja usług zewnętrznych i sprzętu fizycznego',
   ],
 };
 
@@ -218,7 +217,7 @@ export const clientPanel: WorkClientPanelContent = {
 };
 
 export const workMeta = {
-  title: 'Praca zawodowa | Matthias Löhden',
+  title: 'Doświadczenie zawodowe | Matthias Löhden',
   description:
-    'Profesjonalne projekty oprogramowania autorstwa Matthiasa Löhdena w TopRed Media GmbH, obejmujące naukę, zarządzanie sklepem, Digital Signage i platformy komunikacyjne.',
+    'Sześć lat doświadczenia w tworzeniu oprogramowania: aplikacje biznesowe, architektura oprogramowania, integracja systemów, testy i infrastruktura produkcyjna.',
 };

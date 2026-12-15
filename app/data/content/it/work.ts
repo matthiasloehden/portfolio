@@ -17,20 +17,21 @@ export const learningCase: WorkCaseStudyContent = {
   id: 'learning-platform',
   number: '01',
   listTitle: 'Piattaforma di apprendimento',
-  listCategory: 'Piattaforma di apprendimento',
+  listCategory: 'Contenuti e autorizzazioni',
   category: 'Cliente aziendale',
   type: 'Apprendimento e contenuti',
   title: ['Piattaforma', ['di formazione ', 'aziendale']],
   accent: [false, true],
-  summary: 'Piattaforma di apprendimento con CMS personalizzato, accesso basato sui ruoli e più formati di contenuto.',
+  summary:
+    'Piattaforma di formazione aziendale con un CMS estensibile basato su blocchi, funzionalità di apprendimento interattive e un controllo granulare degli accessi.',
   paragraphs: [
-    "Il nostro team di TopRed Media era responsabile dello sviluppo dell'applicazione e della gestione dei suoi contenuti. Il suo CMS personalizzato supportava eventi, video, podcast e articoli in un unico sistema.",
-    'I diritti di accesso personalizzati controllavano chi poteva raggiungere parti specifiche della piattaforma, rendendo le autorizzazioni una funzionalità fondamentale del prodotto insieme alla pubblicazione.',
+    'La piattaforma combinava eventi, video, podcast e articoli con quiz interattivi, certificati e badge.',
+    'Ho sviluppato e mantenuto il frontend e il backend della piattaforma per diversi anni. Il mio lavoro comprendeva la creazione di blocchi di contenuto personalizzati per il CMS e l’implementazione di autorizzazioni per regolare l’accesso a singole sezioni e contenuti.',
   ],
   facts: [
-    { label: 'Scopo', value: 'Apprendimento e conoscenza' },
-    { label: 'Consegna', value: 'CMS personalizzato e diritti di accesso' },
-    { label: 'Formati', value: 'Eventi, video, podcast, articoli' },
+    { label: 'Modello dei contenuti', value: 'CMS estensibile basato su blocchi' },
+    { label: 'Apprendimento', value: 'Quiz, certificati, badge' },
+    { label: 'Autorizzazioni', value: 'Controllo granulare degli accessi' },
   ],
 };
 
@@ -38,21 +39,20 @@ export const retailCase: WorkCaseStudyContent = {
   id: 'retail-operations',
   number: '02',
   listTitle: 'Operazioni al dettaglio',
-  listCategory: 'Operazioni di negozio',
+  listCategory: 'Processi aziendali e integrazione dei dati',
   category: 'Cliente aziendale',
   type: 'Operazioni al dettaglio',
   title: ['Piattaforma', ['operativa ', 'per il retail']],
   accent: [false, true],
-  summary: 'Piattaforma operativa per dati del negozio, attività, flussi di lavoro e reporting basato su Excel.',
+  summary: 'Piattaforma aziendale per la gestione di negozi, attività operative e processi aziendali.',
   paragraphs: [
-    'Il nostro team ha sviluppato una piattaforma centrale per gestire i dati dei negozi, le attività operative e i flussi di lavoro.',
-    'Ogni negozio aveva un profilo strutturato con dati sulla posizione, planimetrie, orari di apertura e procedure come le modifiche di sede e codice postale.',
-    'I dati dei negozi, delle attività e della piattaforma potevano essere esportati in report Excel per ulteriori analisi. Il processo funzionava anche al contrario: i fogli di calcolo modificati potevano essere caricati e sincronizzati nuovamente con il database.',
+    'Ogni negozio aveva una scheda centrale con dati sulla posizione, planimetrie e orari di apertura. La piattaforma gestiva anche procedure amministrative, come le modifiche agli indirizzi e ai codici postali dei negozi.',
+    'Dallo sviluppo iniziale a diversi anni di utilizzo in produzione, ho lavorato sull’intera applicazione. Tra le funzionalità tecniche principali figuravano la sincronizzazione bidirezionale con Excel e la gestione delle foto per singola attività, con ritaglio, rotazione, gallerie e presentazioni integrati.',
   ],
   facts: [
-    { label: 'Scopo', value: 'Gestione del negozio e delle attività' },
-    { label: 'Dati', value: 'Sedi, layout, orari, compiti' },
-    { label: 'Segnalazione', value: 'Sincronizzazione bidirezionale di Excel/database' },
+    { label: 'Logica di business', value: 'Gestione dei negozi e dei processi' },
+    { label: 'Integrazione dei dati', value: 'Sincronizzazione bidirezionale con Excel' },
+    { label: 'Media', value: 'Modifica delle immagini, gallerie e presentazioni' },
   ],
 };
 
@@ -109,12 +109,12 @@ export const workHero: WorkHeroContent = {
   title: ['Software', 'in produzione.'],
   accent: [false, true],
   introduction: [
-    "Presso TopRed Media GmbH, ho contribuito all'intero ciclo di vita di applicazioni aziendali in produzione, dallo sviluppo iniziale attraverso anni di sviluppo continuo e manutenzione.",
+    'Presso TopRed Media GmbH ero responsabile dello sviluppo, della manutenzione e della gestione operativa di software aziendale in diversi progetti. Alcune delle applicazioni che ho sviluppato da zero sono ormai in produzione da oltre sei anni.',
   ],
   facts: [
     { label: 'Azienda', value: 'TopRed Media GmbH' },
-    { label: 'Ruolo', value: 'Apprendista → Sviluppatore full-stack' },
-    { label: 'Sistemi', value: 'Quattro progetti selezionati' },
+    { label: 'Ruolo', value: 'Sviluppatore full-stack' },
+    { label: 'Sistemi', value: 'Quattro sistemi in produzione' },
   ],
   scrollLabel: 'Esplora il lavoro selezionato',
   scrollHref: '#work-list',
@@ -138,14 +138,14 @@ export const workContext: WorkContextContent = {
     backend: ['Laravel', 'MySQL', 'Redis', 'Meilisearch'],
     frontend: ['Vue', 'Inertia.js', 'Tailwind CSS'],
   },
-  highlightsLabel: 'Punti salienti',
+  highlightsLabel: 'Competenze tecniche',
   highlights: [
-    'Sviluppo backend, pacchetti riutilizzabili e progettazione modulare delle applicazioni',
-    'Test automatizzati, CI/CD, deployment e configurazione dei server',
-    'Applicazioni a pagina singola con Laravel, Vue e Inertia.js',
-    'Memorizzazione nella cache e valutazione di autorizzazioni utente complesse con Redis',
-    'Ricerca e filtraggio di set di dati di grandi dimensioni con Meilisearch',
-    'Integrazione di applicazioni con servizi esterni e sistemi fisici',
+    'Architettura software modulare e pacchetti Laravel riutilizzabili',
+    'Sviluppo full-stack di applicazioni aziendali',
+    'Logica di autorizzazione complessa e caching dei permessi con Redis',
+    'Ricerca e filtraggio di grandi insiemi di dati con Meilisearch',
+    'CI/CD, deployment e gestione dell’infrastruttura di produzione',
+    'Integrazione di servizi esterni e hardware fisico',
   ],
 };
 
@@ -217,7 +217,7 @@ export const clientPanel: WorkClientPanelContent = {
 };
 
 export const workMeta = {
-  title: 'Lavoro professionale | Matthias Löhden',
+  title: 'Esperienza professionale | Matthias Löhden',
   description:
-    'Progetti software professionali di Matthias Löhden presso TopRed Media GmbH, tra cui apprendimento, gestione del negozio, segnaletica digitale e piattaforme di comunicazione.',
+    'Sei anni di esperienza nello sviluppo software: applicazioni aziendali, architettura software, integrazione di sistemi, test e infrastruttura di produzione.',
 };

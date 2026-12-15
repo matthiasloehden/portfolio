@@ -17,21 +17,21 @@ export const learningCase: WorkCaseStudyContent = {
   id: 'learning-platform',
   number: '01',
   listTitle: 'Plataforma de aprendizaje',
-  listCategory: 'Plataforma de aprendizaje',
+  listCategory: 'Contenidos y permisos',
   category: 'Cliente empresarial',
   type: 'Aprendizaje y contenido',
   title: ['Empresa', ['aprendiendo', ' plataforma']],
   accent: [false, true],
   summary:
-    'Plataforma de aprendizaje con un CMS personalizado, acceso basado en roles y múltiples formatos de contenido.',
+    'Plataforma de formación empresarial con un CMS extensible basado en bloques, funciones de aprendizaje interactivas y un control de acceso granular.',
   paragraphs: [
-    'Nuestro equipo en TopRed Media fue responsable de desarrollar la aplicación y administrar su contenido. Su CMS personalizado admitía eventos, vídeos, podcasts y artículos en un solo sistema.',
-    'Los derechos de acceso personalizados controlaban quién podía acceder a partes específicas de la plataforma, lo que convertía los permisos en una capacidad central del producto junto con la publicación.',
+    'La plataforma combinaba eventos, vídeos, pódcast y artículos con cuestionarios interactivos, certificados e insignias.',
+    'Desarrollé y mantuve el frontend y el backend de la plataforma durante varios años. Mi trabajo incluía crear bloques de contenido personalizados para el CMS e implementar permisos que regulaban el acceso a secciones y contenidos individuales.',
   ],
   facts: [
-    { label: 'Objetivo', value: 'Aprendizaje y conocimiento' },
-    { label: 'Entrega', value: 'CMS personalizado y derechos de acceso' },
-    { label: 'Formatos', value: 'Eventos, vídeos, podcasts, artículos.' },
+    { label: 'Modelo de contenido', value: 'CMS extensible basado en bloques' },
+    { label: 'Aprendizaje', value: 'Cuestionarios, certificados e insignias' },
+    { label: 'Permisos', value: 'Control de acceso granular' },
   ],
 };
 
@@ -39,21 +39,20 @@ export const retailCase: WorkCaseStudyContent = {
   id: 'retail-operations',
   number: '02',
   listTitle: 'Operaciones minoristas',
-  listCategory: 'Operaciones de tienda',
+  listCategory: 'Procesos de negocio e integración de datos',
   category: 'Cliente empresarial',
   type: 'Operaciones minoristas',
   title: [['Minorista', ' operaciones'], 'plataforma'],
   accent: [true, false],
-  summary: 'Plataforma operativa para datos de tienda, tareas, flujos de trabajo e informes basados ​​en Excel.',
+  summary: 'Plataforma empresarial para gestionar tiendas, tareas operativas y procesos de negocio.',
   paragraphs: [
-    'Nuestro equipo desarrolló una plataforma central para gestionar datos de las tiendas, tareas operativas y flujos de trabajo.',
-    'Cada tienda tenía un perfil estructurado con datos de ubicación, planos, horarios de apertura y procesos como cambios de ubicación y código postal.',
-    'Los datos de las tiendas, las tareas y otros datos de la plataforma podían exportarse a informes de Excel para su posterior análisis. El proceso también funcionaba a la inversa: las hojas de cálculo editadas podían cargarse y sincronizarse de nuevo con la base de datos.',
+    'Cada tienda tenía una ficha central con datos de ubicación, planos y horarios de apertura. La plataforma también gestionaba procesos administrativos, como los cambios de dirección y código postal de las tiendas.',
+    'Desde el desarrollo inicial hasta años de uso en producción, trabajé en toda la aplicación. Entre las funciones técnicas más destacadas estaban la sincronización bidireccional con Excel y la gestión de fotos por tarea, con recorte, rotación, galerías y presentaciones de imágenes integrados.',
   ],
   facts: [
-    { label: 'Objetivo', value: 'Gestión de tiendas y tareas.' },
-    { label: 'Datos', value: 'Ubicaciones, diseños, horarios, tareas.' },
-    { label: 'Informes', value: 'Sincronización bidireccional de Excel/base de datos' },
+    { label: 'Lógica de negocio', value: 'Gestión de tiendas y procesos' },
+    { label: 'Integración de datos', value: 'Sincronización bidireccional con Excel' },
+    { label: 'Multimedia', value: 'Edición de imágenes, galerías y presentaciones' },
   ],
 };
 
@@ -109,12 +108,12 @@ export const workHero: WorkHeroContent = {
   title: ['Producción', 'software.'],
   accent: [false, true],
   introduction: [
-    'En TopRed Media GmbH, contribuí a lo largo de todo el ciclo de vida de aplicaciones empresariales en producción, desde su desarrollo inicial hasta años de desarrollo continuo y mantenimiento.',
+    'En TopRed Media GmbH fui responsable del desarrollo, el mantenimiento y la operación de software empresarial en varios proyectos. Algunas de las aplicaciones que desarrollé desde cero llevan ya más de seis años en producción.',
   ],
   facts: [
-    { label: 'Compañía', value: 'TopRed Media GmbH' },
-    { label: 'Role', value: 'Aprendiz → Desarrollador full-stack' },
-    { label: 'Sistemas', value: 'Cuatro proyectos seleccionados' },
+    { label: 'Empresa', value: 'TopRed Media GmbH' },
+    { label: 'Puesto', value: 'Desarrollador full-stack' },
+    { label: 'Sistemas', value: 'Cuatro sistemas en producción' },
   ],
   scrollLabel: 'Explora el trabajo seleccionado',
   scrollHref: '#work-list',
@@ -138,14 +137,14 @@ export const workContext: WorkContextContent = {
     backend: ['Laravel', 'MySQL', 'Redis', 'Meilisearch'],
     frontend: ['Vue', 'Inertia.js', 'Tailwind CSS'],
   },
-  highlightsLabel: 'Reflejos',
+  highlightsLabel: 'Competencias técnicas',
   highlights: [
-    'Desarrollo backend, paquetes reutilizables y diseño modular de aplicaciones',
-    'Pruebas automatizadas, CI/CD, despliegue y configuración de servidores',
-    'Aplicaciones de una sola página con Laravel, Vue e Inertia.js',
-    'Almacenamiento en caché y evaluación de permisos de usuario complejos con Redis',
+    'Arquitectura de software modular y paquetes Laravel reutilizables',
+    'Desarrollo full-stack de aplicaciones empresariales',
+    'Lógica de autorización compleja y almacenamiento de permisos en caché con Redis',
     'Búsqueda y filtrado de grandes conjuntos de datos con Meilisearch',
-    'Integración de aplicaciones con servicios externos y sistemas físicos.',
+    'CI/CD, despliegue y gestión de infraestructura de producción',
+    'Integración de servicios externos y hardware físico',
   ],
 };
 
@@ -217,7 +216,7 @@ export const clientPanel: WorkClientPanelContent = {
 };
 
 export const workMeta = {
-  title: 'Trabajo Profesional | Matthias Löhden',
+  title: 'Experiencia profesional | Matthias Löhden',
   description:
-    'Proyectos de software profesionales de Matthias Löhden en TopRed Media GmbH, que incluyen aprendizaje, gestión de tiendas, señalización digital y plataformas de comunicación.',
+    'Seis años de experiencia en desarrollo de software: aplicaciones empresariales, arquitectura de software, integración de sistemas, pruebas e infraestructura de producción.',
 };

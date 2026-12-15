@@ -17,20 +17,21 @@ export const learningCase: WorkCaseStudyContent = {
   id: 'learning-platform',
   number: '01',
   listTitle: 'Lernplattform',
-  listCategory: 'Lernplattform',
+  listCategory: 'Inhalte & Berechtigungen',
   category: 'Unternehmenskunde',
   type: 'Lernen & Inhalte',
   title: ['Enterprise-', 'Lernplattform'],
   accent: [false, true],
-  summary: 'Lernplattform mit individuellem CMS, rollenbasiertem Zugriff und mehreren Inhaltsformaten.',
+  summary:
+    'Lernplattform für Unternehmen mit einem erweiterbaren, blockbasierten CMS, interaktiven Lernfunktionen und einer differenzierten Zugriffskontrolle.',
   paragraphs: [
-    'Unser Team bei TopRed Media war für die Entwicklung der Anwendung und die Pflege ihrer Inhalte verantwortlich. Das individuelle CMS vereinte Veranstaltungen, Videos, Podcasts und Artikel in einem System.',
-    'Individuelle Zugriffsrechte steuerten, welche Bereiche der Plattform erreichbar waren. Berechtigungen bildeten damit neben der Veröffentlichung eine zentrale Produktfunktion.',
+    'Die Plattform verband Veranstaltungen, Videos, Podcasts und Artikel mit interaktiven Quizformaten, Zertifikaten und Abzeichen.',
+    'Ich entwickelte und betreute über mehrere Jahre das Frontend und Backend der Plattform. Dazu gehörten individuelle Inhaltsblöcke für das CMS und Berechtigungen, die den Zugriff auf einzelne Bereiche und Inhalte steuerten.',
   ],
   facts: [
-    { label: 'Zweck', value: 'Lernen und Wissen' },
-    { label: 'Umsetzung', value: 'Individuelles CMS und Zugriffsrechte' },
-    { label: 'Formate', value: 'Veranstaltungen, Videos, Podcasts, Artikel' },
+    { label: 'Inhaltsmodell', value: 'Erweiterbares, blockbasiertes CMS' },
+    { label: 'Lernen', value: 'Quizformate, Zertifikate, Abzeichen' },
+    { label: 'Berechtigungen', value: 'Differenzierte Zugriffskontrolle' },
   ],
 };
 
@@ -38,21 +39,20 @@ export const retailCase: WorkCaseStudyContent = {
   id: 'retail-operations',
   number: '02',
   listTitle: 'Filialprozesse',
-  listCategory: 'Filialverwaltung',
+  listCategory: 'Geschäftsprozesse & Datenintegration',
   category: 'Unternehmenskunde',
   type: 'Filialprozesse',
   title: [['Plattform', ' für'], 'Filialprozesse'],
   accent: [true, false],
-  summary: 'Operative Plattform für Filialdaten, Aufgaben, Workflows und Excel-basierte Auswertungen.',
+  summary: 'Unternehmensplattform zur Verwaltung von Filialen, operativen Aufgaben und Geschäftsprozessen.',
   paragraphs: [
-    'Unser Team entwickelte eine zentrale Plattform zur Verwaltung von Filialdaten, operativen Aufgaben und Workflows.',
-    'Jede Filiale verfügte über ein strukturiertes Profil mit Standortdaten, Grundrissen, Öffnungszeiten und Prozessen wie Standort- und Postleitzahlenänderungen.',
-    'Filial-, Aufgaben- und weitere Plattformdaten konnten zur weiteren Analyse in Excel-Berichte exportiert werden. Der Prozess funktionierte auch in Gegenrichtung: Bearbeitete Tabellen konnten hochgeladen und zurück in die Datenbank synchronisiert werden.',
+    'Jede Filiale hatte ein zentrales Profil mit Standortdaten, Grundrissen und Öffnungszeiten. Die Plattform unterstützte außerdem Verwaltungsabläufe wie Änderungen von Filialadressen und Postleitzahlen.',
+    'Von der initialen Entwicklung bis zum langjährigen Produktivbetrieb arbeitete ich an der gesamten Anwendung. Technische Schwerpunkte waren die bidirektionale Excel-Synchronisation und die Fotoverwaltung für einzelne Aufgaben – mit integriertem Zuschneiden, Drehen, Galerien und Diashows.',
   ],
   facts: [
-    { label: 'Zweck', value: 'Filial- und Aufgabenverwaltung' },
-    { label: 'Daten', value: 'Standorte, Grundrisse, Zeiten, Aufgaben' },
-    { label: 'Auswertung', value: 'Bidirektionale Excel-/Datenbanksynchronisation' },
+    { label: 'Geschäftslogik', value: 'Filialverwaltung und Geschäftsprozesse' },
+    { label: 'Datenintegration', value: 'Bidirektionale Excel-Synchronisation' },
+    { label: 'Medien', value: 'Bildbearbeitung, Galerien und Diashows' },
   ],
 };
 
@@ -108,12 +108,12 @@ export const workHero: WorkHeroContent = {
   title: ['Produktive', 'Software.'],
   accent: [false, true],
   introduction: [
-    'Bei der TopRed Media GmbH arbeitete ich über den gesamten Lebenszyklus produktiver Unternehmensanwendungen hinweg, von der initialen Entwicklung über Jahre kontinuierlicher Weiterentwicklung bis zur Wartung.',
+    'Bei der TopRed Media GmbH war ich projektübergreifend für die Entwicklung, Wartung und den Betrieb von Unternehmenssoftware verantwortlich. Einige der Anwendungen, die ich von Grund auf entwickelt habe, sind inzwischen seit über sechs Jahren im produktiven Einsatz.',
   ],
   facts: [
     { label: 'Unternehmen', value: 'TopRed Media GmbH' },
-    { label: 'Rolle', value: 'Auszubildender → Full-Stack-Entwickler' },
-    { label: 'Systeme', value: 'Vier ausgewählte Projekte' },
+    { label: 'Rolle', value: 'Full-Stack-Entwickler' },
+    { label: 'Systeme', value: 'Vier Produktivsysteme' },
   ],
   scrollLabel: 'Ausgewählte Arbeiten ansehen',
   scrollHref: '#work-list',
@@ -137,14 +137,14 @@ export const workContext: WorkContextContent = {
     Backend: ['Laravel', 'MySQL', 'Redis', 'Meilisearch'],
     Frontend: ['Vue', 'Inertia.js', 'Tailwind CSS'],
   },
-  highlightsLabel: 'Schwerpunkte',
+  highlightsLabel: 'Technische Schwerpunkte',
   highlights: [
-    'Backend-Entwicklung, wiederverwendbare Pakete und modularer Anwendungsentwurf',
-    'Automatisierte Tests, CI/CD, Deployment und Serverkonfiguration',
-    'Single-Page-Anwendungen mit Laravel, Vue und Inertia.js',
-    'Caching und Auswertung komplexer Benutzerberechtigungen mit Redis',
+    'Modulare Softwarearchitektur und wiederverwendbare Laravel-Pakete',
+    'Full-Stack-Entwicklung von Unternehmensanwendungen',
+    'Komplexe Berechtigungslogik und Berechtigungs-Caching mit Redis',
     'Suche und Filterung großer Datenmengen mit Meilisearch',
-    'Integration von Anwendungen mit externen Diensten und physischen Systemen',
+    'CI/CD, Deployment und Verwaltung der Produktionsinfrastruktur',
+    'Integration externer Dienste und Anbindung physischer Hardware',
   ],
 };
 
@@ -216,7 +216,7 @@ export const clientPanel: WorkClientPanelContent = {
 };
 
 export const workMeta = {
-  title: 'Berufliche Projekte | Matthias Löhden',
+  title: 'Berufserfahrung | Matthias Löhden',
   description:
-    'Berufliche Softwareprojekte von Matthias Löhden bei der TopRed Media GmbH, darunter Lern-, Filialverwaltungs-, Digital-Signage- und Kommunikationsplattformen.',
+    'Sechs Jahre Erfahrung in der Softwareentwicklung: Unternehmensanwendungen, Softwarearchitektur, Systemintegration, Tests und Produktionsinfrastruktur.',
 };

@@ -3,12 +3,12 @@ import { site } from '@/data/site';
 import type { HomeAboutContent, HomeCapabilitiesContent, HomeHeroContent } from '@/types/content';
 
 export const homeHero = {
-  kicker: 'Inżynier oprogramowania · Student informatyki · Niemcy',
-  title: ['Tworzę', 'aplikacje.'],
+  kicker: 'Matthias Löhden · Niemcy',
+  title: ['Starszy inżynier', 'oprogramowania.'],
   accent: [false, true],
   introduction: [
-    'Nazywam się Matthias i jestem wyszkolonym programistą aplikacji z trzyletnim doświadczeniem zawodowym, obecnie studiuję informatykę na IU.',
-    'Moje doświadczenie obejmuje aplikacje produkcyjne, rozwój backend i frontend, bazy danych, integracje, konserwację systemów i DevOps.',
+    'Mam na imię Matthias. Jestem inżynierem oprogramowania z doświadczeniem w tworzeniu oprogramowania dla przedsiębiorstw, integracji systemów i DevOps.',
+    'Zajmuję się aplikacjami internetowymi, oprogramowaniem desktopowym i integracją sprzętu — od wstępnego projektu po wieloletnie utrzymanie.',
   ],
   actions: [
     { label: 'Rozpocznij rozmowę', href: `mailto:${site.email}` },
@@ -17,15 +17,15 @@ export const homeHero = {
   profile: {
     filename: 'profile.ts',
     name: 'Matthias',
-    role: 'inżynier oprogramowania',
-    focus: ['aplikacje', 'systemy', 'wydajność', 'łatwość konserwacji'],
+    role: 'starszy inżynier oprogramowania',
+    focus: ['architektura oprogramowania', 'integracja systemów', 'jakość oprogramowania'],
     status: 'Systemy działają',
     location: 'DE/CET',
   },
   highlights: [
-    { number: '01', title: 'Od 2019 r', description: 'Profesjonalne tworzenie oprogramowania' },
-    { number: '02', title: 'B.Sc. Informatyka', description: 'Obecnie studiuję na IU' },
-    { number: '03', title: 'Od koncepcji po utrzymanie', description: 'Projekt, dostawa, ewolucja' },
+    { number: '01', title: '6 lat', description: 'Zawodowego tworzenia oprogramowania' },
+    { number: '02', title: 'Pełny cykl życia oprogramowania', description: 'Od wymagań po eksploatację' },
+    { number: '03', title: 'B.Sc. z informatyki', description: 'Studia w toku na IU' },
   ],
 } satisfies HomeHeroContent;
 
@@ -35,10 +35,11 @@ export const homeAbout = {
   title: [['Praktyczne ', 'doświadczenie,'], 'oparte na', ['solidnych ', 'podstawach.']],
   accent: [false, false, false],
   paragraphs: [
-    'Ukończyłem staż w zakresie tworzenia aplikacji w TopRed Media w latach 2019–2022 i kontynuowałem tam jako programista full-stack do 2025 r. Od 2022 r. łączę to praktyczne doświadczenie ze studiami z informatyki w IU, z zajęciami z zakresu systemów rozproszonych, bezpieczeństwa i projektowania oprogramowania.',
-    'Lubię rozumieć, jak działają systemy i dlaczego są zbudowane w taki, a nie inny sposób. Chcę zrozumieć rzeczywisty problem, podejmować przemyślane decyzje techniczne i budować rozwiązania, które są niezawodne, łatwe w utrzymaniu i dostosowane do celu.',
+    'Spędziłem sześć lat w TopRed Media. W 2022 roku ukończyłem tam kształcenie zawodowe w zakresie tworzenia aplikacji, a następnie pracowałem jako programista full-stack do 2025 roku.',
+    'Moje obowiązki obejmowały cały cykl tworzenia oprogramowania: od analizy wymagań i projektu technicznego po implementację, testy i utrzymanie w środowisku produkcyjnym.',
+    'Od 2022 roku studiuję informatykę na IU, dążąc do uzyskania stopnia Bachelor of Science.',
   ],
-  principles: ['Aplikacje', 'Systemy', 'Wydajność', 'Łatwość konserwacji'],
+  principles: ['Modułowość', 'Niezawodność', 'Testowalność', 'Łatwość utrzymania'],
 } satisfies HomeAboutContent;
 
 export const homeCapabilities = {
@@ -109,7 +110,7 @@ export const homeCapabilities = {
 } satisfies HomeCapabilitiesContent;
 
 export const homeMeta = {
-  title: 'Matthias Löhden | Inżynier oprogramowania',
+  title: 'Matthias Löhden | Starszy inżynier oprogramowania',
   description:
-    'Portfolio Matthiasa Löhdena, inżyniera oprogramowania tworzącego szybkie, niezawodne i łatwe w utrzymaniu aplikacje i systemy.',
+    'Starszy inżynier oprogramowania z doświadczeniem w aplikacjach biznesowych, architekturze oprogramowania, integracji systemów, DevOps i utrzymaniu systemów produkcyjnych.',
 };

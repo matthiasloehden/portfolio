@@ -3,12 +3,12 @@ import { site } from '@/data/site';
 import type { HomeAboutContent, HomeCapabilitiesContent, HomeHeroContent } from '@/types/content';
 
 export const homeHero = {
-  kicker: 'Ingegnere del software · Studente di informatica · Germania',
-  title: ['Sviluppo', 'applicazioni.'],
+  kicker: 'Matthias Löhden · Germania',
+  title: ['Ingegnere del software', 'senior.'],
   accent: [false, true],
   introduction: [
-    'Sono Matthias, uno sviluppatore di applicazioni qualificato con tre anni di esperienza professionale, attualmente studio informatica presso IU.',
-    'Il mio background spazia da applicazioni di produzione, sviluppo di backend e frontend, database, integrazioni, manutenzione di sistema e DevOps.',
+    'Sono Matthias, ingegnere del software con esperienza nello sviluppo di software aziendale, nell’integrazione di sistemi e in DevOps.',
+    'Il mio lavoro comprende applicazioni web, software desktop e integrazione hardware, dalla progettazione iniziale alla gestione operativa nel lungo periodo.',
   ],
   actions: [
     { label: 'Inizia una conversazione', href: `mailto:${site.email}` },
@@ -17,15 +17,15 @@ export const homeHero = {
   profile: {
     filename: 'profile.ts',
     name: 'Matthias',
-    role: 'ingegnere del software',
-    focus: ['applicazioni', 'sistemi', 'prestazioni', 'manutenibilità'],
+    role: 'ingegnere del software senior',
+    focus: ['architettura software', 'integrazione di sistemi', 'qualità del software'],
     status: 'Sistemi in funzione',
     location: 'DE/CET',
   },
   highlights: [
-    { number: '01', title: 'Dal 2019', description: 'Sviluppo software professionale' },
-    { number: '02', title: 'B.Sc. Informatica', description: 'Attualmente studio presso IU' },
-    { number: '03', title: "Dall'ideazione alla manutenzione", description: 'Progettazione, consegna, evoluzione' },
+    { number: '01', title: '6 anni', description: 'Sviluppo software professionale' },
+    { number: '02', title: 'Intero ciclo di vita del software', description: 'Dai requisiti alla gestione operativa' },
+    { number: '03', title: 'B.Sc. in Informatica', description: 'Studi in corso presso IU' },
   ],
 } satisfies HomeHeroContent;
 
@@ -35,10 +35,11 @@ export const homeAbout = {
   title: [['Esperienza ', 'pratica,'], 'fondata su', ['solide ', 'competenze.']],
   accent: [false, false, false],
   paragraphs: [
-    "Ho completato il mio apprendistato di sviluppo di applicazioni presso TopRed Media dal 2019 al 2022 e ho continuato lì come sviluppatore full-stack fino al 2025. Dal 2022, ho abbinato quell'esperienza pratica con studi di informatica presso IU, con corsi su sistemi distribuiti, sicurezza e progettazione software.",
-    'Mi piace capire come funzionano i sistemi e perché sono costruiti così come sono. Voglio comprendere il problema reale, prendere decisioni tecniche ponderate e creare soluzioni affidabili, manutenibili e adatte allo scopo.',
+    'Ho lavorato per sei anni presso TopRed Media, dove ho completato il mio apprendistato nello sviluppo di applicazioni nel 2022 e ho poi proseguito come sviluppatore full-stack fino al 2025.',
+    'Le mie responsabilità coprivano l’intero ciclo di sviluppo del software, dall’analisi dei requisiti e dalla progettazione tecnica all’implementazione, ai test e alla gestione in produzione.',
+    'Dal 2022 studio Informatica presso IU per conseguire un Bachelor of Science.',
   ],
-  principles: ['Applicazioni', 'Sistemi', 'Prestazioni', 'Manutenibilità'],
+  principles: ['Modularità', 'Affidabilità', 'Testabilità', 'Manutenibilità'],
 } satisfies HomeAboutContent;
 
 export const homeCapabilities = {
@@ -109,7 +110,7 @@ export const homeCapabilities = {
 } satisfies HomeCapabilitiesContent;
 
 export const homeMeta = {
-  title: 'Matthias Löhden | Ingegnere del software',
+  title: 'Matthias Löhden | Ingegnere del software senior',
   description:
-    'Portfolio di Matthias Löhden, un ingegnere del software che crea applicazioni e sistemi veloci, affidabili e manutenibili.',
+    'Ingegnere del software senior con esperienza in applicazioni aziendali, architettura software, integrazione di sistemi, DevOps e gestione in produzione.',
 };
