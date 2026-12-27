@@ -2,7 +2,7 @@ import type { UiMessages } from './en';
 
 export default {
   site: {
-    role: 'Ingénieur logiciel senior',
+    role: 'Ingénieur logiciel',
     homeLabel: '{name}, accueil',
   },
   navigation: {

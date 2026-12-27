@@ -4,7 +4,7 @@ import type { HomeAboutContent, HomeCapabilitiesContent, HomeHeroContent } from 
 
 export const homeHero = {
   kicker: 'Matthias Löhden · Germany',
-  title: ['Senior Software', 'Engineer.'],
+  title: ['Software', 'Engineer.'],
   accent: [false, true],
   introduction: [
     "I'm Matthias, a software engineer with a background in enterprise software development, system integration and DevOps.",
@@ -17,7 +17,7 @@ export const homeHero = {
   profile: {
     filename: 'profile.ts',
     name: 'Matthias',
-    role: 'senior software engineer',
+    role: 'software engineer',
     focus: ['software architecture', 'system integration', 'software quality'],
     status: 'Systems operational',
     location: 'DE / CET',
@@ -122,7 +122,7 @@ export const homeCapabilities = {
 } satisfies HomeCapabilitiesContent;
 
 export const homeMeta = {
-  title: 'Matthias Löhden | Senior Software Engineer',
+  title: 'Matthias Löhden | Software Engineer',
   description:
-    'Senior Software Engineer with experience in enterprise applications, software architecture, system integration, DevOps and production operations.',
+    'Software Engineer with experience in enterprise applications, software architecture, system integration, DevOps and production operations.',
 };

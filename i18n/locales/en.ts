@@ -1,6 +1,6 @@
 const messages = {
   site: {
-    role: 'Senior Software Engineer',
+    role: 'Software Engineer',
     homeLabel: '{name}, home',
   },
   navigation: {

@@ -4,7 +4,7 @@ import type { HomeAboutContent, HomeCapabilitiesContent, HomeHeroContent } from 
 
 export const homeHero = {
   kicker: 'Matthias Löhden · Germania',
-  title: ['Ingegnere del software', 'senior.'],
+  title: ['Ingegnere del software.'],
   accent: [false, true],
   introduction: [
     'Sono Matthias, ingegnere del software con esperienza nello sviluppo di software aziendale, nell’integrazione di sistemi e in DevOps.',
@@ -17,7 +17,7 @@ export const homeHero = {
   profile: {
     filename: 'profile.ts',
     name: 'Matthias',
-    role: 'ingegnere del software senior',
+    role: 'ingegnere del software',
     focus: ['architettura software', 'integrazione di sistemi', 'qualità del software'],
     status: 'Sistemi in funzione',
     location: 'DE/CET',
@@ -110,7 +110,7 @@ export const homeCapabilities = {
 } satisfies HomeCapabilitiesContent;
 
 export const homeMeta = {
-  title: 'Matthias Löhden | Ingegnere del software senior',
+  title: 'Matthias Löhden | Ingegnere del software',
   description:
-    'Ingegnere del software senior con esperienza in applicazioni aziendali, architettura software, integrazione di sistemi, DevOps e gestione in produzione.',
+    'Ingegnere del software con esperienza in applicazioni aziendali, architettura software, integrazione di sistemi, DevOps e gestione in produzione.',
 };

@@ -14,7 +14,7 @@ type SiteNavigationDefinition = InternalSiteNavigationDefinition | ExternalSiteN
 
 export const site = {
   name: 'Matthias Löhden',
-  role: 'Senior Software Engineer',
+  role: 'Software Engineer',
   email: 'm.loehden@proton.me',
   sourceUrl: 'https://github.com/matthiasloehden/portfolio',
 } as const;
